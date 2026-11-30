@@ -26,7 +26,7 @@ export function SellerProfileView({ onEdit }: SellerProfileViewProps) {
             <h2 className="font-medium">
               {t('fields.name')} ({localeLabels[loc]})
             </h2>
-            <p>{profile?.name[loc]}</p>
+            <p>{profile?.name?.[loc]}</p>
           </div>
         ))}
       </div>
@@ -72,21 +72,23 @@ export function SellerProfileView({ onEdit }: SellerProfileViewProps) {
             <h2 className="font-medium">
               {t('fields.bio')} ({localeLabels[loc]})
             </h2>
-            <RichTextViewer html={profile?.bio[loc] || ''} />
+            <RichTextViewer html={profile?.bio?.[loc] || ''} />
           </div>
         ))}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {(['en', 'ja', 'zh'] as const).map((loc) => (
-          <div key={loc}>
-            <h2 className="font-medium">
-              {t('fields.portfolio')} ({localeLabels[loc]})
-            </h2>
-            <p>{profile?.portfolio[loc]}</p>
-          </div>
-        ))}
-      </div>
+      {profile?.portfolio && (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {(['en', 'ja', 'zh'] as const).map((loc) => (
+            <div key={loc}>
+              <h2 className="font-medium">
+                {t('fields.portfolio')} ({localeLabels[loc]})
+              </h2>
+              <p>{profile.portfolio?.[loc]}</p>
+            </div>
+          ))}
+        </div>
+      )}
 
       <div className="text-sm text-gray-500">
         {profile?.createdAt && (

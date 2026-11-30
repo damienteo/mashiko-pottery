@@ -31,11 +31,13 @@ export async function generateMetadata({
 
 export default async function LoginPage(context: {
   params: Promise<{ locale: string }>
-  searchParams: Promise<{ callback?: string }>
+  searchParams: Promise<{ callback?: string; error?: string }>
 }) {
   const { locale } = await context.params
-  const { callback: raw } = await context.searchParams
+  const { callback: raw, error } = await context.searchParams
   const callback = parseCallbackParam(raw, `/${locale}`)
 
-  return <LoginClient callback={callback} />
+  return (
+    <LoginClient callback={callback} authCallbackError={error === 'auth'} />
+  )
 }

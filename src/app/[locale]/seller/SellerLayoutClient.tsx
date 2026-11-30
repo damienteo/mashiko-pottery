@@ -20,7 +20,6 @@ export default function SellerLayoutClient({
   const navItems = [
     { href: `${base}/profile`, label: t('profile') },
     { href: `${base}/inventory`, label: t('inventory') },
-    { href: `${base}/payouts`, label: t('payoutHistory') },
   ]
 
   return (
@@ -35,8 +34,8 @@ export default function SellerLayoutClient({
                 href={href}
                 className={`text-lg font-medium ${
                   isActive
-                    ? 'text-blue-600'
-                    : 'text-gray-700 hover:text-blue-500'
+                    ? 'text-white underline underline-offset-4'
+                    : 'text-gray-300 hover:text-white'
                 }`}
               >
                 {label}

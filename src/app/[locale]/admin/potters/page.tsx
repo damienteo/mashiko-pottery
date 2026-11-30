@@ -15,7 +15,7 @@ export async function generateMetadata({
   const { locale } = await params
   const t = await getTranslations({
     locale,
-    namespace: 'meta.admin.pages.products',
+    namespace: 'meta.admin.pages.potters',
   })
   return {
     title: t('title'),
