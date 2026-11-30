@@ -11,7 +11,7 @@ export default async function HeritageBanner() {
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
         <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-800">
           <SmartImage
-            src="/images/pottery-fallback.webp"
+            src="/pottery/vase1.png"
             alt={t('imageAlt')}
             fill
             className="object-cover"

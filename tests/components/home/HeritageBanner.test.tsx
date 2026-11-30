@@ -51,7 +51,7 @@ describe('HeritageBanner', () => {
     ).toBeInTheDocument()
     expect(
       screen.getByRole('img', { name: 'home.heritage.imageAlt' })
-    ).toHaveAttribute('src', '/images/pottery-fallback.webp')
+    ).toHaveAttribute('src', '/pottery/vase1.png')
     expect(
       screen.getByRole('link', { name: 'home.heritage.ctaPrimary' })
     ).toHaveAttribute('href', '/en/about')
