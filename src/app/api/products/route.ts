@@ -1,12 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
-import { PrismaClient } from '@/generated/prisma/client'
 
 import { prisma } from '@/lib/prisma'
-import { jsonErrorResponse } from '@/lib/errors/jsonErrorResponse'
-import { validateProductExists } from '@/lib/validation/validateProductExists'
-import { validatePotterExists } from '@/lib/validation/validatePotterExists'
+import { requireAuthUser } from '@/lib/auth/apiAuth'
 import { assertSellerAccess } from '@/lib/auth/assertSellerAccess'
+import { authorizeSellerForProduct } from '@/lib/auth/authorizeSellerProduct'
+import { handleApiError, parseJsonBody } from '@/lib/api/apiRoute'
+import { jsonErrorResponse } from '@/lib/errors/jsonErrorResponse'
 import { listProducts } from '@/lib/catalog/products'
 
 export async function GET(req: NextRequest) {
@@ -88,128 +87,87 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const supabase = await createClient()
-    const {
-      data: { user },
-      error: authError,
-    } = await supabase.auth.getUser()
+    const user = await requireAuthUser()
 
-    if (authError || !user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
-
-    // TODO: Add proper server-side data validation using Zod or similar
-    const data = await req.json()
+    const data = await parseJsonBody<Record<string, unknown>>(req)
     const { title, description, price, stock, potterId } = data
 
     if (!title || !description || !price || !stock || !potterId) {
-      return NextResponse.json(
-        { error: 'Missing required fields' },
-        { status: 400 }
-      )
+      return jsonErrorResponse('Missing required fields', 400)
     }
 
-    const potter = await prisma.potter.findUnique({ where: { id: potterId } })
+    const potter = await prisma.potter.findUnique({
+      where: { id: potterId as number },
+    })
 
     if (!potter || potter.userId !== user.id) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+      return jsonErrorResponse('Forbidden', 403)
     }
 
     await assertSellerAccess(user.id)
 
-    const newProduct = await prisma.product.create({ data })
+    const newProduct = await prisma.product.create({
+      data: data as Parameters<typeof prisma.product.create>[0]['data'],
+    })
 
     return NextResponse.json(newProduct, { status: 201 })
   } catch (error) {
-    console.error('Error creating product:', error)
-    return jsonErrorResponse('Failed to create product', 500)
+    return handleApiError(
+      error,
+      'Failed to create product',
+      'Error creating product:'
+    )
   }
 }
 
-const authorizeSellerForProduct = async (
-  userId: string,
-  productId: number,
-  prisma: PrismaClient
-): Promise<void> => {
-  await assertSellerAccess(userId)
-  const product = await validateProductExists(productId, prisma)
-  const potter = await validatePotterExists(product.potterId, prisma)
-
-  if (potter.userId !== userId) {
-    throw new Error('Forbidden')
-  }
-}
 export async function PATCH(req: NextRequest) {
   try {
-    const supabase = await createClient()
-    const {
-      data: { user },
-      error: authError,
-    } = await supabase.auth.getUser()
+    const user = await requireAuthUser()
 
-    if (authError || !user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
-
-    // TODO: Add proper server-side data validation using Zod or similar
-    const data = await req.json()
+    const data = await parseJsonBody<Record<string, unknown>>(req)
     const { id, ...updates } = data
 
     if (!id) {
-      return NextResponse.json(
-        { error: 'Product ID is required' },
-        { status: 400 }
-      )
+      return jsonErrorResponse('Product ID is required', 400)
     }
 
-    await authorizeSellerForProduct(user.id, id, prisma)
+    const productId = id as number
+    await authorizeSellerForProduct(user.id, productId)
 
     const updatedProduct = await prisma.product.update({
-      where: { id },
+      where: { id: productId },
       data: updates,
     })
 
     return NextResponse.json(updatedProduct)
   } catch (error) {
-    console.error('Error updating product:', error)
-    if (error instanceof Error && error.message === 'Forbidden') {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
-    }
-    return jsonErrorResponse('Failed to update product', 500)
+    return handleApiError(
+      error,
+      'Failed to update product',
+      'Error updating product:'
+    )
   }
 }
 
 export async function DELETE(req: NextRequest) {
   try {
-    const supabase = await createClient()
-    const {
-      data: { user },
-      error: authError,
-    } = await supabase.auth.getUser()
+    const user = await requireAuthUser()
 
-    if (authError || !user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
-
-    // TODO: Add proper server-side data validation using Zod or similar
-    const { id } = await req.json()
+    const { id } = await parseJsonBody<{ id?: number }>(req)
     if (!id) {
-      return NextResponse.json(
-        { error: 'Product ID is required' },
-        { status: 400 }
-      )
+      return jsonErrorResponse('Product ID is required', 400)
     }
 
-    await authorizeSellerForProduct(user.id, id, prisma)
+    await authorizeSellerForProduct(user.id, id)
 
     await prisma.product.delete({ where: { id } })
 
     return NextResponse.json({ message: 'Product deleted successfully' })
   } catch (error) {
-    console.error('Error deleting product:', error)
-    if (error instanceof Error && error.message === 'Forbidden') {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
-    }
-    return jsonErrorResponse('Failed to delete product', 500)
+    return handleApiError(
+      error,
+      'Failed to delete product',
+      'Error deleting product:'
+    )
   }
 }

@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server'
 import { Prisma } from '@/generated/prisma/client'
 import { prisma } from '@/lib/prisma'
-import { assertSellerSession } from '@/lib/auth/assertSellerAccess'
+import { requireSellerPotter } from '@/lib/auth/apiAuth'
+import { handleApiError, parseJsonBody } from '@/lib/api/apiRoute'
 import { serializePotter } from '@/lib/catalog/serialize'
 
 /**
@@ -10,46 +11,22 @@ import { serializePotter } from '@/lib/catalog/serialize'
  */
 export async function GET() {
   try {
-    const userId = await assertSellerSession()
-
-    const potter = await prisma.potter.findUnique({
-      where: { userId },
-    })
-
-    if (!potter) {
-      return NextResponse.json(
-        { error: 'Seller profile not found' },
-        { status: 404 }
-      )
-    }
-
+    const { potter } = await requireSellerPotter()
     return NextResponse.json(serializePotter(potter))
   } catch (err) {
-    if (err instanceof NextResponse) return err
-    console.error('Error fetching seller profile:', err)
-    return NextResponse.json(
-      { error: 'Failed to fetch seller profile' },
-      { status: 500 }
+    return handleApiError(
+      err,
+      'Failed to fetch seller profile',
+      'Error fetching seller profile:'
     )
   }
 }
 
 export async function PATCH(req: Request) {
   try {
-    const userId = await assertSellerSession()
+    const { potter } = await requireSellerPotter()
 
-    const potter = await prisma.potter.findUnique({
-      where: { userId },
-    })
-
-    if (!potter) {
-      return NextResponse.json(
-        { error: 'Seller profile not found' },
-        { status: 404 }
-      )
-    }
-
-    const body = (await req.json()) as Record<string, unknown>
+    const body = await parseJsonBody<Record<string, unknown>>(req)
     const data: Prisma.PotterUpdateInput = {}
     if (body.name !== undefined) {
       data.name = body.name as Prisma.InputJsonValue
@@ -79,11 +56,10 @@ export async function PATCH(req: Request) {
 
     return NextResponse.json(serializePotter(updated))
   } catch (err) {
-    if (err instanceof NextResponse) return err
-    console.error('Error updating seller profile:', err)
-    return NextResponse.json(
-      { error: 'Failed to update seller profile' },
-      { status: 500 }
+    return handleApiError(
+      err,
+      'Failed to update seller profile',
+      'Error updating seller profile:'
     )
   }
 }

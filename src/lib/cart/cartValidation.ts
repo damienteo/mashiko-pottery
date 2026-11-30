@@ -1,6 +1,9 @@
 import { asLocalized } from '@/lib/catalog/serialize'
+import { parsePositiveInt } from '@/lib/validation/parsePositiveInt'
 import type { CartItem } from '@/types/cart'
 import type { Locale } from '@/types/i18n'
+
+export { parsePositiveInt }
 
 const SUPPORTED_LOCALES: readonly Locale[] = ['en', 'ja', 'zh']
 
@@ -70,17 +73,6 @@ export function clampQuantityToStock(
 export interface CartMutationItemInput {
   productId: number
   quantity: number
-}
-
-export function parsePositiveInt(value: unknown): number | null {
-  if (typeof value === 'number' && Number.isInteger(value) && value > 0) {
-    return value
-  }
-  if (typeof value === 'string' && /^\d+$/.test(value)) {
-    const parsed = Number(value)
-    return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : null
-  }
-  return null
 }
 
 export function parseCartPostBody(

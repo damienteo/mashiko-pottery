@@ -1,7 +1,9 @@
 import { NextResponse } from 'next/server'
 import { Prisma } from '@/generated/prisma/client'
 import { prisma } from '@/lib/prisma'
-import { assertSellerSession } from '@/lib/auth/assertSellerAccess'
+import { requireSellerPotter } from '@/lib/auth/apiAuth'
+import { handleApiError } from '@/lib/api/apiRoute'
+import { whereJsonLocaleContains } from '@/lib/catalog/jsonLocale'
 import { serializeProduct } from '@/lib/catalog/serialize'
 
 const ALLOWED_SORT_FIELDS = new Set([
@@ -13,18 +15,7 @@ const ALLOWED_SORT_FIELDS = new Set([
 
 export async function GET(req: Request) {
   try {
-    const userId = await assertSellerSession()
-
-    const potter = await prisma.potter.findUnique({
-      where: { userId },
-    })
-
-    if (!potter) {
-      return NextResponse.json(
-        { error: 'Seller profile not found' },
-        { status: 404 }
-      )
-    }
+    const { potter } = await requireSellerPotter()
 
     const { searchParams } = new URL(req.url)
     const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10) || 1)
@@ -45,15 +36,7 @@ export async function GET(req: Request) {
       potterId: potter.id,
       ...(category ? { category } : {}),
       ...(title
-        ? {
-            OR: (['en', 'ja', 'zh'] as const).map((locale) => ({
-              title: {
-                path: [locale],
-                string_contains: title,
-                mode: 'insensitive' as const,
-              },
-            })),
-          }
+        ? whereJsonLocaleContains('title', title, { mode: 'insensitive' })
         : {}),
     }
 
@@ -77,11 +60,10 @@ export async function GET(req: Request) {
       },
     })
   } catch (err) {
-    if (err instanceof NextResponse) return err
-    console.error('Error fetching seller products:', err)
-    return NextResponse.json(
-      { error: 'Failed to fetch seller products' },
-      { status: 500 }
+    return handleApiError(
+      err,
+      'Failed to fetch seller products',
+      'Error fetching seller products:'
     )
   }
 }

@@ -1,130 +1,85 @@
-import { createClient } from '@/lib/supabase/server'
-import { assertSellerAccess } from '@/lib/auth/assertSellerAccess'
-import { prisma } from '@/lib/prisma'
 import { NextResponse } from 'next/server'
+import { prisma } from '@/lib/prisma'
+import { requireAuthUser } from '@/lib/auth/apiAuth'
+import { assertSellerAccess } from '@/lib/auth/assertSellerAccess'
+import {
+  handleApiError,
+  parseJsonBody,
+  parsePositiveIntId,
+} from '@/lib/api/apiRoute'
+import { jsonErrorResponse } from '@/lib/errors/jsonErrorResponse'
 import { getPotterById } from '@/lib/catalog/potters'
+import { validatePotterExists } from '@/lib/validation/validatePotterExists'
+
+async function authorizeSellerForPotter(userId: string, potterId: number) {
+  await assertSellerAccess(userId)
+  const potter = await validatePotterExists(potterId, prisma)
+  if (potter.userId !== userId) {
+    throw jsonErrorResponse('Forbidden', 403)
+  }
+  return potter
+}
 
 export async function GET(
-  req: Request,
+  _req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
-  const { id } = await context.params
-  const idNum = Number(id)
+  try {
+    const { id } = await context.params
+    const idNum = parsePositiveIntId(id, 'potter ID')
 
-  if (isNaN(idNum)) {
-    return new NextResponse(JSON.stringify({ error: 'Invalid potter ID' }), {
-      status: 400,
-    })
+    const potter = await getPotterById(idNum)
+    if (!potter) {
+      return new NextResponse(null, { status: 404 })
+    }
+
+    return NextResponse.json(potter)
+  } catch (err) {
+    return handleApiError(err, 'Failed to fetch potter')
   }
-
-  const potter = await getPotterById(idNum)
-
-  if (!potter) {
-    return new NextResponse(null, { status: 404 })
-  }
-
-  return NextResponse.json(potter)
 }
 
 export async function PATCH(
   req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
-  const { id } = await context.params
-  const idNum = Number(id)
-
-  if (isNaN(idNum)) {
-    return new NextResponse(JSON.stringify({ error: 'Invalid potter ID' }), {
-      status: 400,
-    })
-  }
-
-  const supabase = await createClient()
-  const {
-    data: { user },
-    error: authError,
-  } = await supabase.auth.getUser()
-
-  if (authError || !user) {
-    return new NextResponse(JSON.stringify({ error: 'Unauthorized' }), {
-      status: 401,
-    })
-  }
-
-  await assertSellerAccess(user.id)
-
-  const potter = await prisma.potter.findUnique({
-    where: { id: idNum },
-  })
-
-  if (!potter || potter.userId !== user.id) {
-    return new NextResponse(JSON.stringify({ error: 'Forbidden' }), {
-      status: 403,
-    })
-  }
-
-  const data = await req.json()
-
   try {
+    const { id } = await context.params
+    const idNum = parsePositiveIntId(id, 'potter ID')
+
+    const user = await requireAuthUser()
+    await authorizeSellerForPotter(user.id, idNum)
+
+    const data = await parseJsonBody<Record<string, unknown>>(req)
+
     const updatedPotter = await prisma.potter.update({
       where: { id: idNum },
-      data,
+      data: data,
     })
 
     return NextResponse.json(updatedPotter)
-  } catch {
-    return new NextResponse(JSON.stringify({ error: 'Update failed' }), {
-      status: 500,
-    })
+  } catch (err) {
+    return handleApiError(err, 'Update failed')
   }
 }
 
 export async function DELETE(
-  req: Request,
+  _req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
-  const { id } = await context.params
-  const idNum = Number(id)
-
-  if (isNaN(idNum)) {
-    return new NextResponse(JSON.stringify({ error: 'Invalid potter ID' }), {
-      status: 400,
-    })
-  }
-
-  const supabase = await createClient()
-  const {
-    data: { user },
-    error: authError,
-  } = await supabase.auth.getUser()
-
-  if (authError || !user) {
-    return new NextResponse(JSON.stringify({ error: 'Unauthorized' }), {
-      status: 401,
-    })
-  }
-
-  await assertSellerAccess(user.id)
-
-  const potter = await prisma.potter.findUnique({
-    where: { id: idNum },
-  })
-
-  if (!potter || potter.userId !== user.id) {
-    return new NextResponse(JSON.stringify({ error: 'Forbidden' }), {
-      status: 403,
-    })
-  }
-
   try {
+    const { id } = await context.params
+    const idNum = parsePositiveIntId(id, 'potter ID')
+
+    const user = await requireAuthUser()
+    await authorizeSellerForPotter(user.id, idNum)
+
     await prisma.potter.delete({
       where: { id: idNum },
     })
 
     return new NextResponse(null, { status: 204 })
-  } catch {
-    return new NextResponse(JSON.stringify({ error: 'Delete failed' }), {
-      status: 500,
-    })
+  } catch (err) {
+    return handleApiError(err, 'Delete failed')
   }
 }

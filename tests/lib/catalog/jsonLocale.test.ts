@@ -10,4 +10,22 @@ describe('whereJsonLocaleContains', () => {
       ],
     })
   })
+
+  it('supports optional case-insensitive mode for title filtering', () => {
+    expect(
+      whereJsonLocaleContains('title', 'Bowl', { mode: 'insensitive' })
+    ).toEqual({
+      OR: [
+        {
+          title: { path: ['en'], string_contains: 'Bowl', mode: 'insensitive' },
+        },
+        {
+          title: { path: ['ja'], string_contains: 'Bowl', mode: 'insensitive' },
+        },
+        {
+          title: { path: ['zh'], string_contains: 'Bowl', mode: 'insensitive' },
+        },
+      ],
+    })
+  })
 })

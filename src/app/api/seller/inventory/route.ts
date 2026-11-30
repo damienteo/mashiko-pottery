@@ -1,23 +1,13 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { assertSellerSession } from '@/lib/auth/assertSellerAccess'
+import { requireSellerPotter } from '@/lib/auth/apiAuth'
+import { handleApiError } from '@/lib/api/apiRoute'
 import { localizedText, serializeProduct } from '@/lib/catalog/serialize'
 import type { SellerInventoryRow } from '@/types/inventory'
 
 export async function GET() {
   try {
-    const userId = await assertSellerSession()
-
-    const potter = await prisma.potter.findUnique({
-      where: { userId },
-    })
-
-    if (!potter) {
-      return NextResponse.json(
-        { error: 'Seller profile not found' },
-        { status: 404 }
-      )
-    }
+    const { potter } = await requireSellerPotter()
 
     const products = await prisma.product.findMany({
       where: { potterId: potter.id },
@@ -44,11 +34,10 @@ export async function GET() {
 
     return NextResponse.json(rows)
   } catch (err) {
-    if (err instanceof NextResponse) return err
-    console.error('Error fetching seller inventory:', err)
-    return NextResponse.json(
-      { error: 'Failed to fetch seller inventory' },
-      { status: 500 }
+    return handleApiError(
+      err,
+      'Failed to fetch seller inventory',
+      'Error fetching seller inventory:'
     )
   }
 }

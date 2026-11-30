@@ -1,5 +1,14 @@
 import { v2 as cloudinary } from 'cloudinary'
 
+function areStringArraysEqual(
+  a: string[] | undefined,
+  b: string[] | null | undefined
+): boolean {
+  if (!a || !b) return a === b
+  if (a.length !== b.length) return false
+  return a.every((val, idx) => val === b[idx])
+}
+
 /**
  * Moves images from a draft folder to a finalized folder.
  * @param imageUrl - Single Cloudinary image URL to process.
@@ -62,4 +71,44 @@ export async function finaliseDraftImages({
   }
 
   return updated
+}
+
+/**
+ * Promote draft Cloudinary images and return only fields whose URLs changed.
+ */
+export async function getFinalisedImagePatch<
+  TField extends 'mainImage' | 'imageUrl',
+>({
+  imageUrl,
+  imageField,
+  photos,
+  folderType,
+  finalId,
+}: {
+  imageUrl?: string | null
+  imageField: TField
+  photos?: string[] | null
+  folderType: 'products' | 'potters'
+  finalId: string | number
+}): Promise<Partial<Record<TField, string>> & { photos?: string[] }> {
+  const finalized = await finaliseDraftImages({
+    imageUrl: imageUrl ?? undefined,
+    photos: photos ?? undefined,
+    folderType,
+    finalId: String(finalId),
+  })
+
+  const imageChanged = Boolean(
+    finalized.imageUrl && finalized.imageUrl !== imageUrl
+  )
+  const photosChanged = Boolean(
+    finalized.photos && !areStringArraysEqual(finalized.photos, photos)
+  )
+
+  return {
+    ...(imageChanged && finalized.imageUrl
+      ? { [imageField]: finalized.imageUrl }
+      : {}),
+    ...(photosChanged && finalized.photos ? { photos: finalized.photos } : {}),
+  } as Partial<Record<TField, string>> & { photos?: string[] }
 }
