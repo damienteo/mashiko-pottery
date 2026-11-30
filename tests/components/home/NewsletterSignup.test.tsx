@@ -46,9 +46,7 @@ describe('NewsletterSignup', () => {
 
     render(await NewsletterSignup())
 
-    const input = screen.getByPlaceholderText(
-      'newsletter.placeholder'
-    ) as HTMLInputElement
+    const input = screen.getByPlaceholderText('newsletter.placeholder')
     const button = screen.getByRole('button', { name: 'newsletter.button' })
 
     fireEvent.change(input, { target: { value: 'invalid-email' } })
@@ -65,7 +63,7 @@ describe('NewsletterSignup', () => {
 
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
     expect(mockSuccess).toHaveBeenCalledWith('newsletter.demoSuccess')
-    expect(input.value).toBe('')
+    expect(input).toHaveValue('')
     expect(fetchMock).not.toHaveBeenCalled()
   })
 })
