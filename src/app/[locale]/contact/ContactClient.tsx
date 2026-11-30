@@ -85,7 +85,8 @@ export default function ContactClient() {
             value={name}
             onChange={(e) => {
               setName(e.target.value)
-              if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }))
+              if (errors.name)
+                setErrors((prev) => ({ ...prev, name: undefined }))
             }}
             placeholder={t('namePlaceholder')}
             aria-invalid={errors.name ? 'true' : undefined}
