@@ -8,6 +8,8 @@
   },
   "style": "风格",
   "active": "活跃",
+  "availableWorks": "{count} 件在售作品",
+  "inactiveStudio": "工作室当前暂停营业",
   "yes": "是",
   "no": "否",
   "createdAt": "创建时间",

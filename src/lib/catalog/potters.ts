@@ -75,7 +75,14 @@ export async function listPotters(
       skip,
       take: limit,
       orderBy: { createdAt: 'desc' },
-      include: query.includeProducts === false ? undefined : { products: true },
+      include: {
+        ...(query.includeProducts === false ? {} : { products: true }),
+        _count: {
+          select: {
+            products: { where: { isDraft: false, stock: { gt: 0 } } },
+          },
+        },
+      },
     }),
     prisma.potter.count({ where: whereClause }),
   ])
@@ -83,11 +90,14 @@ export async function listPotters(
   return {
     potters: rows.map((row) => {
       const potter = serializePotter(row)
+      const count = (row as { _count?: { products?: number } })._count?.products
+      const base =
+        typeof count === 'number' ? { ...potter, inStockCount: count } : potter
       const productRows = (row as { products?: Record<string, unknown>[] })
         .products
-      if (!productRows) return potter
+      if (!productRows) return base
       return {
-        ...potter,
+        ...base,
         products: productRows.map((product) => serializeProduct(product)),
       } as Potter
     }),

@@ -65,7 +65,19 @@ describe('listPotters query parity with the former GET /api/potters handler', ()
     expect(args.skip).toBe(0)
     expect(args.take).toBe(2)
     expect(args.orderBy).toEqual({ createdAt: 'desc' })
-    expect(args.include).toEqual({ products: true })
+    expect(args.include).toEqual({
+      products: true,
+      _count: {
+        select: {
+          products: {
+            where: {
+              isDraft: false,
+              stock: { gt: 0 },
+            },
+          },
+        },
+      },
+    })
     expect(potterCount).toHaveBeenCalledWith({ where: args.where })
     expect(result.pagination).toEqual({
       page: 1,

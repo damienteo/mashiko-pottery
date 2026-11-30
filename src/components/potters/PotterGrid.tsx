@@ -1,16 +1,18 @@
 import IntentLink from '@/components/ui/IntentLink'
 import SmartImage from '@/components/ui/SmartImage'
+import { getTranslations } from 'next-intl/server'
 import { localizedText } from '@/lib/catalog/serialize'
 import type { Potter } from '@/types/potter'
 import type { Locale } from '@/types/i18n'
 
-export default function PotterGrid({
+export default async function PotterGrid({
   potters,
   locale,
 }: {
   potters: Potter[]
   locale: Locale
 }) {
+  const t = await getTranslations('potter')
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
       {potters.map((potter, index) => {
@@ -35,11 +37,19 @@ export default function PotterGrid({
             <h2 className="text-xl font-serif font-semibold text-stone-900 dark:text-stone-100 mb-1.5 group-hover:text-[#9A4D2A] dark:group-hover:text-[#d47b52] transition-colors">
               {potter.name[locale]}
             </h2>
-            {styleText ? (
-              <p className="inline-block rounded-full bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-2.5 py-0.5 text-xs font-medium text-stone-700 dark:text-stone-300 mb-2">
-                {styleText}
-              </p>
-            ) : null}
+            <div className="mb-2 flex flex-wrap items-center gap-2">
+              {styleText ? (
+                <p className="inline-block rounded-full bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-2.5 py-0.5 text-xs font-medium text-stone-700 dark:text-stone-300">
+                  {styleText}
+                </p>
+              ) : null}
+              {typeof potter.inStockCount === 'number' &&
+              potter.inStockCount > 0 ? (
+                <span className="text-xs font-medium text-[#9A4D2A] dark:text-[#d47b52] tabular-nums">
+                  {t('availableWorks', { count: potter.inStockCount })}
+                </span>
+              ) : null}
+            </div>
             <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed line-clamp-3">
               {potter.bio[locale]}
             </p>

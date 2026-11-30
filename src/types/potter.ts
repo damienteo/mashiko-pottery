@@ -14,4 +14,5 @@ export interface Potter {
   createdAt: string
   updatedAt: string
   isDraft: boolean
+  inStockCount?: number
 }
