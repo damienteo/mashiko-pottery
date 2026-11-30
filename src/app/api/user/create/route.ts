@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { prisma } from '@/lib/prisma'
+import {
+  parseCreateUserProfilePayload,
+  ProfileValidationError,
+} from '@/lib/user/profilePayload'
 
 export async function POST(req: NextRequest) {
   const supabase = await createClient()
@@ -24,20 +28,30 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    // Parse request body for additional details
-    const data = await req.json()
+    let body: unknown
+    try {
+      body = await req.json()
+    } catch {
+      return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 })
+    }
 
-    // Create new user in the User table using Supabase UUID
+    // Explicitly extract and validate only customer-editable registration fields
+    // so privileged fields (e.g. role, id, email) cannot be mass-assigned.
+    const profileInput = await parseCreateUserProfilePayload(body)
+
     const newUser = await prisma.user.create({
       data: {
         id: userId,
         email: email ?? '',
-        ...data,
+        ...profileInput,
       },
     })
 
     return NextResponse.json(newUser, { status: 201 })
   } catch (err) {
+    if (err instanceof ProfileValidationError) {
+      return NextResponse.json({ error: err.message }, { status: 400 })
+    }
     console.error('Error creating user:', err)
     return NextResponse.json(
       { error: 'Failed to create user' },
