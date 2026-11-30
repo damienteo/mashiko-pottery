@@ -13,7 +13,18 @@
     "email": "メールアドレス",
     "sendMagicLink": "マジックリンクを送信",
     "magicLinkSent": "仮のログインリンクを送信しました。",
-    "checkYourInbox": "続行するにはメールを確認してください。"
+    "checkYourInbox": "続行するにはメールを確認してください。",
+    "passwordTab": "パスワード",
+    "magicLinkTab": "マジックリンク",
+    "forgotPassword": "パスワードをお忘れですか？",
+    "backToLogin": "サインインに戻る",
+    "sendResetLink": "再設定リンクを送信",
+    "resetLinkSent": "該当するメールアドレスのアカウントが存在する場合、パスワード再設定用のリンクを送信しました。",
+    "resetPasswordTitle": "新しいパスワードを設定",
+    "newPassword": "新しいパスワード",
+    "confirmPassword": "パスワード（確認）",
+    "updatePassword": "パスワードを更新",
+    "passwordUpdated": "パスワードを更新しました。"
   },
   "register": {
     "title": "登録",
@@ -57,7 +68,8 @@
     },
     "password": {
       "required": "パスワードは必須です",
-      "min": "パスワードは8文字以上である必要があります"
+      "min": "パスワードは8文字以上である必要があります",
+      "mismatch": "パスワードが一致しません"
     },
     "email": {
       "required": "メールアドレスは必須です",

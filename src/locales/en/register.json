@@ -36,7 +36,9 @@
   "submitting": "Submitting...",
   "entry": {
     "pageTitle": "Create Your Account",
-    "pageDescription": "Start your journey with us by entering your email."
+    "pageDescription": "Start your journey with us by entering your email.",
+    "passwordTab": "Password",
+    "magicLinkTab": "Magic Link"
   },
   "emailSent": {
     "pageTitle": "Check Your Email",
@@ -57,7 +59,9 @@
     },
     "password": {
       "required": "Please enter your password.",
-      "min": "Password must be at least 8 characters."
+      "min": "Password must be at least 8 characters.",
+      "confirmRequired": "Please confirm your password.",
+      "mismatch": "Passwords must match."
     },
     "firstName": {
       "required": "Please enter your first name."

@@ -36,7 +36,9 @@
   "submitting": "送信中...",
   "entry": {
     "pageTitle": "アカウントを作成する",
-    "pageDescription": "メールアドレスを入力して、私たちとの旅を始めましょう。"
+    "pageDescription": "メールアドレスを入力して、私たちとの旅を始めましょう。",
+    "passwordTab": "パスワード",
+    "magicLinkTab": "マジックリンク"
   },
   "emailSent": {
     "pageTitle": "メールをご確認ください",
@@ -57,7 +59,9 @@
     },
     "password": {
       "required": "パスワードを入力してください",
-      "min": "パスワードは8文字以上で入力してください"
+      "min": "パスワードは8文字以上で入力してください",
+      "confirmRequired": "確認用パスワードを入力してください",
+      "mismatch": "パスワードが一致しません"
     },
     "firstName": {
       "required": "名を入力してください"
