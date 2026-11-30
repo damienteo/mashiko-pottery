@@ -48,10 +48,10 @@ export default function ProductCreateClient() {
   }
 
   return (
-    <div className="p-4 sm:p-8 max-w-3xl mx-auto space-y-6 bg-gray-50 dark:bg-[#201d1a] border-l-4 border-yellow-500">
-      <h1 className="text-2xl font-bold text-yellow-700 dark:text-yellow-400 flex items-center mb-4">
+    <div className="p-5 sm:p-8 max-w-3xl mx-auto space-y-6 rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#201d1a] shadow-xs">
+      <h1 className="text-2xl font-serif font-semibold text-stone-900 dark:text-stone-100 flex items-center gap-2.5 mb-4">
         <span>{t('product.create.headline')}</span>
-        <span className="ml-2 inline-block px-2 py-0.5 text-xs font-semibold bg-yellow-200 dark:bg-yellow-900/60 text-yellow-800 dark:text-yellow-200 rounded">
+        <span className="inline-block px-2.5 py-0.5 text-xs font-medium rounded-full bg-amber-100/80 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/60 text-amber-900 dark:text-amber-300">
           Admin
         </span>
       </h1>

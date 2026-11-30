@@ -47,20 +47,20 @@ export default function SellerInventoryClient({ title }: { title: string }) {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-blue-700 dark:text-blue-400 flex items-center space-x-2">
+      <h1 className="text-2xl font-serif font-semibold text-stone-900 dark:text-stone-100 flex items-center gap-2.5">
         <span>{title}</span>
-        <span className="inline-block px-2 py-0.5 text-xs font-semibold bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 rounded">
+        <span className="inline-block px-2.5 py-0.5 text-xs font-medium rounded-full bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300">
           Seller
         </span>
       </h1>
       {isLoading ? (
         <p>{t('loading')}</p>
       ) : error ? (
-        <p className="text-red-500">{error}</p>
+        <p className="text-red-500 dark:text-red-400">{error}</p>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200 dark:divide-stone-800">
-            <thead className="bg-gray-50 dark:bg-[#1a1714]">
+        <div className="overflow-x-auto rounded-lg border border-stone-200 dark:border-stone-800">
+          <table className="min-w-full divide-y divide-stone-200 dark:divide-stone-800">
+            <thead className="bg-stone-50 dark:bg-[#1a1714]">
               <tr>
                 <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
                   {t('product')}

@@ -32,8 +32,8 @@ export function SellerProfileForm({
   editorConfig,
 }: SellerProfileFormProps) {
   return (
-    <div className="mt-8 space-y-6">
-      <h1 className="text-2xl font-bold text-blue-700 dark:text-blue-400">
+    <div className="space-y-6">
+      <h1 className="text-2xl font-serif font-semibold text-stone-900 dark:text-stone-100">
         {t('title')}
       </h1>
       <form onSubmit={onSubmit} className="space-y-6">

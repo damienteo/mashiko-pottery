@@ -18,10 +18,18 @@ export function SellerProfileView({ onEdit }: SellerProfileViewProps) {
   const profile = useAppSelector(selectSellerProfile)
 
   return (
-    <div className="mt-8 space-y-6">
-      <h1 className="text-2xl font-bold text-blue-700 dark:text-blue-400">
-        {t('title')}
-      </h1>
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-serif font-semibold text-stone-900 dark:text-stone-100 flex items-center gap-2.5">
+          <span>{t('title')}</span>
+          <span className="inline-block px-2.5 py-0.5 text-xs font-medium rounded-full bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300">
+            Seller
+          </span>
+        </h1>
+        <Button variant="primary" onClick={onEdit}>
+          {t('actions.edit')}
+        </Button>
+      </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {(['en', 'ja', 'zh'] as const).map((loc) => (
           <div key={loc}>
