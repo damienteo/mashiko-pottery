@@ -16,6 +16,7 @@ import {
   setAdminProductFilters,
   setAdminProductPage,
   setAdminProductLimit,
+  updateAdminProduct,
 } from '@/store/admin/productSlice'
 import { fetchProductsList } from '@/store/thunks/fetchProductsList'
 // import { useToast } from "@/components/ui/Toast";
@@ -74,8 +75,28 @@ export default function ProductsClient() {
     resolver: yupResolver(productSchema),
   })
 
-  const onSubmit: SubmitHandler<ProductFormValues> = () => {
-    // TODO: dispatch updateProduct({ id: editingId!, ...data });
+  const onSubmit: SubmitHandler<ProductFormValues> = async (data) => {
+    if (editingId == null) return
+    const existing = products.find((p) => p.id === editingId)
+    await dispatch(
+      updateAdminProduct({
+        id: editingId,
+        title: {
+          en: existing?.title?.en ?? '',
+          ja: existing?.title?.ja ?? '',
+          zh: existing?.title?.zh ?? '',
+          [locale]: data.title,
+        },
+        description: {
+          en: existing?.description?.en ?? '',
+          ja: existing?.description?.ja ?? '',
+          zh: existing?.description?.zh ?? '',
+          [locale]: data.description,
+        },
+        price: data.price,
+        stock: data.stock,
+      })
+    )
     setEditingId(null)
   }
 
