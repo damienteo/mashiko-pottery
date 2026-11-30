@@ -1,0 +1,193 @@
+{
+  "about": {
+    "meta": {
+      "title": "About – Mashiko Pottery",
+      "description": "Discover the heritage of Mashiko-yaki ceramics and the independent potters behind our curated collection."
+    },
+    "eyebrow": "Mashiko, Tochigi",
+    "title": "About Mashiko Pottery",
+    "subtitle": "Connecting collectors directly with independent ceramic studios in Mashiko, Japan.",
+    "storyTitle": "Rooted in Clay and Everyday Use",
+    "storyParagraph1": "Mashiko, a quiet town in Tochigi Prefecture northeast of Tokyo, has been a center of Japanese folk pottery since the mid-nineteenth century. Its iron-rich local clay and mineral glazes—such as warm persimmon kakishibu, deep black kuro, and rice-hull ash nuka—lend every vessel a grounded, tactile warmth.",
+    "storyParagraph2": "Inspired by the Mingei folk craft movement championed by Shoji Hamada, Mashiko potters continue to shape functional tableware, tea vessels, and vases meant to be held and used daily. Our storefront curates small-batch kiln releases directly from working artisans.",
+    "valuesTitle": "Our Approach",
+    "values": [
+      {
+        "title": "Direct from the Kiln",
+        "description": "Every piece is cataloged in partnership with the potter who threw, glazed, and fired it in Mashiko."
+      },
+      {
+        "title": "Honest Craftsmanship",
+        "description": "Natural variations in glaze pooling, ash speckles, and throwing rings are part of each vessel's character."
+      },
+      {
+        "title": "Insured Worldwide Care",
+        "description": "Ceramics are double-boxed with cushioned, recyclable packing materials so they arrive safely at your table."
+      }
+    ],
+    "ctaTitle": "Explore the Collection",
+    "ctaDescription": "Browse current kiln releases or meet the potters shaping clay in Mashiko today.",
+    "ctaBrowse": "Browse Pottery",
+    "ctaPotters": "Meet the Potters"
+  },
+  "faq": {
+    "meta": {
+      "title": "FAQ – Mashiko Pottery",
+      "description": "Answers to common questions about handmade Mashiko ceramics, care, shipping, and this demonstration storefront."
+    },
+    "eyebrow": "Collector Guide",
+    "title": "Frequently Asked Questions",
+    "subtitle": "Everything you need to know about handmade Mashiko ceramics, care, and delivery.",
+    "items": [
+      {
+        "question": "Why does my piece look slightly different from the photograph?",
+        "answer": "Every vessel is thrown by hand and glazed in small kiln batches. Subtle shifts in glaze tone, ash mottling, and dimensions of a few millimeters are natural hallmarks of authentic wood- and gas-fired Mashiko ware."
+      },
+      {
+        "question": "Are Mashiko ceramics food-safe, dishwasher-safe, and microwave-safe?",
+        "answer": "Functional tableware is finished with food-safe glazes. We recommend hand washing with mild soap and avoiding sudden thermal shock (such as moving a vessel straight from a refrigerator into a hot oven or microwave)."
+      },
+      {
+        "question": "How are fragile ceramics packed for international shipping?",
+        "answer": "Each item is wrapped individually in cushioning paper, suspended in a double-walled carton, and shipped with full transit insurance and tracking from Japan."
+      },
+      {
+        "question": "Are customs duties or import taxes included?",
+        "answer": "Import duties, VAT, or local customs fees depend on your destination country and are determined by local customs authorities upon arrival."
+      },
+      {
+        "question": "What happens if an item arrives damaged or incorrect?",
+        "answer": "If a piece is damaged in transit or the wrong item is delivered, please contact us within 7 days of delivery with photos of the outer box and piece so we can arrange a replacement or refund."
+      },
+      {
+        "question": "Is this a live commercial store?",
+        "answer": "No. This site is a demonstration storefront showcasing Mashiko Pottery's catalog, multilingual experience, and simulated checkout flow. No real payments are processed and no physical orders are dispatched."
+      }
+    ],
+    "contactPrompt": "Still have a question about a specific vessel or potter?",
+    "contactLink": "Contact our studio team"
+  },
+  "shipping": {
+    "meta": {
+      "title": "Shipping & Returns – Mashiko Pottery",
+      "description": "Learn how Mashiko ceramics are packed, shipped worldwide with insurance, and covered for transit damage."
+    },
+    "eyebrow": "Fulfillment & Care",
+    "title": "Shipping & Returns",
+    "subtitle": "Thoughtful ceramic packaging, tracked international dispatch, and clear transit protection.",
+    "demoNotice": "Demonstration notice: Orders placed on this site are simulated for preview purposes; no physical parcels are dispatched.",
+    "sections": [
+      {
+        "title": "Dispatch & Handling",
+        "body": "In-stock pieces are inspected and packed in Mashiko within 2 to 4 business days. You receive a tracking number as soon as your parcel leaves Japan."
+      },
+      {
+        "title": "Double-Boxed Ceramic Packaging",
+        "body": "Each vessel is wrapped in protective kraft paper and cushioning, then nested inside a sturdy double-walled box to absorb vibration and impact during air transit."
+      },
+      {
+        "title": "International Transit & Customs",
+        "body": "Tracked international shipping typically arrives within 5 to 14 business days depending on destination and customs clearance. Any applicable local import duties or taxes are handled by the recipient."
+      },
+      {
+        "title": "Returns & Transit Damage",
+        "body": "All shipments are insured against breakage. If your piece arrives damaged or differs from your order, reach out within 7 days of delivery with photographs of the packaging and item. Because each handmade piece is one of a kind, we cannot accept returns for minor natural glaze variations."
+      }
+    ]
+  },
+  "contact": {
+    "meta": {
+      "title": "Contact – Mashiko Pottery",
+      "description": "Reach out with questions about Mashiko ceramics, potters, shipping, or wholesale inquiries."
+    },
+    "eyebrow": "Get in Touch",
+    "title": "Contact Us",
+    "subtitle": "Questions about a vessel, care instructions, or a potter's work? Send us a note below.",
+    "studioTitle": "Studio Desk",
+    "studioLocation": "Mashiko-machi, Haga District, Tochigi, Japan",
+    "studioHours": "Mon–Fri, 10:00–17:00 JST",
+    "studioEmail": "hello@mashiko-pottery.example",
+    "demoNotice": "This contact form runs in demonstration mode—submissions show instant confirmation without sending external email.",
+    "form": {
+      "nameLabel": "Your Name",
+      "namePlaceholder": "e.g. Aiko Tanaka",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "you@example.com",
+      "topicLabel": "Inquiry Topic",
+      "topics": {
+        "piece": "Question about a piece or potter",
+        "order": "Shipping & order support",
+        "wholesale": "Gallery or hospitality inquiry",
+        "other": "General question"
+      },
+      "messageLabel": "Message",
+      "messagePlaceholder": "Share the piece name, question, or details...",
+      "submitButton": "Send Message",
+      "submitting": "Sending...",
+      "validation": {
+        "nameRequired": "Please enter your name.",
+        "emailInvalid": "Please enter a valid email address.",
+        "messageTooShort": "Please enter a message of at least 10 characters."
+      },
+      "successToast": "Message received (demo). Thank you for reaching out!",
+      "successBannerTitle": "Thank you—your demo inquiry has been recorded.",
+      "successBannerBody": "In a live store this would notify our Mashiko studio team. You can submit another note anytime."
+    }
+  },
+  "privacy": {
+    "meta": {
+      "title": "Privacy Policy – Mashiko Pottery",
+      "description": "How Mashiko Pottery handles account, cart, and inquiry information in this demonstration storefront."
+    },
+    "eyebrow": "Legal",
+    "title": "Privacy Policy",
+    "lastUpdated": "Last updated: November 2026",
+    "intro": "Mashiko Pottery is operated as a demonstration storefront. This policy explains what information is handled when you browse the catalog, sign in, or test interactive forms.",
+    "sections": [
+      {
+        "heading": "1. Information Handled",
+        "body": "When you test account registration, cart persistence, or inquiry forms, the site may store your name, email address, and sample order details within the application session or browser storage solely to demonstrate storefront functionality."
+      },
+      {
+        "heading": "2. How Information Is Used",
+        "body": "Information is used to display localized pages, preserve your shopping cart state, and simulate order confirmation and studio inquiry workflows. We do not sell personal data or run third-party advertising trackers."
+      },
+      {
+        "heading": "3. Cookies & Local Storage",
+        "body": "Essential cookies and browser storage may be used to remember your selected language (English, Japanese, or Chinese), session state, and cart items."
+      },
+      {
+        "heading": "4. Contact",
+        "body": "If you have questions about this demonstration privacy policy, please reach out via our Contact page."
+      }
+    ]
+  },
+  "terms": {
+    "meta": {
+      "title": "Terms of Service – Mashiko Pottery",
+      "description": "Terms governing the use of the Mashiko Pottery demonstration storefront."
+    },
+    "eyebrow": "Legal",
+    "title": "Terms of Service",
+    "lastUpdated": "Last updated: November 2026",
+    "intro": "By accessing Mashiko Pottery, you agree to the following terms for using this demonstration storefront.",
+    "sections": [
+      {
+        "heading": "1. Demonstration Storefront",
+        "body": "This website is a demonstration e-commerce experience. Product listings, prices, cart totals, and order confirmations are illustrative; no real financial transactions are processed and no physical goods are shipped."
+      },
+      {
+        "heading": "2. Handmade Ceramic Variations",
+        "body": "Descriptions and photographs reflect the natural character of Mashiko-yaki ceramics, where minor differences in glaze, texture, and size are expected across handmade pieces."
+      },
+      {
+        "heading": "3. Intellectual Property",
+        "body": "All site copy, translations, layouts, and studio photography are presented for demonstration and portfolio purposes and may not be redistributed commercially without permission."
+      },
+      {
+        "heading": "4. Changes to Terms",
+        "body": "We may update these demonstration terms periodically as new storefront features are added or refined."
+      }
+    ]
+  }
+}

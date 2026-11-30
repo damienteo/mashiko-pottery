@@ -1,7 +1,9 @@
 {
   "title": "第一时间看到新作",
   "description": "来自益子工房的新作品与工作室随笔，有值得分享的内容时再寄出。",
-  "comingSoon": "通讯订阅即将推出",
+  "emailLabel": "电子邮箱地址",
   "placeholder": "您的电子邮箱地址",
-  "button": "订阅"
+  "button": "订阅",
+  "invalidEmail": "请输入有效的电子邮箱地址。",
+  "demoSuccess": "订阅成功（演示）：已记录 {email} 用于接收工作室更新。"
 }

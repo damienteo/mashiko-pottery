@@ -1,7 +1,9 @@
 {
   "title": "Be first to see new work",
   "description": "Studio notes and new pieces from Mashiko, sent occasionally when we have something worth sharing.",
-  "comingSoon": "Newsletter coming soon",
+  "emailLabel": "Email address",
   "placeholder": "Your email address",
-  "button": "Subscribe"
+  "button": "Subscribe",
+  "invalidEmail": "Please enter a valid email address.",
+  "demoSuccess": "Subscribed (demo): {email} has been noted for studio updates."
 }
