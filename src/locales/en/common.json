@@ -24,7 +24,8 @@
     "newPassword": "New Password",
     "confirmPassword": "Confirm Password",
     "updatePassword": "Update Password",
-    "passwordUpdated": "Your password has been updated."
+    "passwordUpdated": "Your password has been updated.",
+    "authCallbackError": "Your sign-in or recovery link was invalid or has expired. Please request a new link or sign in with your password."
   },
   "register": {
     "title": "Register",

@@ -33,6 +33,10 @@
         "title": "管理：商品管理",
         "description": "创建、编辑和删除商品。"
       },
+      "potters": {
+        "title": "管理：陶艺家管理",
+        "description": "创建、编辑和管理陶艺家资料。"
+      },
       "orders": {
         "title": "管理：订单管理",
         "description": "查看并处理客户订单。"

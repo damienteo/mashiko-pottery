@@ -33,6 +33,10 @@
         "title": "Admin: Manage Products",
         "description": "Create, edit, and remove products."
       },
+      "potters": {
+        "title": "Admin: Manage Potters",
+        "description": "Create, edit, and manage potter profiles."
+      },
       "orders": {
         "title": "Admin: Manage Orders",
         "description": "View and process customer orders."

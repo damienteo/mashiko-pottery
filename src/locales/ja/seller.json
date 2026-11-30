@@ -11,7 +11,15 @@
       "name": "名前",
       "bio": "自己紹介",
       "portfolio": "ポートフォリオ",
-      "style": "作風"
+      "style": "作風",
+      "image": "プロフィール画像",
+      "active": "公開ステータス",
+      "createdAt": "作成日",
+      "updatedAt": "最終更新日"
+    },
+    "status": {
+      "active": "公開中",
+      "inactive": "非公開"
     },
     "help": {
       "portfolio": "作品集の簡単な説明を入力してください。"

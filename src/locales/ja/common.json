@@ -24,7 +24,8 @@
     "newPassword": "新しいパスワード",
     "confirmPassword": "パスワード（確認）",
     "updatePassword": "パスワードを更新",
-    "passwordUpdated": "パスワードを更新しました。"
+    "passwordUpdated": "パスワードを更新しました。",
+    "authCallbackError": "ログインまたは再設定リンクが無効か、有効期限が切れています。新しいリンクを送信するか、パスワードでログインしてください。"
   },
   "register": {
     "title": "登録",

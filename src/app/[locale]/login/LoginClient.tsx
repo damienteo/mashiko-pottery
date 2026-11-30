@@ -20,6 +20,7 @@ type LoginMode = 'password' | 'magicLink' | 'forgotPassword'
 
 interface Props {
   callback: string
+  authCallbackError?: boolean
 }
 
 interface FormData {
@@ -27,7 +28,10 @@ interface FormData {
   password?: string
 }
 
-export default function LoginClient({ callback }: Props) {
+export default function LoginClient({
+  callback,
+  authCallbackError = false,
+}: Props) {
   const t = useTranslations('common')
   const locale = useLocale()
   const router = useRouter()
@@ -149,6 +153,15 @@ export default function LoginClient({ callback }: Props) {
             >
               {t('login.magicLinkTab')}
             </button>
+          </div>
+        )}
+
+        {authCallbackError && !emailSent && !resetSent && (
+          <div
+            role="alert"
+            className="mb-4 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-800"
+          >
+            {t('login.authCallbackError')}
           </div>
         )}
 
