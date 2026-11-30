@@ -3,6 +3,8 @@
   "unitG": "g",
   "dimensions": "Dimensions",
   "weight": "Weight",
+  "leadTime": "Dispatch",
+  "leadTimeValue": "Ships within {days} business days",
   "category": "Category",
   "tags": "Tags",
   "aboutPotter": "About the potter",

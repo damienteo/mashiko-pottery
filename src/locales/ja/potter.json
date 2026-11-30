@@ -8,6 +8,8 @@
   },
   "style": "作風",
   "active": "活動中",
+  "availableWorks": "購入可能な作品 {count}点",
+  "inactiveStudio": "現在休止中の工房",
   "yes": "はい",
   "no": "いいえ",
   "createdAt": "作成日",

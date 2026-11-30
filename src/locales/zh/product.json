@@ -3,6 +3,8 @@
   "unitG": "克",
   "dimensions": "尺寸",
   "weight": "重量",
+  "leadTime": "发货时间",
+  "leadTimeValue": "{days} 个工作日内发货",
   "category": "类别",
   "tags": "标签",
   "aboutPotter": "关于陶艺家",
