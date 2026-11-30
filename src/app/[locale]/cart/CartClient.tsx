@@ -18,13 +18,31 @@ import {
 } from '@/store/cartSlice'
 import { loadCartFromStorage } from '@/store/localStorage'
 import { selectCurrentUser } from '@/store/user/authSlice'
+import { selectUserProfile } from '@/store/user/userSlice'
 import Button from '@/components/ui/Button'
 import SmartImage from '@/components/ui/SmartImage'
 import { useToast } from '@/components/ui/Toast'
 import { logPurchase } from '@/lib/analytics'
+import CheckoutForm, {
+  type CheckoutSubmitPayload,
+} from '@/components/cart/CheckoutForm'
+import type { PaymentIntentResult, ShippingAddress } from '@/lib/payments/types'
 
 interface ConfirmedOrder {
   id: string
+  orderNumber?: string
+  status?: string
+  mode?: 'demo' | 'live'
+  payment?: PaymentIntentResult
+  shippingAddress?: ShippingAddress
+  items?: {
+    productId: number
+    title: string
+    unitPrice: number
+    quantity: number
+  }[]
+  subtotal?: number
+  shippingFee?: number
   totalAmount: number
   createdAt?: string
 }
@@ -40,10 +58,12 @@ export default function CartClient() {
   const cartCount = useAppSelector(selectCartCount)
   const cartTotal = useAppSelector(selectCartTotal)
   const user = useAppSelector(selectCurrentUser)
+  const userProfile = useAppSelector(selectUserProfile)
   const locale = useLocale()
 
   const { success, error: toastError } = useToast()
   const [hasMounted, setHasMounted] = useState(false)
+  const [isCheckingOut, setIsCheckingOut] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [confirmedOrder, setConfirmedOrder] = useState<ConfirmedOrder | null>(
     null
@@ -67,15 +87,27 @@ export default function CartClient() {
     }
   }, [dispatch, user, locale, fetchedLocale])
 
-  const handlePurchase = async () => {
+  const handlePurchase = async (payload: CheckoutSubmitPayload) => {
     if (isSubmitting || items.length === 0) return
     setIsSubmitting(true)
     try {
-      const res = await fetch('/api/orders', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items }),
-      })
+      const res = await fetch(
+        `/api/orders?locale=${encodeURIComponent(locale)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            items: items.map((item) => ({
+              id: item.id,
+              quantity: item.quantity,
+            })),
+            shippingAddress: payload.shippingAddress,
+            shippingMethod: payload.shippingMethod,
+            paymentMethod: payload.paymentMethod,
+            paymentDetails: payload.paymentDetails,
+          }),
+        }
+      )
       if (!res.ok) throw new Error('Purchase failed')
       const order: ConfirmedOrder = await res.json()
 
@@ -92,11 +124,8 @@ export default function CartClient() {
       })
 
       dispatch(clearCart())
-      setConfirmedOrder({
-        id: String(order.id),
-        totalAmount: order.totalAmount ?? cartTotal,
-        createdAt: order.createdAt,
-      })
+      setIsCheckingOut(false)
+      setConfirmedOrder(order)
       success(t('checkout.success'))
     } catch {
       toastError(t('checkout.error'))
@@ -113,32 +142,129 @@ export default function CartClient() {
 
   if (confirmedOrder) {
     return (
-      <div className="max-w-2xl mx-auto p-8">
+      <div className="max-w-2xl mx-auto p-6 sm:p-8">
         <section
           aria-live="polite"
-          className="rounded-lg border border-green-200 dark:border-green-800 bg-green-50/70 dark:bg-green-950/40 p-6 sm:p-8 text-center shadow-sm"
+          className="rounded-lg border border-green-200 dark:border-green-800 bg-green-50/70 dark:bg-green-950/40 p-6 sm:p-8 shadow-sm space-y-5"
         >
-          <h1 className="text-2xl font-serif font-semibold text-gray-900 dark:text-stone-100 mb-2">
-            {t('checkout.confirmation.title')}
-          </h1>
-          <p className="text-sm text-gray-700 dark:text-stone-300 mb-4">
-            {t('checkout.confirmation.demoNotice')}
-          </p>
-          <dl className="inline-grid grid-cols-[auto,1fr] gap-x-4 gap-y-2 text-left text-sm bg-white/80 dark:bg-[#1f1c19] rounded-md border border-green-100 dark:border-green-900 px-5 py-4 mb-6">
+          <div className="text-center">
+            <h1 className="text-2xl font-serif font-semibold text-gray-900 dark:text-stone-100 mb-2">
+              {t('checkout.confirmation.title')}
+            </h1>
+            <p className="text-sm text-gray-700 dark:text-stone-300">
+              {t('checkout.confirmation.demoNotice')}
+            </p>
+          </div>
+
+          <dl className="grid grid-cols-[auto,1fr] gap-x-6 gap-y-2.5 text-left text-sm bg-white/90 dark:bg-[#1f1c19] rounded-md border border-green-100 dark:border-green-900 px-5 py-4">
             <dt className="font-medium text-gray-600 dark:text-stone-400">
               {t('checkout.confirmation.orderId')}
             </dt>
             <dd className="font-mono text-gray-900 dark:text-stone-100">
-              {confirmedOrder.id}
+              {confirmedOrder.orderNumber ?? confirmedOrder.id}
             </dd>
-            <dt className="font-medium text-gray-600 dark:text-stone-400">
+            {confirmedOrder.payment?.maskedDetails && (
+              <>
+                <dt className="font-medium text-gray-600 dark:text-stone-400">
+                  {t('checkout.confirmation.paymentMethod')}
+                </dt>
+                <dd className="text-gray-900 dark:text-stone-100">
+                  {confirmedOrder.payment.maskedDetails}
+                </dd>
+              </>
+            )}
+            {confirmedOrder.payment?.transactionId && (
+              <>
+                <dt className="font-medium text-gray-600 dark:text-stone-400">
+                  {t('checkout.confirmation.transactionId')}
+                </dt>
+                <dd className="font-mono text-xs text-gray-900 dark:text-stone-100 break-all">
+                  {confirmedOrder.payment.transactionId}
+                </dd>
+              </>
+            )}
+            {confirmedOrder.shippingAddress && (
+              <>
+                <dt className="font-medium text-gray-600 dark:text-stone-400">
+                  {t('checkout.confirmation.shippingTo')}
+                </dt>
+                <dd className="text-gray-900 dark:text-stone-100">
+                  {confirmedOrder.shippingAddress.fullName}, 〒
+                  {confirmedOrder.shippingAddress.postalCode}{' '}
+                  {confirmedOrder.shippingAddress.prefecture}{' '}
+                  {confirmedOrder.shippingAddress.city}{' '}
+                  {confirmedOrder.shippingAddress.street}
+                </dd>
+              </>
+            )}
+            {typeof confirmedOrder.subtotal === 'number' && (
+              <>
+                <dt className="font-medium text-gray-600 dark:text-stone-400">
+                  {t('checkout.confirmation.subtotal')}
+                </dt>
+                <dd className="tabular-nums text-gray-900 dark:text-stone-100">
+                  ¥{confirmedOrder.subtotal.toLocaleString()}
+                </dd>
+              </>
+            )}
+            {typeof confirmedOrder.shippingFee === 'number' && (
+              <>
+                <dt className="font-medium text-gray-600 dark:text-stone-400">
+                  {t('checkout.confirmation.shippingFee')}
+                </dt>
+                <dd className="tabular-nums text-gray-900 dark:text-stone-100">
+                  {confirmedOrder.shippingFee === 0
+                    ? t('checkout.delivery.free')
+                    : `¥${confirmedOrder.shippingFee.toLocaleString()}`}
+                </dd>
+              </>
+            )}
+            <dt className="font-semibold text-gray-900 dark:text-stone-100 pt-1 border-t border-stone-200 dark:border-stone-800">
               {t('checkout.confirmation.total')}
             </dt>
-            <dd className="font-semibold text-gray-900 dark:text-stone-100">
+            <dd className="font-semibold text-gray-900 dark:text-stone-100 tabular-nums pt-1 border-t border-stone-200 dark:border-stone-800">
               ¥{confirmedOrder.totalAmount.toLocaleString()}
             </dd>
           </dl>
-          <div>
+
+          {confirmedOrder.payment?.instructions &&
+            confirmedOrder.payment.instructions.length > 0 && (
+              <div className="rounded-md border border-amber-200 dark:border-amber-800 bg-amber-50/80 dark:bg-amber-950/40 px-4 py-3 text-xs text-amber-900 dark:text-amber-200 space-y-1">
+                <p className="font-semibold">
+                  {t('checkout.confirmation.instructions')}
+                </p>
+                {confirmedOrder.payment.instructions.map((line, idx) => (
+                  <p key={idx} className="font-mono">
+                    {line}
+                  </p>
+                ))}
+              </div>
+            )}
+
+          {confirmedOrder.items && confirmedOrder.items.length > 0 && (
+            <div className="rounded-md bg-white/90 dark:bg-[#1f1c19] border border-green-100 dark:border-green-900 px-5 py-3 text-sm">
+              <p className="font-medium text-gray-700 dark:text-stone-300 mb-2">
+                {t('checkout.confirmation.items')}
+              </p>
+              <ul className="space-y-1.5">
+                {confirmedOrder.items.map((item) => (
+                  <li
+                    key={item.productId}
+                    className="flex justify-between gap-2 text-gray-800 dark:text-stone-200"
+                  >
+                    <span>
+                      {item.title} × {item.quantity}
+                    </span>
+                    <span className="tabular-nums">
+                      ¥{(item.unitPrice * item.quantity).toLocaleString()}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div className="text-center">
             <Link href={`/${locale}/products`}>
               <Button variant="primary">{t('cart.continueShopping')}</Button>
             </Link>
@@ -155,99 +281,112 @@ export default function CartClient() {
       </h1>
       {items.length > 0 ? (
         <div className="lg:grid lg:grid-cols-12 lg:gap-10 items-start">
-          <ul className="lg:col-span-8 divide-y divide-stone-200 dark:divide-stone-800 border-t border-b border-stone-200 dark:border-stone-800 bg-white dark:bg-[#201d1a] rounded-lg px-4 sm:px-6">
-            {items.map((item) => (
-              <li
-                key={item.id}
-                className="py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
-              >
-                <div className="flex items-center gap-4 min-w-0">
-                  {item.image ? (
-                    <div className="w-20 h-20 relative shrink-0 overflow-hidden rounded-md bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700">
-                      <SmartImage
-                        src={item.image}
-                        alt={item.title}
-                        fill
-                        sizes="80px"
-                        className="object-cover"
-                      />
-                    </div>
-                  ) : (
-                    <div
-                      className="w-20 h-20 shrink-0 rounded-md bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 flex items-center justify-center text-xs text-stone-400 dark:text-stone-500"
-                      aria-label={t('cart.noImage')}
-                    >
-                      {t('cart.noImage')}
-                    </div>
-                  )}
-                  <div className="min-w-0">
-                    <p className="font-serif font-medium text-stone-900 dark:text-stone-100 break-words">
-                      {item.title}
-                    </p>
-                    <p className="text-sm text-stone-600 dark:text-stone-400 tabular-nums mt-0.5">
-                      {t('cart.unitPrice')}: ¥{item.price.toLocaleString()}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between sm:justify-end gap-4 sm:gap-6">
-                  <div className="inline-flex items-center rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412]">
-                    <button
-                      type="button"
-                      aria-label={t('cart.decreaseQuantity')}
-                      onClick={() =>
-                        dispatch(
-                          updateQuantity({
-                            id: item.id,
-                            quantity: item.quantity - 1,
-                          })
-                        )
-                      }
-                      className="px-3 py-1 text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors cursor-pointer"
-                    >
-                      −
-                    </button>
-                    <span className="px-3 py-1 text-sm font-medium text-stone-900 dark:text-stone-100 min-w-[2rem] text-center tabular-nums">
-                      {item.quantity}
-                    </span>
-                    <button
-                      type="button"
-                      aria-label={t('cart.increaseQuantity')}
-                      disabled={
-                        typeof item.stock === 'number' &&
-                        item.stock > 0 &&
-                        item.quantity >= item.stock
-                      }
-                      onClick={() =>
-                        dispatch(
-                          updateQuantity({
-                            id: item.id,
-                            quantity: item.quantity + 1,
-                          })
-                        )
-                      }
-                      className="px-3 py-1 text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
-                    >
-                      +
-                    </button>
-                  </div>
-
-                  <span className="text-sm font-medium text-stone-900 dark:text-stone-100 min-w-[6rem] text-right tabular-nums">
-                    {t('cart.lineTotal')}: ¥
-                    {(item.price * item.quantity).toLocaleString()}
-                  </span>
-
-                  <button
-                    type="button"
-                    onClick={() => dispatch(removeFromCart(item.id))}
-                    className="text-xs font-medium text-stone-500 dark:text-stone-400 hover:text-red-700 dark:hover:text-red-400 hover:underline cursor-pointer"
+          <div className="lg:col-span-8">
+            {isCheckingOut && user ? (
+              <CheckoutForm
+                subtotal={cartTotal}
+                defaultEmail={user.email ?? ''}
+                userProfile={userProfile}
+                isSubmitting={isSubmitting}
+                onBack={() => setIsCheckingOut(false)}
+                onSubmit={handlePurchase}
+              />
+            ) : (
+              <ul className="divide-y divide-stone-200 dark:divide-stone-800 border-t border-b border-stone-200 dark:border-stone-800 bg-white dark:bg-[#201d1a] rounded-lg px-4 sm:px-6">
+                {items.map((item) => (
+                  <li
+                    key={item.id}
+                    className="py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
                   >
-                    {t('cart.remove')}
-                  </button>
-                </div>
-              </li>
-            ))}
-          </ul>
+                    <div className="flex items-center gap-4 min-w-0">
+                      {item.image ? (
+                        <div className="w-20 h-20 relative shrink-0 overflow-hidden rounded-md bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700">
+                          <SmartImage
+                            src={item.image}
+                            alt={item.title}
+                            fill
+                            sizes="80px"
+                            className="object-cover"
+                          />
+                        </div>
+                      ) : (
+                        <div
+                          className="w-20 h-20 shrink-0 rounded-md bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 flex items-center justify-center text-xs text-stone-400 dark:text-stone-500"
+                          aria-label={t('cart.noImage')}
+                        >
+                          {t('cart.noImage')}
+                        </div>
+                      )}
+                      <div className="min-w-0">
+                        <p className="font-serif font-medium text-stone-900 dark:text-stone-100 break-words">
+                          {item.title}
+                        </p>
+                        <p className="text-sm text-stone-600 dark:text-stone-400 tabular-nums mt-0.5">
+                          {t('cart.unitPrice')}: ¥{item.price.toLocaleString()}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between sm:justify-end gap-4 sm:gap-6">
+                      <div className="inline-flex items-center rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412]">
+                        <button
+                          type="button"
+                          aria-label={t('cart.decreaseQuantity')}
+                          onClick={() =>
+                            dispatch(
+                              updateQuantity({
+                                id: item.id,
+                                quantity: item.quantity - 1,
+                              })
+                            )
+                          }
+                          className="px-3 py-1 text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors cursor-pointer"
+                        >
+                          −
+                        </button>
+                        <span className="px-3 py-1 text-sm font-medium text-stone-900 dark:text-stone-100 min-w-[2rem] text-center tabular-nums">
+                          {item.quantity}
+                        </span>
+                        <button
+                          type="button"
+                          aria-label={t('cart.increaseQuantity')}
+                          disabled={
+                            typeof item.stock === 'number' &&
+                            item.stock > 0 &&
+                            item.quantity >= item.stock
+                          }
+                          onClick={() =>
+                            dispatch(
+                              updateQuantity({
+                                id: item.id,
+                                quantity: item.quantity + 1,
+                              })
+                            )
+                          }
+                          className="px-3 py-1 text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                        >
+                          +
+                        </button>
+                      </div>
+
+                      <span className="text-sm font-medium text-stone-900 dark:text-stone-100 min-w-[6rem] text-right tabular-nums">
+                        {t('cart.lineTotal')}: ¥
+                        {(item.price * item.quantity).toLocaleString()}
+                      </span>
+
+                      <button
+                        type="button"
+                        onClick={() => dispatch(removeFromCart(item.id))}
+                        className="text-xs font-medium text-stone-500 dark:text-stone-400 hover:text-red-700 dark:hover:text-red-400 hover:underline cursor-pointer"
+                      >
+                        {t('cart.remove')}
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
 
           <aside className="mt-8 lg:mt-0 lg:col-span-4 lg:sticky lg:top-24 rounded-lg border border-stone-200 dark:border-stone-800 bg-stone-100 dark:bg-[#201d1a] p-6 space-y-5">
             <h2 className="text-lg font-serif font-semibold text-stone-900 dark:text-stone-100">
@@ -270,16 +409,15 @@ export default function CartClient() {
             </p>
 
             {user ? (
-              <Button
-                variant="primary"
-                className="w-full"
-                disabled={isSubmitting}
-                onClick={() => {
-                  void handlePurchase()
-                }}
-              >
-                {isSubmitting ? t('checkout.processing') : t('checkout.button')}
-              </Button>
+              isCheckingOut ? null : (
+                <Button
+                  variant="primary"
+                  className="w-full"
+                  onClick={() => setIsCheckingOut(true)}
+                >
+                  {t('checkout.button')}
+                </Button>
+              )
             ) : (
               <div className="space-y-3">
                 <p className="text-xs text-stone-600 dark:text-stone-400">
