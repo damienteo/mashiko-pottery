@@ -1,9 +1,9 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { useAppDispatch } from '@/store/hooks'
-import { addToCart } from '@/store/cartSlice'
+import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import { addToCart, selectCartItems } from '@/store/cartSlice'
 import Button from '@/components/ui/Button'
 import { useToast } from '@/components/ui/Toast'
 import { logAddToCart } from '@/lib/analytics'
@@ -25,14 +25,29 @@ export default function AddToCartControls({
 }: AddToCartControlsProps) {
   const t = useTranslations('product')
   const dispatch = useAppDispatch()
+  const cartItems = useAppSelector(selectCartItems)
   const { success } = useToast()
 
+  const [hasMounted, setHasMounted] = useState(false)
+
+  useEffect(() => {
+    setHasMounted(true)
+  }, [])
+
   const soldOut = stock === 0
-  const maxQuantity = typeof stock === 'number' && stock > 0 ? stock : 10
+  const inCartQty = hasMounted
+    ? (cartItems.find((item) => item.id === productId)?.quantity ?? 0)
+    : 0
+  const remainingStock =
+    typeof stock === 'number' && stock > 0 ? Math.max(0, stock - inCartQty) : 10
+  const maxReached =
+    !soldOut && typeof stock === 'number' && stock > 0 && remainingStock === 0
+  const maxQuantity = remainingStock > 0 ? remainingStock : 1
   const [quantity, setQuantity] = useState(1)
+  const clampedQuantity = Math.min(quantity, maxQuantity)
 
   const handleDecrement = () => {
-    setQuantity((q) => Math.max(1, q - 1))
+    setQuantity((q) => Math.max(1, Math.min(q, maxQuantity) - 1))
   }
 
   const handleIncrement = () => {
@@ -40,18 +55,20 @@ export default function AddToCartControls({
   }
 
   const handleAddToCart = () => {
-    if (soldOut) return
+    if (soldOut || maxReached) return
     dispatch(
       addToCart({
         id: productId,
         title,
         price,
-        quantity,
+        quantity: clampedQuantity,
         image,
+        stock,
       })
     )
-    logAddToCart({ id: productId, title, price }, quantity)
-    success(t('addedToCart', { title, quantity }))
+    logAddToCart({ id: productId, title, price }, clampedQuantity)
+    success(t('addedToCart', { title, quantity: clampedQuantity }))
+    setQuantity(1)
   }
 
   return (
@@ -63,19 +80,19 @@ export default function AddToCartControls({
         <button
           type="button"
           onClick={handleDecrement}
-          disabled={soldOut || quantity <= 1}
+          disabled={soldOut || maxReached || clampedQuantity <= 1}
           aria-label={t('decreaseQuantity')}
           className="px-3 py-2 text-gray-700 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         >
           −
         </button>
         <span className="px-3 py-2 text-sm font-medium min-w-[2.25rem] text-center">
-          {soldOut ? 0 : quantity}
+          {soldOut || maxReached ? 0 : clampedQuantity}
         </span>
         <button
           type="button"
           onClick={handleIncrement}
-          disabled={soldOut || quantity >= maxQuantity}
+          disabled={soldOut || maxReached || clampedQuantity >= maxQuantity}
           aria-label={t('increaseQuantity')}
           className="px-3 py-2 text-gray-700 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         >
@@ -86,7 +103,7 @@ export default function AddToCartControls({
       <Button
         type="button"
         variant="primary"
-        disabled={soldOut}
+        disabled={soldOut || maxReached}
         onClick={handleAddToCart}
         className="disabled:opacity-50 disabled:cursor-not-allowed"
       >

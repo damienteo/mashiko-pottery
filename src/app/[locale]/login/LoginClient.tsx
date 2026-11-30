@@ -10,7 +10,6 @@ import Button from '@/components/ui/Button'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import {
   signInWithPasswordOrOtp,
-  selectAuthLoading,
   selectAuthError,
 } from '@/store/user/authSlice'
 
@@ -38,7 +37,6 @@ const schema = yup.object({
 export default function LoginClient({ callback }: Props) {
   const t = useTranslations('common')
   const dispatch = useAppDispatch()
-  const isLoading = useAppSelector(selectAuthLoading)
   const authError = useAppSelector(selectAuthError)
   const [emailSent, setEmailSent] = useState(false)
 
@@ -60,49 +58,45 @@ export default function LoginClient({ callback }: Props) {
   }
 
   return (
-    <div className="max-w-md mx-auto mt-16 p-8 border rounded shadow-sm bg-white">
-      <h1 className="text-2xl font-bold mb-6">{t('login.title')}</h1>
+    <div className="px-4 py-10 sm:py-16">
+      <div className="max-w-md mx-auto p-6 sm:p-8 border rounded shadow-sm bg-white">
+        <h1 className="text-2xl font-bold mb-6">{t('login.title')}</h1>
 
-      {emailSent && (
-        <div className="text-center space-y-4">
-          <p>
-            {t('login.magicLinkSent')} {t('login.checkYourInbox')}
-          </p>
-        </div>
-      )}
-      <form
-        onSubmit={(e) => {
-          void handleSubmit(onSubmit)(e)
-        }}
-        className="space-y-4"
-        autoComplete="on"
-      >
-        <div>
-          <label htmlFor="email" className="block mb-1">
-            {t('login.email')}
-          </label>
-          <input
-            id="email"
-            type="email"
-            autoComplete="email"
-            {...register('email')}
-            className={`w-full p-2 border rounded ${errors.email ? 'border-red-600' : ''}`}
-          />
-          {errors.email?.message && (
-            <p className="text-red-600 mt-1">{t(errors.email.message)}</p>
-          )}
-        </div>
-        {authError && <p className="text-red-600 text-sm">{authError}</p>}
-        <Button
-          type="submit"
-          disabled={isSubmitting || isLoading}
-          className="w-full"
+        {emailSent && (
+          <div className="text-center space-y-4">
+            <p>
+              {t('login.magicLinkSent')} {t('login.checkYourInbox')}
+            </p>
+          </div>
+        )}
+        <form
+          onSubmit={(e) => {
+            void handleSubmit(onSubmit)(e)
+          }}
+          className="space-y-4"
+          autoComplete="on"
         >
-          {isSubmitting || isLoading
-            ? t('login.sending')
-            : t('login.sendMagicLink')}
-        </Button>
-      </form>
+          <div>
+            <label htmlFor="email" className="block mb-1">
+              {t('login.email')}
+            </label>
+            <input
+              id="email"
+              type="email"
+              autoComplete="email"
+              {...register('email')}
+              className={`w-full p-2 border rounded ${errors.email ? 'border-red-600' : ''}`}
+            />
+            {errors.email?.message && (
+              <p className="text-red-600 mt-1">{t(errors.email.message)}</p>
+            )}
+          </div>
+          {authError && <p className="text-red-600 text-sm">{authError}</p>}
+          <Button type="submit" disabled={isSubmitting} className="w-full">
+            {isSubmitting ? t('login.sending') : t('login.sendMagicLink')}
+          </Button>
+        </form>
+      </div>
     </div>
   )
 }

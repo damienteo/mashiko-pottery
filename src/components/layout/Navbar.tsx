@@ -188,8 +188,12 @@ export default function Navbar() {
             {/* Drawer panel */}
             <div
               id="mobile-navigation-drawer"
-              className={`fixed top-0 right-0 h-full w-56 bg-white p-6 shadow transform transition-transform duration-300 ease-in-out pointer-events-auto ${
-                menuOpen ? 'translate-x-0' : 'translate-x-full'
+              aria-hidden={!menuOpen}
+              inert={!menuOpen}
+              className={`fixed top-0 right-0 h-full w-56 bg-white p-6 shadow transform transition-all duration-300 ease-in-out pointer-events-auto ${
+                menuOpen
+                  ? 'translate-x-0 visible'
+                  : 'translate-x-full invisible pointer-events-none'
               }`}
             >
               <div className="flex justify-end mb-4">

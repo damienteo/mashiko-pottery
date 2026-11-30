@@ -138,7 +138,7 @@ export default async function ProductDetails({
           <p className="mb-4 text-xs text-gray-600 rounded border border-gray-200 bg-gray-50 px-3 py-2">
             {t('insuredPackagingNote')}
           </p>
-          <p className="mb-4 text-gray-700 text-justify">
+          <p className="mb-4 text-gray-700 text-left leading-relaxed">
             {product.description[locale]}
           </p>
           {(dimensionsStr || weightStr) && (
@@ -216,7 +216,7 @@ export default async function ProductDetails({
                     </div>
                   ) : null}
                   {potter.bio?.[locale] && (
-                    <p className="mt-2 text-sm text-gray-700 line-clamp-3 text-justify">
+                    <p className="mt-2 text-sm text-gray-700 line-clamp-3 text-left leading-relaxed">
                       {potter.bio[locale]}
                     </p>
                   )}

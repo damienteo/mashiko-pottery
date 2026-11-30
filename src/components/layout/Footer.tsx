@@ -9,7 +9,7 @@ export default async function Footer() {
     <footer className="bg-white border-t border-gray-200 py-8 px-4">
       <nav
         aria-label="Footer navigation"
-        className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-3 text-sm text-gray-700"
+        className="flex flex-wrap justify-center gap-x-4 sm:gap-x-6 gap-y-2 mb-3 text-sm text-gray-700"
       >
         <IntentLink href={`/${locale}/products`} className="hover:underline">
           {t('footer.nav.shop')}
