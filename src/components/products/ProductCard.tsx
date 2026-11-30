@@ -77,7 +77,7 @@ export default function ProductCard({
           ) : null}
         </div>
         <div className="mt-3 flex flex-col items-center text-center">
-          <h3 className="text-lg leading-snug font-serif line-clamp-1">
+          <h3 className="text-lg leading-snug font-serif line-clamp-2">
             {title}
           </h3>
           <p className="text-gray-800">{formatYen(product.price)}</p>

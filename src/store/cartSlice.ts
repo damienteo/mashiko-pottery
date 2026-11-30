@@ -46,8 +46,28 @@ const cartSlice = createSlice({
   reducers: {
     addToCart(state, action: PayloadAction<CartItem>) {
       const idx = state.items.findIndex((i) => i.id === action.payload.id)
-      if (idx >= 0) state.items[idx].quantity += action.payload.quantity
-      else state.items.push(action.payload)
+      if (idx >= 0) {
+        const item = state.items[idx]
+        const stockCap =
+          typeof action.payload.stock === 'number'
+            ? action.payload.stock
+            : item.stock
+        if (typeof stockCap === 'number') {
+          item.stock = stockCap
+        }
+        const nextQty = item.quantity + action.payload.quantity
+        item.quantity =
+          typeof stockCap === 'number' && stockCap > 0
+            ? Math.min(stockCap, nextQty)
+            : nextQty
+      } else {
+        const stockCap = action.payload.stock
+        const qty =
+          typeof stockCap === 'number' && stockCap > 0
+            ? Math.min(stockCap, action.payload.quantity)
+            : action.payload.quantity
+        state.items.push({ ...action.payload, quantity: qty })
+      }
     },
     removeFromCart(state, action: PayloadAction<number>) {
       state.items = state.items.filter((i) => i.id !== action.payload)
@@ -63,7 +83,10 @@ const cartSlice = createSlice({
       const existing = state.items.find((item) => item.id === id)
       if (existing) {
         if (quantity > 0) {
-          existing.quantity = quantity
+          existing.quantity =
+            typeof existing.stock === 'number' && existing.stock > 0
+              ? Math.min(existing.stock, quantity)
+              : quantity
         } else {
           state.items = state.items.filter((item) => item.id !== id)
         }

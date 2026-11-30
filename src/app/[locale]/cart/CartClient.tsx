@@ -168,7 +168,7 @@ export default function CartClient() {
                     </div>
                   )}
                   <div className="min-w-0">
-                    <p className="font-medium text-gray-900 truncate">
+                    <p className="font-medium text-gray-900 break-words">
                       {item.title}
                     </p>
                     <p className="text-sm text-gray-600">
@@ -200,6 +200,11 @@ export default function CartClient() {
                     <button
                       type="button"
                       aria-label={t('cart.increaseQuantity')}
+                      disabled={
+                        typeof item.stock === 'number' &&
+                        item.stock > 0 &&
+                        item.quantity >= item.stock
+                      }
                       onClick={() =>
                         dispatch(
                           updateQuantity({
@@ -208,7 +213,7 @@ export default function CartClient() {
                           })
                         )
                       }
-                      className="px-3 py-1 text-gray-700 hover:bg-gray-100 transition-colors"
+                      className="px-3 py-1 text-gray-700 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                     >
                       +
                     </button>
