@@ -93,7 +93,10 @@ export default async function ProductDetails({
               </>
             )}
             <li aria-hidden="true">/</li>
-            <li aria-current="page" className="text-gray-900 font-medium truncate">
+            <li
+              aria-current="page"
+              className="text-gray-900 font-medium truncate"
+            >
               {title}
             </li>
           </ol>
