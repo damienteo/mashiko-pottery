@@ -30,5 +30,13 @@
     "title": "Shop by Form",
     "subtitle": "Explore traditional Mashiko silhouettes",
     "viewAll": "All pieces"
+  },
+  "heritage": {
+    "eyebrow": "Mingei Craft Tradition",
+    "title": "Rooted in Mashiko clay since 1853",
+    "body": "Nestled in Tochigi Prefecture, Mashiko is celebrated for warm, iron-rich stoneware shaped for everyday ritual. We partner directly with independent studios so every vessel arrives with its maker's story intact.",
+    "ctaPrimary": "Read our story",
+    "ctaSecondary": "Browse all pieces",
+    "imageAlt": "Handcrafted Mashiko stoneware vessels"
   }
 }
