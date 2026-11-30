@@ -65,7 +65,8 @@ export default function CartClient() {
       if (!res.ok) throw new Error('Purchase failed')
       const order: ConfirmedOrder = await res.json()
 
-      const numericId = Number(String(order.id).replace(/\D/g, '')) || Date.now()
+      const numericId =
+        Number(String(order.id).replace(/\D/g, '')) || Date.now()
       logPurchase({
         id: numericId,
         total: order.totalAmount ?? cartTotal,
