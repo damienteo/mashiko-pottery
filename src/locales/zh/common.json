@@ -32,6 +32,21 @@
   },
   "error": "发生错误",
   "menu": "菜单",
+  "closeMenu": "关闭菜单",
+  "demoBanner": "演示商店 — 本网站为益子烧在线商店演示版，不会处理真实订单或付款。",
+  "notFound": {
+    "code": "404",
+    "title": "页面未找到",
+    "description": "您访问的页面不存在或已被移动。",
+    "backHome": "返回首页",
+    "browseProducts": "浏览商品"
+  },
+  "errorPage": {
+    "title": "出错了",
+    "description": "加载此页面时发生意外错误，请重试。",
+    "retry": "重试",
+    "backHome": "返回首页"
+  },
   "site": {
     "title": "Mashiko Pottery"
   },

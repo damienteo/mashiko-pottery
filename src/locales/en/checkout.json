@@ -2,5 +2,13 @@
   "button": "Checkout",
   "redirecting": "Redirecting to login…",
   "success": "Order placed successfully!",
-  "error": "Failed to place order. Please try again."
+  "error": "Failed to place order. Please try again.",
+  "loginRequired": "Please sign in to proceed to checkout.",
+  "processing": "Placing order…",
+  "confirmation": {
+    "title": "Simulated Order Confirmation",
+    "orderId": "Order ID",
+    "total": "Order Total",
+    "demoNotice": "This is a simulated demo order. No real payment was processed and no items will be shipped."
+  }
 }

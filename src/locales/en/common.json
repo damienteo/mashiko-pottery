@@ -32,6 +32,21 @@
   },
   "error": "An error occurred",
   "menu": "Menu",
+  "closeMenu": "Close menu",
+  "demoBanner": "Demo Storefront — This site is a demonstration of Mashiko Pottery. No real orders or payments are processed.",
+  "notFound": {
+    "code": "404",
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or may have been moved.",
+    "backHome": "Return Home",
+    "browseProducts": "Browse Products"
+  },
+  "errorPage": {
+    "title": "Something went wrong",
+    "description": "We encountered an unexpected error while loading this page. Please try again.",
+    "retry": "Try Again",
+    "backHome": "Return Home"
+  },
   "site": {
     "title": "Mashiko Pottery"
   },
