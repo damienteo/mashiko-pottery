@@ -7,5 +7,8 @@
   "empty": "您的购物车是空的。",
   "reAdd": "重新加入购物车",
   "total": "总计",
-  "continueShopping": "继续购物"
+  "continueShopping": "继续购物",
+  "decreaseQuantity": "减少数量",
+  "increaseQuantity": "增加数量",
+  "noImage": "暂无图片"
 }

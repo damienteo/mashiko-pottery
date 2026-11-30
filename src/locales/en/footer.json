@@ -3,6 +3,11 @@
     "shop": "Shop",
     "about": "About",
     "faq": "FAQ",
+    "shipping": "Shipping & Returns",
     "contact": "Contact"
+  },
+  "legal": {
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service"
   }
 }

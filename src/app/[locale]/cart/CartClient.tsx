@@ -1,0 +1,276 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import { useLocale, useTranslations } from 'next-intl'
+import Link from 'next/link'
+import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import {
+  clearCart,
+  fetchCart,
+  removeFromCart,
+  selectCartCount,
+  selectCartError,
+  selectCartItems,
+  selectCartLoading,
+  selectCartTotal,
+  updateQuantity,
+} from '@/store/cartSlice'
+import { selectCurrentUser } from '@/store/user/authSlice'
+import Button from '@/components/ui/Button'
+import SmartImage from '@/components/ui/SmartImage'
+import { useToast } from '@/components/ui/Toast'
+import { logPurchase } from '@/lib/analytics'
+
+interface ConfirmedOrder {
+  id: string
+  totalAmount: number
+  createdAt?: string
+}
+
+export default function CartClient() {
+  const t = useTranslations()
+  const dispatch = useAppDispatch()
+
+  const items = useAppSelector(selectCartItems)
+  const isLoading = useAppSelector(selectCartLoading)
+  const error = useAppSelector(selectCartError)
+  const cartCount = useAppSelector(selectCartCount)
+  const cartTotal = useAppSelector(selectCartTotal)
+  const user = useAppSelector(selectCurrentUser)
+  const locale = useLocale()
+
+  const { success, error: toastError } = useToast()
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [confirmedOrder, setConfirmedOrder] = useState<ConfirmedOrder | null>(
+    null
+  )
+
+  useEffect(() => {
+    document.title = `${t('cart.title')} (${cartCount}) — Mashiko Pottery`
+  }, [cartCount, t])
+
+  useEffect(() => {
+    dispatch(fetchCart())
+  }, [dispatch])
+
+  const handlePurchase = async () => {
+    if (isSubmitting || items.length === 0) return
+    setIsSubmitting(true)
+    try {
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items }),
+      })
+      if (!res.ok) throw new Error('Purchase failed')
+      const order: ConfirmedOrder = await res.json()
+
+      const numericId =
+        Number(String(order.id).replace(/\D/g, '')) || Date.now()
+      logPurchase({
+        id: numericId,
+        total: order.totalAmount ?? cartTotal,
+        items: items.map((item) => ({
+          id: item.id,
+          quantity: item.quantity,
+          price: item.price,
+        })),
+      })
+
+      dispatch(clearCart())
+      setConfirmedOrder({
+        id: String(order.id),
+        totalAmount: order.totalAmount ?? cartTotal,
+        createdAt: order.createdAt,
+      })
+      success(t('checkout.success'))
+    } catch {
+      toastError(t('checkout.error'))
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  if (isLoading) return <p className="p-8 text-center">{t('common.loading')}</p>
+  if (error)
+    return <p className="p-8 text-center text-red-600">{t('common.error')}</p>
+
+  if (confirmedOrder) {
+    return (
+      <div className="max-w-2xl mx-auto p-8">
+        <section
+          aria-live="polite"
+          className="rounded-lg border border-green-200 bg-green-50/70 p-6 sm:p-8 text-center shadow-sm"
+        >
+          <h1 className="text-2xl font-serif font-semibold text-gray-900 mb-2">
+            {t('checkout.confirmation.title')}
+          </h1>
+          <p className="text-sm text-gray-700 mb-4">
+            {t('checkout.confirmation.demoNotice')}
+          </p>
+          <dl className="inline-grid grid-cols-[auto,1fr] gap-x-4 gap-y-2 text-left text-sm bg-white/80 rounded-md border border-green-100 px-5 py-4 mb-6">
+            <dt className="font-medium text-gray-600">
+              {t('checkout.confirmation.orderId')}
+            </dt>
+            <dd className="font-mono text-gray-900">{confirmedOrder.id}</dd>
+            <dt className="font-medium text-gray-600">
+              {t('checkout.confirmation.total')}
+            </dt>
+            <dd className="font-semibold text-gray-900">
+              ¥{confirmedOrder.totalAmount.toLocaleString()}
+            </dd>
+          </dl>
+          <div>
+            <Link href={`/${locale}/products`}>
+              <Button variant="primary">{t('cart.continueShopping')}</Button>
+            </Link>
+          </div>
+        </section>
+      </div>
+    )
+  }
+
+  return (
+    <div className="max-w-4xl mx-auto p-6 sm:p-8">
+      <h1 className="text-2xl font-serif font-bold mb-6">{t('cart.title')}</h1>
+      {items.length > 0 ? (
+        <>
+          <ul className="divide-y divide-gray-200 border-t border-b border-gray-200">
+            {items.map((item) => (
+              <li
+                key={item.id}
+                className="py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+              >
+                <div className="flex items-center gap-4 min-w-0">
+                  {item.image ? (
+                    <div className="w-16 h-16 relative shrink-0 overflow-hidden rounded bg-gray-100">
+                      <SmartImage
+                        src={item.image}
+                        alt={item.title}
+                        fill
+                        sizes="64px"
+                        className="object-cover"
+                      />
+                    </div>
+                  ) : (
+                    <div
+                      className="w-16 h-16 shrink-0 rounded bg-gray-100 flex items-center justify-center text-xs text-gray-400"
+                      aria-label={t('cart.noImage')}
+                    >
+                      {t('cart.noImage')}
+                    </div>
+                  )}
+                  <div className="min-w-0">
+                    <p className="font-medium text-gray-900 truncate">
+                      {item.title}
+                    </p>
+                    <p className="text-sm text-gray-600">
+                      {t('cart.unitPrice')}: ¥{item.price.toLocaleString()}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between sm:justify-end gap-4 sm:gap-6">
+                  <div className="inline-flex items-center rounded border border-gray-300 bg-white">
+                    <button
+                      type="button"
+                      aria-label={t('cart.decreaseQuantity')}
+                      onClick={() =>
+                        dispatch(
+                          updateQuantity({
+                            id: item.id,
+                            quantity: item.quantity - 1,
+                          })
+                        )
+                      }
+                      className="px-3 py-1 text-gray-700 hover:bg-gray-100 transition-colors"
+                    >
+                      −
+                    </button>
+                    <span className="px-3 py-1 text-sm font-medium min-w-[2rem] text-center">
+                      {item.quantity}
+                    </span>
+                    <button
+                      type="button"
+                      aria-label={t('cart.increaseQuantity')}
+                      onClick={() =>
+                        dispatch(
+                          updateQuantity({
+                            id: item.id,
+                            quantity: item.quantity + 1,
+                          })
+                        )
+                      }
+                      className="px-3 py-1 text-gray-700 hover:bg-gray-100 transition-colors"
+                    >
+                      +
+                    </button>
+                  </div>
+
+                  <span className="text-sm font-medium text-gray-900 min-w-[6rem] text-right">
+                    {t('cart.lineTotal')}: ¥
+                    {(item.price * item.quantity).toLocaleString()}
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={() => dispatch(removeFromCart(item.id))}
+                    className="text-sm text-red-600 hover:underline"
+                  >
+                    {t('cart.remove')}
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-6 flex flex-col items-end gap-1">
+            <p className="text-sm text-gray-600">
+              {t('cart.title')} ({cartCount})
+            </p>
+            <p className="text-xl font-semibold text-gray-900">
+              {t('cart.total')}: ¥{cartTotal.toLocaleString()}
+            </p>
+          </div>
+
+          <div className="mt-8 flex flex-col items-center gap-3">
+            {user ? (
+              <Button
+                variant="primary"
+                disabled={isSubmitting}
+                onClick={() => {
+                  void handlePurchase()
+                }}
+              >
+                {isSubmitting ? t('checkout.processing') : t('checkout.button')}
+              </Button>
+            ) : (
+              <>
+                <p className="text-sm text-gray-600">
+                  {t('checkout.loginRequired')}
+                </p>
+                <Link
+                  href={`/${locale}/login?callback=${encodeURIComponent(
+                    `/${locale}/cart`
+                  )}`}
+                >
+                  <Button variant="primary">{t('common.login.title')}</Button>
+                </Link>
+              </>
+            )}
+          </div>
+        </>
+      ) : (
+        <section
+          className="flex flex-col items-center justify-center py-20"
+          aria-live="polite"
+        >
+          <p className="text-lg text-gray-700 mb-4">{t('cart.empty')}</p>
+          <Link href={`/${locale}/products`}>
+            <Button variant="primary">{t('cart.continueShopping')}</Button>
+          </Link>
+        </section>
+      )}
+    </div>
+  )
+}
