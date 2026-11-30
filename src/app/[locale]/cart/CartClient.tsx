@@ -91,8 +91,9 @@ export default function CartClient() {
     }
   }
 
-  if (isLoading) return <p className="p-8 text-center">{t('loading')}</p>
-  if (error) return <p className="p-8 text-center text-red-600">{t('error')}</p>
+  if (isLoading) return <p className="p-8 text-center">{t('common.loading')}</p>
+  if (error)
+    return <p className="p-8 text-center text-red-600">{t('common.error')}</p>
 
   if (confirmedOrder) {
     return (
