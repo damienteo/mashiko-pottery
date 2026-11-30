@@ -10,11 +10,13 @@ import {
   removeFromCart,
   selectCartCount,
   selectCartError,
+  selectCartFetchedLocale,
   selectCartItems,
   selectCartLoading,
   selectCartTotal,
   updateQuantity,
 } from '@/store/cartSlice'
+import { loadCartFromStorage } from '@/store/localStorage'
 import { selectCurrentUser } from '@/store/user/authSlice'
 import Button from '@/components/ui/Button'
 import SmartImage from '@/components/ui/SmartImage'
@@ -34,6 +36,7 @@ export default function CartClient() {
   const items = useAppSelector(selectCartItems)
   const isLoading = useAppSelector(selectCartLoading)
   const error = useAppSelector(selectCartError)
+  const fetchedLocale = useAppSelector(selectCartFetchedLocale)
   const cartCount = useAppSelector(selectCartCount)
   const cartTotal = useAppSelector(selectCartTotal)
   const user = useAppSelector(selectCurrentUser)
@@ -55,8 +58,14 @@ export default function CartClient() {
   }, [cartCount, t])
 
   useEffect(() => {
-    dispatch(fetchCart())
-  }, [dispatch])
+    if (
+      user &&
+      fetchedLocale !== locale &&
+      loadCartFromStorage().length === 0
+    ) {
+      void dispatch(fetchCart(locale))
+    }
+  }, [dispatch, user, locale, fetchedLocale])
 
   const handlePurchase = async () => {
     if (isSubmitting || items.length === 0) return

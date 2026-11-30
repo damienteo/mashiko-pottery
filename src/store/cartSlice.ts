@@ -1,8 +1,12 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit'
 import type { Middleware } from '@reduxjs/toolkit'
 import type { RootState } from './store'
-import { saveCartToStorage } from './localStorage'
-import { selectCurrentUser } from './user/authSlice'
+import {
+  clearCartFromStorage,
+  loadCartFromStorage,
+  saveCartToStorage,
+} from './localStorage'
+import { logoutUser, selectCurrentUser } from './user/authSlice'
 import type { CartItem } from '@/types/cart'
 
 interface CartState {
@@ -10,6 +14,7 @@ interface CartState {
   isLoading: boolean
   isSuccess: boolean
   error: string | null
+  fetchedLocale: string | null
 }
 
 export const initialState: CartState = {
@@ -17,25 +22,29 @@ export const initialState: CartState = {
   isLoading: false,
   isSuccess: false,
   error: null,
+  fetchedLocale: null,
 }
 
-// NEW: fetch the cart from /api/cart
+/**
+ * Fetch the authenticated user's cart from /api/cart.
+ * Skipped for unauthenticated guests, who persist cart items in localStorage.
+ */
 export const fetchCart = createAsyncThunk<
   CartItem[],
-  void,
+  string | undefined,
   { state: RootState }
 >(
   'cart/fetchCart',
-  async () => {
-    const res = await fetch('/api/cart')
+  async (locale) => {
+    const query = locale ? `?locale=${encodeURIComponent(locale)}` : ''
+    const res = await fetch(`/api/cart${query}`)
     if (!res.ok) throw new Error('Failed to fetch cart')
     return (await res.json()) as CartItem[]
   },
   {
     condition: (_, { getState }) => {
-      const { cart } = getState()
-      // Only fetch if the cart is currently empty
-      return cart.items.length === 0
+      const { auth, cart } = getState()
+      return Boolean(auth.user) && !cart.isLoading
     },
   }
 )
@@ -100,18 +109,23 @@ const cartSlice = createSlice({
         state.isSuccess = false
         state.error = null
       })
-      .addCase(
-        fetchCart.fulfilled,
-        (state, action: PayloadAction<CartItem[]>) => {
-          state.isLoading = false
-          state.isSuccess = true
-          state.items = action.payload
-        }
-      )
+      .addCase(fetchCart.fulfilled, (state, action) => {
+        state.isLoading = false
+        state.isSuccess = true
+        state.items = action.payload
+        state.fetchedLocale = action.meta.arg ?? 'en'
+      })
       .addCase(fetchCart.rejected, (state, action) => {
         state.isLoading = false
         state.isSuccess = false
         state.error = action.error.message ?? 'Unknown error'
+      })
+      .addCase(logoutUser.fulfilled, (state) => {
+        state.items = loadCartFromStorage()
+        state.isLoading = false
+        state.isSuccess = false
+        state.error = null
+        state.fetchedLocale = null
       })
   },
 })
@@ -124,23 +138,35 @@ export const { addToCart, removeFromCart, clearCart, updateQuantity } =
  */
 export const mergeCart = createAsyncThunk<
   void,
-  CartItem[],
+  { items: CartItem[]; locale?: string },
   { state: RootState }
->('cart/merge', async (guestItems, { dispatch }) => {
-  // const res = await fetch("/api/cart/merge", {
-  //   method: "POST",
-  //   headers: { "Content-Type": "application/json" },
-  //   body: JSON.stringify({ items: guestItems }),
-  // });
-  // if (!res.ok) throw new Error("Failed to merge cart");
-  console.log('Cart merged successfully')
-  // After merging, fetch the updated cart:
-  await dispatch(fetchCart())
+>('cart/merge', async ({ items, locale }, { dispatch }) => {
+  if (items.length === 0) {
+    await dispatch(fetchCart(locale))
+    return
+  }
+
+  const res = await fetch('/api/cart', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      items: items.map((item) => ({
+        productId: item.id,
+        quantity: item.quantity,
+      })),
+    }),
+  })
+  if (!res.ok) return
+
+  clearCartFromStorage()
+  await dispatch(fetchCart(locale))
 })
 
 export const selectCartItems = (state: RootState) => state.cart.items
 export const selectCartLoading = (state: RootState) => state.cart.isLoading
 export const selectCartError = (state: RootState) => state.cart.error
+export const selectCartFetchedLocale = (state: RootState) =>
+  state.cart.fetchedLocale
 
 /**
  * Total number of items in the cart.
@@ -162,8 +188,63 @@ export const selectCartTotal = (state: RootState): number =>
 
 export default cartSlice.reducer
 
+function syncAuthenticatedCartAction(action: {
+  type: string
+  payload?: unknown
+}) {
+  if (typeof fetch !== 'function') return
+
+  if (action.type === addToCart.type) {
+    const item = action.payload as CartItem
+    void fetch('/api/cart', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        productId: item.id,
+        quantity: item.quantity,
+      }),
+      keepalive: true,
+    }).catch(() => {})
+    return
+  }
+
+  if (action.type === updateQuantity.type) {
+    const { id, quantity } = action.payload as { id: number; quantity: number }
+    if (quantity > 0) {
+      void fetch('/api/cart', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productId: id, quantity }),
+        keepalive: true,
+      }).catch(() => {})
+    } else {
+      void fetch(`/api/cart?productId=${encodeURIComponent(String(id))}`, {
+        method: 'DELETE',
+        keepalive: true,
+      }).catch(() => {})
+    }
+    return
+  }
+
+  if (action.type === removeFromCart.type) {
+    const id = action.payload as number
+    void fetch(`/api/cart?productId=${encodeURIComponent(String(id))}`, {
+      method: 'DELETE',
+      keepalive: true,
+    }).catch(() => {})
+    return
+  }
+
+  if (action.type === clearCart.type) {
+    void fetch('/api/cart', {
+      method: 'DELETE',
+      keepalive: true,
+    }).catch(() => {})
+  }
+}
+
 /**
- * Middleware to persist cart to localStorage on cart actions when user is not logged in.
+ * Middleware to persist cart to localStorage for guests or sync to /api/cart when signed in.
  */
 export const cartPersistenceMiddleware: Middleware<unknown, RootState> =
   (storeAPI) => (next) => (action) => {
@@ -174,13 +255,16 @@ export const cartPersistenceMiddleware: Middleware<unknown, RootState> =
       updateQuantity.type,
       clearCart.type,
     ]
-    // Cast action.type to string to satisfy includes()
-    const isCartAction = cartActionTypes.includes(
-      (action as { type: string }).type
-    )
+    const typedAction = action as { type: string; payload?: unknown }
+    if (!cartActionTypes.includes(typedAction.type)) {
+      return result
+    }
+
     const state = storeAPI.getState()
     const user = selectCurrentUser(state)
-    if (isCartAction && !user) {
+    if (user) {
+      syncAuthenticatedCartAction(typedAction)
+    } else {
       saveCartToStorage(state)
     }
     return result

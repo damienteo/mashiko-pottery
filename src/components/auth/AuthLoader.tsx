@@ -4,11 +4,16 @@ import { useEffect, useRef } from 'react'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { fetchSupabaseUser, selectCurrentUser } from '@/store/user/authSlice'
 import { fetchUserProfile } from '@/store/user/userSlice'
+import { fetchCart, mergeCart } from '@/store/cartSlice'
+import { loadCartFromStorage } from '@/store/localStorage'
+import { localeFromPathname } from '@/lib/i18n/path'
+import type { CartItem } from '@/types/cart'
 
 export default function AuthLoader() {
   const dispatch = useAppDispatch()
   const user = useAppSelector(selectCurrentUser)
   const tried = useRef(false)
+  const syncedUserIdRef = useRef<string | null>(null)
 
   useEffect(() => {
     if (!user && !tried.current) {
@@ -18,12 +23,29 @@ export default function AuthLoader() {
     }
   }, [dispatch, user])
 
-  // Fetch user profile from the database once user is loaded
+  // Fetch user profile and sync server cart once user is loaded
   useEffect(() => {
-    if (user) {
-      dispatch(fetchUserProfile())
+    if (!user) {
+      syncedUserIdRef.current = null
+      return
     }
-  }, [dispatch, !!user])
+
+    if (syncedUserIdRef.current === user.id) return
+    syncedUserIdRef.current = user.id
+
+    dispatch(fetchUserProfile())
+
+    const locale =
+      typeof window !== 'undefined'
+        ? (localeFromPathname(window.location.pathname) ?? undefined)
+        : undefined
+    const guestItems = loadCartFromStorage() as CartItem[]
+    if (guestItems.length > 0) {
+      void dispatch(mergeCart({ items: guestItems, locale }))
+    } else {
+      void dispatch(fetchCart(locale))
+    }
+  }, [dispatch, user])
 
   // Subscribe to auth state changes
   // This will ensure the user state across tabs is updated on login/logout
