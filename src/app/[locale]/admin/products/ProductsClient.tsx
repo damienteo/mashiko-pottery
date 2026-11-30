@@ -118,7 +118,7 @@ export default function ProductsClient() {
 
   if (error) {
     return (
-      <div className="p-8 text-center text-red-600">
+      <div className="p-8 text-center text-red-600 dark:text-red-400">
         <p>{t('error')}</p>
         <Button
           onClick={() => {
@@ -139,10 +139,10 @@ export default function ProductsClient() {
   }
 
   return (
-    <div className="p-4 sm:p-8 space-y-6 max-w-7xl mx-auto bg-gray-50 border-l-4 border-yellow-500">
-      <h1 className="text-2xl font-bold text-yellow-700 flex items-center space-x-2">
+    <div className="p-4 sm:p-8 space-y-6 max-w-7xl mx-auto bg-gray-50 dark:bg-[#201d1a] border-l-4 border-yellow-500">
+      <h1 className="text-2xl font-bold text-yellow-700 dark:text-yellow-400 flex items-center space-x-2">
         <span>{t('title')}</span>
-        <span className="inline-block px-2 py-0.5 text-xs font-semibold bg-yellow-200 text-yellow-800 rounded">
+        <span className="inline-block px-2 py-0.5 text-xs font-semibold bg-yellow-200 dark:bg-yellow-900/60 text-yellow-800 dark:text-yellow-200 rounded">
           Admin
         </span>
       </h1>

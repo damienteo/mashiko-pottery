@@ -141,7 +141,7 @@ export function SellerProfileForm({
                 alt="Profile"
                 width={128}
                 height={128}
-                className="rounded object-cover border"
+                className="rounded object-cover border border-stone-300 dark:border-stone-700"
               />
             </div>
           )}
@@ -150,7 +150,7 @@ export function SellerProfileForm({
               <label className="block text-sm font-medium">
                 {t('fields.createdAt')}
               </label>
-              <p className="mt-1 text-sm text-gray-600">
+              <p className="mt-1 text-sm text-gray-600 dark:text-stone-400">
                 {new Date(control._formValues.createdAt).toLocaleDateString()}
               </p>
             </div>
@@ -160,7 +160,7 @@ export function SellerProfileForm({
               <label className="block text-sm font-medium">
                 {t('fields.updatedAt')}
               </label>
-              <p className="mt-1 text-sm text-gray-600">
+              <p className="mt-1 text-sm text-gray-600 dark:text-stone-400">
                 {new Date(control._formValues.updatedAt).toLocaleDateString()}
               </p>
             </div>

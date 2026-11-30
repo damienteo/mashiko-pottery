@@ -81,13 +81,13 @@ export default function AdminPotterDetail() {
   }
 
   return (
-    <div className="p-8 max-w-3xl mx-auto space-y-6 bg-gray-50 border-l-4 border-yellow-500">
-      <h1 className="text-2xl font-bold text-yellow-700 flex items-center mb-4">
+    <div className="p-4 sm:p-8 max-w-3xl mx-auto space-y-6 bg-gray-50 dark:bg-[#201d1a] border-l-4 border-yellow-500">
+      <h1 className="text-2xl font-bold text-yellow-700 dark:text-yellow-400 flex items-center mb-4">
         <span>
           {t('title')} –{' '}
           {defaults.name[locale as 'en' | 'ja' | 'zh'] || defaults.name.ja}
         </span>
-        <span className="ml-2 inline-block px-2 py-0.5 text-xs font-semibold bg-yellow-200 text-yellow-800 rounded">
+        <span className="ml-2 inline-block px-2 py-0.5 text-xs font-semibold bg-yellow-200 dark:bg-yellow-900/60 text-yellow-800 dark:text-yellow-200 rounded">
           Admin
         </span>
       </h1>
