@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
+import { NextIntlClientProvider } from 'next-intl'
 import { routing } from '@/i18n/routing'
-import { getTranslations } from 'next-intl/server'
+import { getMessages, getTranslations } from 'next-intl/server'
 
 import SellerLayoutClient from './SellerLayoutClient'
 
@@ -26,10 +27,15 @@ export async function generateMetadata({
   }
 }
 
-export default function SellerLayout({
+export default async function SellerLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
-  return <SellerLayoutClient>{children}</SellerLayoutClient>
+  const messages = await getMessages()
+  return (
+    <NextIntlClientProvider messages={messages}>
+      <SellerLayoutClient>{children}</SellerLayoutClient>
+    </NextIntlClientProvider>
+  )
 }

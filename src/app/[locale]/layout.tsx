@@ -1,6 +1,10 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
-import { getTranslations, setRequestLocale } from 'next-intl/server'
+import {
+  getMessages,
+  getTranslations,
+  setRequestLocale,
+} from 'next-intl/server'
 import { NextIntlClientProvider, hasLocale } from 'next-intl'
 import { routing } from '@/i18n/routing'
 import { notFound } from 'next/navigation'
@@ -76,6 +80,29 @@ export default async function RootLayout({
     notFound()
   }
   setRequestLocale(locale)
+  const messages = (await getMessages()) as Record<string, unknown>
+  const adminMsg = (messages.admin ?? {}) as Record<string, unknown>
+  const sellerMsg = (messages.seller ?? {}) as Record<string, unknown>
+
+  // Ship only namespaces needed by public client components; server-only
+  // namespaces (meta, home, featured, howItWorks, shipping, shippingGuarantee,
+  // testimonials, pages) and full admin/seller bundles stay off public HTML.
+  const clientMessages = {
+    common: messages.common,
+    status: messages.status,
+    cart: messages.cart,
+    checkout: messages.checkout,
+    product: messages.product,
+    products: messages.products,
+    potter: messages.potter,
+    potters: messages.potters,
+    profile: messages.profile,
+    register: messages.register,
+    newsletter: messages.newsletter,
+    footer: messages.footer,
+    admin: { nav: adminMsg.nav },
+    seller: { nav: sellerMsg.nav },
+  }
 
   // Latin only: CJK glyphs use the locale system stacks in globals.css.
   // Instantiating Noto here would emit every unicode-range @font-face on
@@ -86,7 +113,7 @@ export default async function RootLayout({
       className={`${inter.variable} ${playfair.variable} antialiased`}
     >
       <body className="flex flex-col min-h-screen bg-gray-50 text-gray-800">
-        <NextIntlClientProvider>
+        <NextIntlClientProvider locale={locale} messages={clientMessages}>
           <StoreProvider>
             <AuthLoader />
             {process.env.NEXT_PUBLIC_GA_ID ? (

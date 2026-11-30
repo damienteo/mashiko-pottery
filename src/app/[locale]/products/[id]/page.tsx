@@ -95,31 +95,30 @@ export default async function ProductPage({
       () => getCachedProductById(idNum),
       null
     )
-  const potter =
+  const [potter, related] =
     product?.potterId != null
-      ? await catalogForStaticPage(
-          () => getCachedPotterById(product.potterId),
-          null
-        )
-      : null
-  const related =
-    product?.potterId != null
-      ? await catalogForStaticPage(
-          () =>
-            getCachedProductList(
-              JSON.stringify({
-                potterId: product.potterId,
-                page: 1,
-                limit: 50,
-              })
-            ),
-          emptyProductList({
-            potterId: product.potterId,
-            page: 1,
-            limit: 50,
-          })
-        )
-      : null
+      ? await Promise.all([
+          catalogForStaticPage(
+            () => getCachedPotterById(product.potterId),
+            null
+          ),
+          catalogForStaticPage(
+            () =>
+              getCachedProductList(
+                JSON.stringify({
+                  potterId: product.potterId,
+                  page: 1,
+                  limit: 9,
+                })
+              ),
+            emptyProductList({
+              potterId: product.potterId,
+              page: 1,
+              limit: 9,
+            })
+          ),
+        ])
+      : [null, null]
 
   if (!product) {
     if (productBuildFallback) {

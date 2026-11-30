@@ -1,5 +1,10 @@
 import type { Metadata } from 'next'
-import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { NextIntlClientProvider } from 'next-intl'
+import {
+  getMessages,
+  getTranslations,
+  setRequestLocale,
+} from 'next-intl/server'
 import { routing } from '@/i18n/routing'
 import ContactClient from './ContactClient'
 
@@ -30,7 +35,20 @@ export default async function ContactPage({
 }) {
   const { locale } = await params
   setRequestLocale(locale)
-  const t = await getTranslations('pages.contact')
+  const [t, messages] = await Promise.all([
+    getTranslations('pages.contact'),
+    getMessages(),
+  ])
+  const contactFormMessages = {
+    pages: {
+      contact: {
+        form: (
+          (messages as Record<string, Record<string, Record<string, unknown>>>)
+            .pages?.contact ?? {}
+        ).form,
+      },
+    },
+  }
 
   return (
     <div className="bg-gray-50">
@@ -49,7 +67,12 @@ export default async function ContactPage({
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
           <div className="lg:col-span-2">
-            <ContactClient />
+            <NextIntlClientProvider
+              locale={locale}
+              messages={contactFormMessages}
+            >
+              <ContactClient />
+            </NextIntlClientProvider>
           </div>
 
           <aside className="rounded-lg border border-gray-200 bg-white p-6 space-y-4">

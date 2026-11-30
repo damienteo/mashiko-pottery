@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { NextIntlClientProvider } from 'next-intl'
+import { getMessages } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
 import AdminLayoutClient from './AdminLayoutClient'
 
@@ -13,10 +15,15 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
 }
 
-export default function AdminLayout({
+export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
-  return <AdminLayoutClient>{children}</AdminLayoutClient>
+  const messages = await getMessages()
+  return (
+    <NextIntlClientProvider messages={messages}>
+      <AdminLayoutClient>{children}</AdminLayoutClient>
+    </NextIntlClientProvider>
+  )
 }
