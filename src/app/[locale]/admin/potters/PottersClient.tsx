@@ -7,6 +7,7 @@ import {
   selectAdminPotters,
   selectAdminPotterLoading,
   selectAdminPotterError,
+  updateAdminPotter,
 } from '@/store/admin/potterSlice'
 import { fetchPottersList } from '@/store/thunks/fetchPottersList'
 import { localizedText } from '@/lib/catalog/serialize'
@@ -46,8 +47,32 @@ export default function PottersClient() {
     resolver: yupResolver(potterSchema),
   })
 
-  const onSubmit: SubmitHandler<PotterFormValues> = () => {
-    // TODO: dispatch updatePotter({ id: editingId!, ...data });
+  const onSubmit: SubmitHandler<PotterFormValues> = async (data) => {
+    if (editingId == null) return
+    const existing = potters.find((p) => p.id === editingId)
+    await dispatch(
+      updateAdminPotter({
+        id: editingId,
+        name: {
+          en: existing?.name?.en ?? '',
+          ja: existing?.name?.ja ?? '',
+          zh: existing?.name?.zh ?? '',
+          [locale]: data.name,
+        },
+        bio: {
+          en: existing?.bio?.en ?? '',
+          ja: existing?.bio?.ja ?? '',
+          zh: existing?.bio?.zh ?? '',
+          [locale]: data.bio,
+        },
+        style: {
+          ...(existing?.style && typeof existing.style === 'object'
+            ? existing.style
+            : { en: '', ja: '', zh: '' }),
+          [locale]: data.style,
+        },
+      })
+    )
     setEditingId(null)
   }
 
