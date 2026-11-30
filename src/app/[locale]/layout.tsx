@@ -11,6 +11,7 @@ import { Inter, Playfair_Display } from 'next/font/google'
 import Analytics from './ClientAnalytics'
 import StoreProvider from './StoreProvider'
 import Navbar from '@/components/layout/Navbar'
+import DemoBanner from '@/components/layout/DemoBanner'
 import Footer from '@/components/layout/Footer'
 import {
   NavigationPendingMain,
@@ -95,6 +96,7 @@ export default async function RootLayout({
             ) : null}
             <NavigationPendingProvider>
               <Navbar />
+              <DemoBanner />
               <ToasterContainer />
               <NavigationPendingMain>{children}</NavigationPendingMain>
               <Footer />
