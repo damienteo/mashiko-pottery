@@ -279,7 +279,9 @@ export default function PhotoUploadField<T extends FieldValues>({
         ))}
       </div>
       {rhfError?.message && (
-        <p className="mt-2 text-sm text-red-600">{String(rhfError.message)}</p>
+        <p className="mt-2 text-sm text-red-600 dark:text-red-400">
+          {String(rhfError.message)}
+        </p>
       )}
     </div>
   )
