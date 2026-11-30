@@ -29,6 +29,8 @@
   "addedToCart": "Added {quantity} × {title} to cart",
   "insuredPackagingNote": "Carefully hand-packed in Mashiko with insured ceramic shipping.",
   "inStock": "{count} in stock",
+  "oneOfAKind": "One of a kind",
+  "viewStudio": "View studio →",
   "create": {
     "headline": "Create New Product",
     "submit": "Create Product",

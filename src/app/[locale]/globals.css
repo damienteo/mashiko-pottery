@@ -7,10 +7,12 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
 
-  /* Colors, radii, shadows… feel free to add more */
-  --color-bg: theme('colors.gray.50');
-  --color-text: theme('colors.gray.800');
-  --color-primary: theme('colors.blue.600');
+  /* Colors, radii, shadows */
+  --color-bg: #faf7f2;
+  --color-surface: #f5f5f4;
+  --color-text: #1c1917;
+  --color-primary: #1c1917;
+  --color-accent: #9a4d2a;
 }
 
 /* 3) Wire them up at the root: */

@@ -29,6 +29,8 @@
   "addedToCart": "已将 {quantity} 件 {title} 加入购物车",
   "insuredPackagingNote": "在益子町精心手工包装，并提供陶瓷运输保险。",
   "inStock": "有货（剩余 {count} 件）",
+  "oneOfAKind": "孤品",
+  "viewStudio": "查看工作室 →",
   "create": {
     "headline": "创建新商品",
     "submit": "创建商品",

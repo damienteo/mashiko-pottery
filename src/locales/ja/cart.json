@@ -10,5 +10,7 @@
   "continueShopping": "お買い物を続ける",
   "decreaseQuantity": "数量を減らす",
   "increaseQuantity": "数量を増やす",
-  "noImage": "画像なし"
+  "noImage": "画像なし",
+  "orderSummary": "ご注文内容",
+  "shippingNote": "補償付き国際梱包が含まれます。"
 }

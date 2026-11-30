@@ -19,30 +19,30 @@ export default function PotterGrid({
           <IntentLink
             key={potter.id}
             href={`/${locale}/potters/${potter.id}`}
-            className="block"
+            className="group block"
           >
-            <div className="w-full aspect-square relative mb-4 overflow-hidden rounded-lg bg-gray-100">
+            <div className="w-full aspect-square relative mb-4 overflow-hidden rounded-lg bg-stone-100 border border-stone-200/80">
               <SmartImage
                 src={potter.imageUrl ?? '/images/potter-fallback.webp'}
                 alt={potter.name[locale]}
                 fill
-                className="object-cover"
+                className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 sizes="(min-width: 768px) 33vw, 100vw"
                 priority={index === 0}
                 fetchPriority={index === 0 ? 'high' : undefined}
               />
             </div>
-            <h2 className="text-xl font-semibold text-center mb-2">
+            <h2 className="text-xl font-serif font-semibold text-stone-900 mb-1.5 group-hover:text-[#9A4D2A] transition-colors">
               {potter.name[locale]}
             </h2>
-            <p className="text-gray-600 text-center line-clamp-3">
-              {potter.bio[locale]}
-            </p>
             {styleText ? (
-              <p className="text-gray-500 text-center text-sm mt-1">
+              <p className="inline-block rounded-full bg-stone-100 border border-stone-200 px-2.5 py-0.5 text-xs font-medium text-stone-700 mb-2">
                 {styleText}
               </p>
             ) : null}
+            <p className="text-sm text-stone-600 leading-relaxed line-clamp-3">
+              {potter.bio[locale]}
+            </p>
           </IntentLink>
         )
       })}

@@ -7,8 +7,8 @@ export default async function Hero() {
   const locale = await getLocale()
 
   return (
-    <section className="relative bg-gray-100">
-      <div className="w-full h-64 md:h-96 relative">
+    <section className="relative bg-stone-900 overflow-hidden">
+      <div className="w-full h-[400px] md:h-[520px] relative">
         <SmartImage
           src="/home/hero-banner.webp"
           alt={t('home.tagline')}
@@ -19,21 +19,24 @@ export default async function Hero() {
           fetchPriority="high"
         />
       </div>
-      <div className="absolute inset-0 bg-black/50" />
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
-        <h1 className="text-2xl md:text-3xl font-bold text-white mb-4">
+      <div className="absolute inset-0 bg-gradient-to-t from-stone-950/75 via-stone-950/40 to-stone-950/20" />
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-6">
+        <p className="text-xs sm:text-sm uppercase tracking-[0.22em] text-stone-200 mb-3 font-medium">
+          {t('home.origin')}
+        </p>
+        <h1 className="max-w-3xl text-3xl sm:text-4xl md:text-5xl font-serif font-semibold text-white tracking-tight mb-6 leading-tight">
           {t('home.tagline')}
         </h1>
-        <div className="flex flex-col md:flex-row gap-2 md:space-x-4">
+        <div className="flex flex-col sm:flex-row gap-3">
           <IntentLink
             href={`/${locale}/products`}
-            className="bg-white text-black px-4 py-2 rounded"
+            className="bg-[#faf7f2] text-stone-900 hover:bg-white px-6 py-3 rounded-md text-sm font-medium transition-colors"
           >
             {t('home.cta.shop')}
           </IntentLink>
           <IntentLink
             href={`/${locale}/potters`}
-            className="bg-transparent border border-white text-white px-4 py-2 rounded"
+            className="bg-stone-950/30 border border-white/80 text-white hover:bg-white/15 px-6 py-3 rounded-md text-sm font-medium transition-colors backdrop-blur-xs"
           >
             {t('home.cta.meet')}
           </IntentLink>

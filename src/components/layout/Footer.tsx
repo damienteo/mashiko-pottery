@@ -6,40 +6,108 @@ export default async function Footer() {
   const locale = await getLocale()
 
   return (
-    <footer className="bg-white border-t border-gray-200 py-8 px-4">
-      <nav
-        aria-label="Footer navigation"
-        className="flex flex-wrap justify-center gap-x-4 sm:gap-x-6 gap-y-2 mb-3 text-sm text-gray-700"
-      >
-        <IntentLink href={`/${locale}/products`} className="hover:underline">
-          {t('footer.nav.shop')}
-        </IntentLink>
-        <IntentLink href={`/${locale}/about`} className="hover:underline">
-          {t('footer.nav.about')}
-        </IntentLink>
-        <IntentLink href={`/${locale}/faq`} className="hover:underline">
-          {t('footer.nav.faq')}
-        </IntentLink>
-        <IntentLink href={`/${locale}/shipping`} className="hover:underline">
-          {t('footer.nav.shipping')}
-        </IntentLink>
-        <IntentLink href={`/${locale}/contact`} className="hover:underline">
-          {t('footer.nav.contact')}
-        </IntentLink>
-      </nav>
-      <nav
-        aria-label="Legal"
-        className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-4 text-xs text-gray-500"
-      >
-        <IntentLink href={`/${locale}/privacy`} className="hover:underline">
-          {t('footer.legal.privacy')}
-        </IntentLink>
-        <IntentLink href={`/${locale}/terms`} className="hover:underline">
-          {t('footer.legal.terms')}
-        </IntentLink>
-      </nav>
-      <div className="text-center text-sm text-gray-500">
-        &copy; {new Date().getFullYear()} Mashiko Pottery
+    <footer className="bg-stone-100 border-t border-stone-200 py-12 px-4 sm:px-6 lg:px-8 text-stone-700">
+      <div className="max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-stone-200">
+          <div>
+            <IntentLink
+              href={`/${locale}`}
+              className="text-xl font-serif font-semibold text-stone-900 tracking-tight"
+            >
+              {t('common.site.title')}
+            </IntentLink>
+            <p className="mt-3 text-sm text-stone-600 leading-relaxed max-w-xs">
+              {t('footer.brandSummary')}
+            </p>
+            <p className="mt-3 text-xs uppercase tracking-widest text-stone-500">
+              {t('footer.origin')}
+            </p>
+          </div>
+
+          <nav aria-label={t('footer.sections.explore')}>
+            <h2 className="text-xs font-semibold uppercase tracking-widest text-stone-500 mb-3">
+              {t('footer.sections.explore')}
+            </h2>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <IntentLink
+                  href={`/${locale}/products`}
+                  className="hover:text-stone-900 hover:underline underline-offset-4"
+                >
+                  {t('footer.nav.shop')}
+                </IntentLink>
+              </li>
+              <li>
+                <IntentLink
+                  href={`/${locale}/potters`}
+                  className="hover:text-stone-900 hover:underline underline-offset-4"
+                >
+                  {t('footer.nav.potters')}
+                </IntentLink>
+              </li>
+              <li>
+                <IntentLink
+                  href={`/${locale}/about`}
+                  className="hover:text-stone-900 hover:underline underline-offset-4"
+                >
+                  {t('footer.nav.about')}
+                </IntentLink>
+              </li>
+              <li>
+                <IntentLink
+                  href={`/${locale}/faq`}
+                  className="hover:text-stone-900 hover:underline underline-offset-4"
+                >
+                  {t('footer.nav.faq')}
+                </IntentLink>
+              </li>
+            </ul>
+          </nav>
+
+          <nav aria-label={t('footer.sections.policies')}>
+            <h2 className="text-xs font-semibold uppercase tracking-widest text-stone-500 mb-3">
+              {t('footer.sections.policies')}
+            </h2>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <IntentLink
+                  href={`/${locale}/shipping`}
+                  className="hover:text-stone-900 hover:underline underline-offset-4"
+                >
+                  {t('footer.nav.shipping')}
+                </IntentLink>
+              </li>
+              <li>
+                <IntentLink
+                  href={`/${locale}/contact`}
+                  className="hover:text-stone-900 hover:underline underline-offset-4"
+                >
+                  {t('footer.nav.contact')}
+                </IntentLink>
+              </li>
+              <li>
+                <IntentLink
+                  href={`/${locale}/privacy`}
+                  className="hover:text-stone-900 hover:underline underline-offset-4"
+                >
+                  {t('footer.legal.privacy')}
+                </IntentLink>
+              </li>
+              <li>
+                <IntentLink
+                  href={`/${locale}/terms`}
+                  className="hover:text-stone-900 hover:underline underline-offset-4"
+                >
+                  {t('footer.legal.terms')}
+                </IntentLink>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <div className="pt-6 text-center md:text-left text-xs text-stone-500">
+          &copy; {new Date().getFullYear()} {t('common.site.title')}
+        </div>
       </div>
     </footer>
   )

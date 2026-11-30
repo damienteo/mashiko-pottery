@@ -14,12 +14,12 @@ export default async function PotterSpotlights({
 
   if (potters.length === 0) {
     return (
-      <section className="py-12 bg-white min-h-[24rem]">
+      <section className="py-14 bg-[#faf7f2] border-t border-stone-200 min-h-[24rem]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">
+          <h2 className="text-2xl md:text-3xl font-serif font-semibold text-center text-stone-900 mb-8">
             {t('potterSpotlights.title')}
           </h2>
-          <p className="text-center text-gray-500">
+          <p className="text-center text-stone-500">
             {t('potterSpotlights.empty')}
           </p>
         </div>
@@ -28,9 +28,9 @@ export default async function PotterSpotlights({
   }
 
   return (
-    <section className="py-12 bg-white">
+    <section className="py-14 bg-[#faf7f2] border-t border-stone-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">
+        <h2 className="text-2xl md:text-3xl font-serif font-semibold text-center text-stone-900 mb-10">
           {t('potterSpotlights.title')}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -40,28 +40,28 @@ export default async function PotterSpotlights({
               <IntentLink
                 key={potter.id}
                 href={`/${locale}/potters/${potter.id}`}
-                className="block"
+                className="group block"
               >
-                <div className="w-full aspect-square mb-4 relative rounded-lg overflow-hidden bg-gray-100">
+                <div className="w-full aspect-square mb-4 relative rounded-lg overflow-hidden bg-stone-100 border border-stone-200">
                   <SmartImage
                     src={potter.imageUrl ?? '/images/potter-fallback.webp'}
                     alt={potter.name[locale as keyof typeof potter.name]}
                     fill
-                    className="object-cover"
+                    className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     sizes="(min-width: 768px) 33vw, 100vw"
                   />
                 </div>
-                <h3 className="text-xl md:text-2xl font-semibold text-center mb-2">
+                <h3 className="text-xl font-serif font-semibold text-stone-900 mb-1">
                   {potter.name[locale as keyof typeof potter.name]}
                 </h3>
-                <p className="text-gray-600 text-center">
-                  {potter.bio[locale as keyof typeof potter.bio]}
-                </p>
                 {styleText ? (
-                  <p className="text-gray-500 text-center text-sm mt-1">
+                  <p className="inline-block rounded-full bg-stone-200/70 px-2.5 py-0.5 text-xs font-medium text-stone-700 mb-2">
                     {styleText}
                   </p>
                 ) : null}
+                <p className="text-sm text-stone-600 leading-relaxed line-clamp-3">
+                  {potter.bio[locale as keyof typeof potter.bio]}
+                </p>
               </IntentLink>
             )
           })}

@@ -45,11 +45,11 @@ export default function NewsletterForm() {
           placeholder={t('placeholder')}
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={error ? 'newsletter-email-error' : undefined}
-          className="w-full px-4 py-2.5 border border-gray-300 rounded-md bg-white text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-gray-900 transition-colors"
+          className="w-full px-4 py-2.5 border border-stone-300 rounded-md bg-white text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-stone-900 focus:border-stone-900 transition-colors"
         />
         <button
           type="submit"
-          className="shrink-0 px-6 py-2.5 bg-gray-900 text-white font-medium rounded-md hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 transition-colors cursor-pointer"
+          className="shrink-0 px-6 py-2.5 bg-stone-900 text-white font-medium rounded-md hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-900 focus:ring-offset-2 transition-colors cursor-pointer"
         >
           {t('button')}
         </button>

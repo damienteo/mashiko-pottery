@@ -1,9 +1,16 @@
 {
+  "brandSummary": "精选来自日本栃木县益子町独立陶艺家的手工陶器，呈现器物本身的温润质感。",
+  "origin": "日本栃木县益子町",
+  "sections": {
+    "explore": "选购与介绍",
+    "policies": "配送与条款"
+  },
   "nav": {
-    "shop": "选购",
-    "about": "关于我们",
+    "shop": "选购商品",
+    "potters": "陶艺家",
+    "about": "关于益子烧",
     "faq": "常见问题",
-    "shipping": "配送与退货",
+    "shipping": "配送与退换",
     "contact": "联系我们"
   },
   "legal": {

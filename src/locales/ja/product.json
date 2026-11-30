@@ -29,6 +29,8 @@
   "addedToCart": "{title}を{quantity}点カートに追加しました",
   "insuredPackagingNote": "益子町にて丁寧に手梱包し、補償付き配送でお届けします。",
   "inStock": "在庫あり（残り{count}点）",
+  "oneOfAKind": "一点物",
+  "viewStudio": "工房を見る →",
   "create": {
     "headline": "新しい商品を作成",
     "submit": "商品を作成",

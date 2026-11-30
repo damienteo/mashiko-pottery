@@ -103,7 +103,7 @@ export default async function ProductDetails({
         </nav>
       </div>
 
-      <div className="px-4 pt-4 pb-3 sm:px-6 sm:pt-6 sm:pb-4 lg:px-8 lg:pt-8 lg:pb-5 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+      <div className="px-4 pt-4 pb-6 sm:px-6 sm:pt-6 sm:pb-8 lg:px-8 lg:pt-8 lg:pb-10 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-start">
         {/* Left column: images and thumbnails */}
         <div>
           <Gallery
@@ -113,20 +113,29 @@ export default async function ProductDetails({
           />
         </div>
 
-        {/* Right column: product details */}
-        <div>
-          <h1 className="text-2xl font-bold mb-2">{title}</h1>
-          <div className="text-xl font-semibold mb-3">
+        {/* Right column: sticky purchase & spec panel */}
+        <div className="md:sticky md:top-24">
+          <h1 className="text-2xl sm:text-3xl font-serif font-semibold text-stone-900 mb-2">
+            {title}
+          </h1>
+          <div className="text-xl font-semibold text-stone-900 tabular-nums mb-3">
             {formatYen(product.price)}
           </div>
           {soldOut ? (
-            <p className="mb-4 inline-block rounded bg-gray-900/80 px-2 py-0.5 text-sm font-medium text-white">
+            <p className="mb-4 inline-block rounded bg-stone-900 px-2.5 py-0.5 text-xs font-medium text-white">
               {t('soldOut')}
             </p>
           ) : typeof product.stock === 'number' && product.stock > 0 ? (
-            <p className="mb-4 text-sm text-gray-600">
-              {t('inStock', { count: product.stock })}
-            </p>
+            <div className="mb-4 flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center rounded-full bg-stone-100 border border-stone-200 px-2.5 py-0.5 text-xs font-medium text-stone-700 tabular-nums">
+                {t('inStock', { count: product.stock })}
+              </span>
+              {product.stock === 1 && (
+                <span className="text-xs font-medium text-[#9A4D2A]">
+                  {t('oneOfAKind')}
+                </span>
+              )}
+            </div>
           ) : null}
           <AddToCartControls
             productId={product.id}
@@ -135,29 +144,33 @@ export default async function ProductDetails({
             image={images[0] ?? ''}
             stock={product.stock}
           />
-          <p className="mb-4 text-xs text-gray-600 rounded border border-gray-200 bg-gray-50 px-3 py-2">
+          <p className="mb-5 text-xs text-stone-600 rounded-md border border-stone-200 bg-stone-100/80 px-3.5 py-2.5">
             {t('insuredPackagingNote')}
           </p>
-          <p className="mb-4 text-gray-700 text-left leading-relaxed">
+          <p className="mb-6 text-stone-700 text-left leading-relaxed">
             {product.description[locale]}
           </p>
           {(dimensionsStr || weightStr) && (
-            <section aria-labelledby="specs-heading" className="mb-4">
+            <section aria-labelledby="specs-heading">
               <h2 id="specs-heading" className="sr-only">
                 {t('specs')}
               </h2>
-              <dl className="grid grid-cols-[auto,1fr] gap-x-4 gap-y-2 text-gray-700">
+              <dl className="divide-y divide-stone-200 border-t border-stone-200 text-sm text-stone-700">
                 {dimensionsStr && (
-                  <>
-                    <dt className="text-gray-500">{t('dimensions')}</dt>
-                    <dd>{dimensionsStr}</dd>
-                  </>
+                  <div className="py-2.5 flex justify-between gap-4">
+                    <dt className="text-stone-500">{t('dimensions')}</dt>
+                    <dd className="font-medium tabular-nums text-right">
+                      {dimensionsStr}
+                    </dd>
+                  </div>
                 )}
                 {weightStr && (
-                  <>
-                    <dt className="text-gray-500">{t('weight')}</dt>
-                    <dd>{weightStr}</dd>
-                  </>
+                  <div className="py-2.5 flex justify-between gap-4">
+                    <dt className="text-stone-500">{t('weight')}</dt>
+                    <dd className="font-medium tabular-nums text-right">
+                      {weightStr}
+                    </dd>
+                  </div>
                 )}
               </dl>
             </section>
@@ -167,18 +180,20 @@ export default async function ProductDetails({
               <h2 id="metadata-heading" className="sr-only">
                 {t('metadata')}
               </h2>
-              <dl className="grid grid-cols-[auto,1fr] gap-x-4 gap-y-2 text-gray-700">
+              <dl className="divide-y divide-stone-200 border-y border-stone-200 text-sm text-stone-700">
                 {product.category && (
-                  <>
-                    <dt className="text-gray-500">{t('category')}</dt>
-                    <dd>{productCategoryLabel(tCategory, product.category)}</dd>
-                  </>
+                  <div className="py-2.5 flex justify-between gap-4">
+                    <dt className="text-stone-500">{t('category')}</dt>
+                    <dd className="font-medium text-right">
+                      {productCategoryLabel(tCategory, product.category)}
+                    </dd>
+                  </div>
                 )}
                 {product.tags && product.tags.length > 0 && (
-                  <>
-                    <dt className="text-gray-500">{t('tags')}</dt>
-                    <dd>{product.tags.join(', ')}</dd>
-                  </>
+                  <div className="py-2.5 flex justify-between gap-4">
+                    <dt className="text-stone-500">{t('tags')}</dt>
+                    <dd className="text-right">{product.tags.join(', ')}</dd>
+                  </div>
                 )}
               </dl>
             </section>
@@ -187,18 +202,24 @@ export default async function ProductDetails({
       </div>
 
       {(potter || (relatedProducts && relatedProducts.length > 0)) && (
-        <div className="px-4 pb-4 sm:px-6 sm:pb-5 lg:px-8 lg:pb-6 max-w-5xl mx-auto">
+        <div className="px-4 pb-10 sm:px-6 lg:px-8 max-w-5xl mx-auto">
           {potter && (
-            <section aria-labelledby="potter-heading">
-              <h2 id="potter-heading" className="text-lg font-semibold mb-3">
+            <section
+              aria-labelledby="potter-heading"
+              className="rounded-lg border border-stone-200 bg-stone-50 p-5 sm:p-6"
+            >
+              <h2
+                id="potter-heading"
+                className="text-xs font-semibold uppercase tracking-widest text-stone-500 mb-3"
+              >
                 {t('aboutPotter', { default: 'About the potter' })}
               </h2>
               <IntentLink
                 href={`/${locale}/potters/${potter.id}`}
-                className="flex items-start gap-4"
+                className="group flex items-start gap-4"
               >
                 {potter.imageUrl && (
-                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded">
+                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md bg-stone-200">
                     <SmartImage
                       src={potter.imageUrl}
                       alt={potter.name[locale] || 'Potter'}
@@ -208,16 +229,23 @@ export default async function ProductDetails({
                     />
                   </div>
                 )}
-                <div className="min-w-0">
-                  <div className="font-medium">{potter.name[locale]}</div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="font-serif text-lg font-semibold text-stone-900 group-hover:text-[#9A4D2A] transition-colors">
+                      {potter.name[locale]}
+                    </div>
+                    <span className="text-xs font-medium text-[#9A4D2A] group-hover:underline">
+                      {t('viewStudio')}
+                    </span>
+                  </div>
                   {isNonEmptyText(styleText) ? (
-                    <div className="text-sm text-gray-600">
+                    <div className="mt-1 inline-block rounded-full bg-stone-200/70 px-2.5 py-0.5 text-xs font-medium text-stone-700">
                       {styleText.trim()}
                     </div>
                   ) : null}
                   {potter.bio?.[locale] && (
-                    <p className="mt-2 text-sm text-gray-700 line-clamp-3 text-left leading-relaxed">
-                      {potter.bio[locale]}
+                    <p className="mt-2 text-sm text-stone-700 line-clamp-3 text-left leading-relaxed">
+                      {potter.bio[locale].replace(/\s+/g, ' ').trim()}
                     </p>
                   )}
                 </div>

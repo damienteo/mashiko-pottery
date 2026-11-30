@@ -189,32 +189,40 @@ const Gallery: React.FC<GalleryProps> = ({
               )}
             </div>
             {images.length > 1 && (
-              <div className="mt-4 md:mt-0 flex flex-row md:flex-col gap-3 overflow-x-auto md:overflow-x-visible md:overflow-y-auto md:max-h-[480px] md:w-20 thumbnail-scroll">
-                {images.map((img, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => selectImage(idx)}
-                    className={`relative w-20 h-20 md:w-16 md:h-16 flex-shrink-0 rounded overflow-hidden border-2 focus:outline-none ${
-                      idx === currentIndex
-                        ? 'border-gray-400'
-                        : 'border-transparent'
-                    }`}
-                    aria-label={t('gallery.selectImage', { n: idx + 1 })}
-                    aria-current={idx === currentIndex ? 'true' : undefined}
-                    title={t('gallery.selectImage', { n: idx + 1 })}
-                    {...thumbHandlers(img)}
-                  >
-                    <SmartImage
-                      src={img}
-                      alt={`${title || 'Product'} thumbnail ${idx + 1}`}
-                      fill
-                      className="object-cover"
-                      sizes="(min-width: 768px) 64px, 80px"
-                      priority={false}
-                    />
-                  </button>
-                ))}
+              <div className="relative md:w-20">
+                <div className="mt-4 md:mt-0 flex flex-row md:flex-col gap-3 overflow-x-auto md:overflow-x-visible md:overflow-y-auto md:max-h-[480px] thumbnail-scroll">
+                  {images.map((img, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => selectImage(idx)}
+                      className={`relative w-20 h-20 md:w-16 md:h-16 flex-shrink-0 rounded overflow-hidden border-2 focus:outline-none ${
+                        idx === currentIndex
+                          ? 'border-stone-900'
+                          : 'border-transparent hover:border-stone-300'
+                      }`}
+                      aria-label={t('gallery.selectImage', { n: idx + 1 })}
+                      aria-current={idx === currentIndex ? 'true' : undefined}
+                      title={t('gallery.selectImage', { n: idx + 1 })}
+                      {...thumbHandlers(img)}
+                    >
+                      <SmartImage
+                        src={img}
+                        alt={`${title || 'Product'} thumbnail ${idx + 1}`}
+                        fill
+                        className="object-cover"
+                        sizes="(min-width: 768px) 64px, 80px"
+                        priority={false}
+                      />
+                    </button>
+                  ))}
+                </div>
+                {images.length > 6 && (
+                  <div
+                    aria-hidden="true"
+                    className="hidden md:block pointer-events-none absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-[#faf7f2] to-transparent"
+                  />
+                )}
               </div>
             )}
           </>

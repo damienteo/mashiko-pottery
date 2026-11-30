@@ -138,47 +138,49 @@ export default function CartClient() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto p-6 sm:p-8">
-      <h1 className="text-2xl font-serif font-bold mb-6">{t('cart.title')}</h1>
+    <div className="max-w-6xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+      <h1 className="text-3xl font-serif font-semibold text-stone-900 mb-8">
+        {t('cart.title')}
+      </h1>
       {items.length > 0 ? (
-        <>
-          <ul className="divide-y divide-gray-200 border-t border-b border-gray-200">
+        <div className="lg:grid lg:grid-cols-12 lg:gap-10 items-start">
+          <ul className="lg:col-span-8 divide-y divide-stone-200 border-t border-b border-stone-200 bg-white rounded-lg px-4 sm:px-6">
             {items.map((item) => (
               <li
                 key={item.id}
-                className="py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+                className="py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
               >
                 <div className="flex items-center gap-4 min-w-0">
                   {item.image ? (
-                    <div className="w-16 h-16 relative shrink-0 overflow-hidden rounded bg-gray-100">
+                    <div className="w-20 h-20 relative shrink-0 overflow-hidden rounded-md bg-stone-100 border border-stone-200">
                       <SmartImage
                         src={item.image}
                         alt={item.title}
                         fill
-                        sizes="64px"
+                        sizes="80px"
                         className="object-cover"
                       />
                     </div>
                   ) : (
                     <div
-                      className="w-16 h-16 shrink-0 rounded bg-gray-100 flex items-center justify-center text-xs text-gray-400"
+                      className="w-20 h-20 shrink-0 rounded-md bg-stone-100 border border-stone-200 flex items-center justify-center text-xs text-stone-400"
                       aria-label={t('cart.noImage')}
                     >
                       {t('cart.noImage')}
                     </div>
                   )}
                   <div className="min-w-0">
-                    <p className="font-medium text-gray-900 break-words">
+                    <p className="font-serif font-medium text-stone-900 break-words">
                       {item.title}
                     </p>
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-stone-600 tabular-nums mt-0.5">
                       {t('cart.unitPrice')}: ¥{item.price.toLocaleString()}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between sm:justify-end gap-4 sm:gap-6">
-                  <div className="inline-flex items-center rounded border border-gray-300 bg-white">
+                  <div className="inline-flex items-center rounded-md border border-stone-300 bg-white">
                     <button
                       type="button"
                       aria-label={t('cart.decreaseQuantity')}
@@ -190,11 +192,11 @@ export default function CartClient() {
                           })
                         )
                       }
-                      className="px-3 py-1 text-gray-700 hover:bg-gray-100 transition-colors"
+                      className="px-3 py-1 text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer"
                     >
                       −
                     </button>
-                    <span className="px-3 py-1 text-sm font-medium min-w-[2rem] text-center">
+                    <span className="px-3 py-1 text-sm font-medium min-w-[2rem] text-center tabular-nums">
                       {item.quantity}
                     </span>
                     <button
@@ -213,13 +215,13 @@ export default function CartClient() {
                           })
                         )
                       }
-                      className="px-3 py-1 text-gray-700 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                      className="px-3 py-1 text-stone-700 hover:bg-stone-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                     >
                       +
                     </button>
                   </div>
 
-                  <span className="text-sm font-medium text-gray-900 min-w-[6rem] text-right">
+                  <span className="text-sm font-medium text-stone-900 min-w-[6rem] text-right tabular-nums">
                     {t('cart.lineTotal')}: ¥
                     {(item.price * item.quantity).toLocaleString()}
                   </span>
@@ -227,7 +229,7 @@ export default function CartClient() {
                   <button
                     type="button"
                     onClick={() => dispatch(removeFromCart(item.id))}
-                    className="text-sm text-red-600 hover:underline"
+                    className="text-xs font-medium text-stone-500 hover:text-red-700 hover:underline cursor-pointer"
                   >
                     {t('cart.remove')}
                   </button>
@@ -236,19 +238,30 @@ export default function CartClient() {
             ))}
           </ul>
 
-          <div className="mt-6 flex flex-col items-end gap-1">
-            <p className="text-sm text-gray-600">
-              {t('cart.title')} ({cartCount})
-            </p>
-            <p className="text-xl font-semibold text-gray-900">
-              {t('cart.total')}: ¥{cartTotal.toLocaleString()}
-            </p>
-          </div>
+          <aside className="mt-8 lg:mt-0 lg:col-span-4 lg:sticky lg:top-24 rounded-lg border border-stone-200 bg-stone-100 p-6 space-y-5">
+            <h2 className="text-lg font-serif font-semibold text-stone-900">
+              {t('cart.orderSummary')}
+            </h2>
 
-          <div className="mt-8 flex flex-col items-center gap-3">
+            <dl className="space-y-3 text-sm border-y border-stone-200 py-4">
+              <div className="flex justify-between text-stone-600">
+                <dt>{t('cart.quantity')}</dt>
+                <dd className="tabular-nums">{cartCount}</dd>
+              </div>
+              <div className="flex justify-between text-base font-semibold text-stone-900">
+                <dt>{t('cart.total')}</dt>
+                <dd className="tabular-nums">¥{cartTotal.toLocaleString()}</dd>
+              </div>
+            </dl>
+
+            <p className="text-xs text-stone-600 leading-relaxed">
+              {t('cart.shippingNote')}
+            </p>
+
             {user ? (
               <Button
                 variant="primary"
+                className="w-full"
                 disabled={isSubmitting}
                 onClick={() => {
                   void handlePurchase()
@@ -257,27 +270,32 @@ export default function CartClient() {
                 {isSubmitting ? t('checkout.processing') : t('checkout.button')}
               </Button>
             ) : (
-              <>
-                <p className="text-sm text-gray-600">
+              <div className="space-y-3">
+                <p className="text-xs text-stone-600">
                   {t('checkout.loginRequired')}
                 </p>
                 <Link
                   href={`/${locale}/login?callback=${encodeURIComponent(
                     `/${locale}/cart`
                   )}`}
+                  className="block"
                 >
-                  <Button variant="primary">{t('common.login.title')}</Button>
+                  <Button variant="primary" className="w-full">
+                    {t('common.login.title')}
+                  </Button>
                 </Link>
-              </>
+              </div>
             )}
-          </div>
-        </>
+          </aside>
+        </div>
       ) : (
         <section
-          className="flex flex-col items-center justify-center py-20"
+          className="flex flex-col items-center justify-center py-20 rounded-lg border border-stone-200 bg-white"
           aria-live="polite"
         >
-          <p className="text-lg text-gray-700 mb-4">{t('cart.empty')}</p>
+          <p className="text-lg font-serif text-stone-700 mb-4">
+            {t('cart.empty')}
+          </p>
           <Link href={`/${locale}/products`}>
             <Button variant="primary">{t('cart.continueShopping')}</Button>
           </Link>
