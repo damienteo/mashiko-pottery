@@ -1,44 +1,102 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useForm } from 'react-hook-form'
 import * as yup from 'yup'
 import { yupResolver } from '@hookform/resolvers/yup'
+import { useMemo, useState } from 'react'
 
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
-import { signUpWithOtp, selectAuthError } from '@/store/user/authSlice'
+import {
+  clearAuthError,
+  selectAuthError,
+  signUpWithOtp,
+  signUpWithPassword,
+} from '@/store/user/authSlice'
 import Button from '@/components/ui/Button'
+
+type RegisterMode = 'password' | 'magicLink'
 
 interface FormData {
   email: string
+  password?: string
+  confirmPassword?: string
 }
-
-const schema: yup.ObjectSchema<FormData> = yup.object({
-  email: yup
-    .string()
-    .required('validation.email.required')
-    .email('validation.email.invalid'),
-})
 
 export default function RegistryEntryClient() {
   const t = useTranslations()
+  const locale = useLocale()
   const router = useRouter()
   const dispatch = useAppDispatch()
   const authError = useAppSelector(selectAuthError)
+  const [mode, setMode] = useState<RegisterMode>('password')
+
+  const schema: yup.ObjectSchema<FormData> = useMemo(() => {
+    return yup.object({
+      email: yup
+        .string()
+        .required('validation.email.required')
+        .email('validation.email.invalid'),
+      password:
+        mode === 'password'
+          ? yup
+              .string()
+              .required('validation.password.required')
+              .min(8, 'validation.password.min')
+          : yup.string().optional(),
+      confirmPassword:
+        mode === 'password'
+          ? yup
+              .string()
+              .required('validation.password.confirmRequired')
+              .oneOf([yup.ref('password')], 'validation.password.mismatch')
+          : yup.string().optional(),
+    })
+  }, [mode])
 
   const {
     register,
     handleSubmit,
+    clearErrors,
     formState: { errors, isSubmitting },
   } = useForm<FormData>({
     resolver: yupResolver(schema),
   })
 
+  const switchMode = (nextMode: RegisterMode) => {
+    setMode(nextMode)
+    clearErrors()
+    dispatch(clearAuthError())
+  }
+
   const onSubmit = async (data: FormData) => {
-    const result = await dispatch(signUpWithOtp(data.email))
+    const completeProfilePath = `/${locale}/register/complete-profile`
+
+    if (mode === 'password') {
+      const result = await dispatch(
+        signUpWithPassword({
+          email: data.email,
+          password: data.password ?? '',
+          callback: completeProfilePath,
+        })
+      )
+      if (signUpWithPassword.fulfilled.match(result)) {
+        if (result.payload.hasSession) {
+          router.push(completeProfilePath)
+          router.refresh()
+        } else {
+          router.push(`/${locale}/register/email-sent`)
+        }
+      }
+      return
+    }
+
+    const result = await dispatch(
+      signUpWithOtp({ email: data.email, callback: completeProfilePath })
+    )
     if (signUpWithOtp.fulfilled.match(result)) {
-      router.push('/register/email-sent')
+      router.push(`/${locale}/register/email-sent`)
     }
   }
 
@@ -51,6 +109,40 @@ export default function RegistryEntryClient() {
         <h1 className="text-2xl font-serif font-semibold text-stone-900 mb-6">
           {t('register.title')}
         </h1>
+
+        <div
+          role="tablist"
+          aria-label={t('register.title')}
+          className="grid grid-cols-2 gap-1 rounded-md bg-stone-100 p-1 mb-6"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === 'password'}
+            onClick={() => switchMode('password')}
+            className={`rounded px-3 py-2 text-sm font-medium transition-colors cursor-pointer ${
+              mode === 'password'
+                ? 'bg-white text-stone-900 shadow-sm'
+                : 'text-stone-600 hover:text-stone-900'
+            }`}
+          >
+            {t('register.entry.passwordTab')}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === 'magicLink'}
+            onClick={() => switchMode('magicLink')}
+            className={`rounded px-3 py-2 text-sm font-medium transition-colors cursor-pointer ${
+              mode === 'magicLink'
+                ? 'bg-white text-stone-900 shadow-sm'
+                : 'text-stone-600 hover:text-stone-900'
+            }`}
+          >
+            {t('register.entry.magicLinkTab')}
+          </button>
+        </div>
+
         {authError && (
           <div className="mb-4 text-red-600 text-sm font-medium">
             {t('register.error')} – {authError}
@@ -64,7 +156,10 @@ export default function RegistryEntryClient() {
           autoComplete="on"
         >
           <div>
-            <label htmlFor="email" className="block mb-1">
+            <label
+              htmlFor="email"
+              className="block mb-1 text-sm font-medium text-stone-800"
+            >
               {t('register.email')}
             </label>
             <input
@@ -72,14 +167,68 @@ export default function RegistryEntryClient() {
               type="email"
               autoComplete="email"
               {...register('email')}
-              className={`w-full p-2 border rounded ${errors.email ? 'border-red-600' : ''}`}
+              className={`w-full p-2 border rounded ${
+                errors.email ? 'border-red-600' : 'border-stone-300'
+              }`}
             />
             {errors.email?.message && (
-              <p className="text-red-600 mt-1">
+              <p className="text-red-600 text-sm mt-1">
                 {t('register.' + errors.email.message)}
               </p>
             )}
           </div>
+
+          {mode === 'password' && (
+            <>
+              <div>
+                <label
+                  htmlFor="password"
+                  className="block mb-1 text-sm font-medium text-stone-800"
+                >
+                  {t('register.password')}
+                </label>
+                <input
+                  id="password"
+                  type="password"
+                  autoComplete="new-password"
+                  {...register('password')}
+                  className={`w-full p-2 border rounded ${
+                    errors.password ? 'border-red-600' : 'border-stone-300'
+                  }`}
+                />
+                {errors.password?.message && (
+                  <p className="text-red-600 text-sm mt-1">
+                    {t('register.' + errors.password.message)}
+                  </p>
+                )}
+              </div>
+              <div>
+                <label
+                  htmlFor="confirmPassword"
+                  className="block mb-1 text-sm font-medium text-stone-800"
+                >
+                  {t('register.confirmPassword')}
+                </label>
+                <input
+                  id="confirmPassword"
+                  type="password"
+                  autoComplete="new-password"
+                  {...register('confirmPassword')}
+                  className={`w-full p-2 border rounded ${
+                    errors.confirmPassword
+                      ? 'border-red-600'
+                      : 'border-stone-300'
+                  }`}
+                />
+                {errors.confirmPassword?.message && (
+                  <p className="text-red-600 text-sm mt-1">
+                    {t('register.' + errors.confirmPassword.message)}
+                  </p>
+                )}
+              </div>
+            </>
+          )}
+
           <Button type="submit" disabled={isSubmitting} className="w-full">
             {isSubmitting ? t('common.loading') : t('register.title')}
           </Button>
@@ -88,7 +237,7 @@ export default function RegistryEntryClient() {
             disabled={isSubmitting}
             className="w-full"
             variant="secondary"
-            onClick={() => router.push('/login')}
+            onClick={() => router.push(`/${locale}/login`)}
           >
             {t('register.loginInstead')}
           </Button>

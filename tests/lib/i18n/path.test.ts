@@ -14,6 +14,8 @@ describe('isSessionRequiredPath', () => {
     '/register',
     '/ja/register/entry',
     '/register/email-sent',
+    '/reset-password',
+    '/ja/reset-password',
   ])('requires a session on %s', (path) => {
     expect(isSessionRequiredPath(path)).toBe(true)
   })

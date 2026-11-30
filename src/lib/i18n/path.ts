@@ -24,7 +24,9 @@ export function localeFromPathname(
  */
 export function isSessionRequiredPath(pathname: string): boolean {
   const path = stripLocalePrefix(pathname)
-  return /^\/(admin|seller|profile|login|register)(\/|$)/.test(path)
+  return /^\/(admin|seller|profile|login|register|reset-password)(\/|$)/.test(
+    path
+  )
 }
 
 /** Unauthenticated visitors are sent to `/{locale}/login`. */

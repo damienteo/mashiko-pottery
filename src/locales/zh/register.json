@@ -36,7 +36,9 @@
   "submitting": "提交中...",
   "entry": {
     "pageTitle": "创建您的账户",
-    "pageDescription": "请输入电子邮件地址，开启您的旅程。"
+    "pageDescription": "请输入电子邮件地址，开启您的旅程。",
+    "passwordTab": "密码注册",
+    "magicLinkTab": "魔术链接"
   },
   "emailSent": {
     "pageTitle": "请检查您的邮箱",
@@ -57,7 +59,9 @@
     },
     "password": {
       "required": "请输入密码。",
-      "min": "密码至少需要8个字符。"
+      "min": "密码至少需要8个字符。",
+      "confirmRequired": "请确认您的密码。",
+      "mismatch": "两次输入的密码必须一致。"
     },
     "firstName": {
       "required": "请输入名字。"

@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { NextIntlClientProvider } from 'next-intl'
 import { routing } from '@/i18n/routing'
 import { getMessages, getTranslations } from 'next-intl/server'
+import { Role } from '@/generated/prisma/enums'
+import { requirePageRole } from '@/lib/auth/requirePageRole'
 
 import SellerLayoutClient from './SellerLayoutClient'
 
@@ -29,9 +31,14 @@ export async function generateMetadata({
 
 export default async function SellerLayout({
   children,
+  params,
 }: {
   children: React.ReactNode
+  params: Promise<{ locale: string }>
 }) {
+  const { locale } = await params
+  await requirePageRole(locale, Role.SELLER, `/${locale}/seller`)
+
   const messages = await getMessages()
   return (
     <NextIntlClientProvider messages={messages}>

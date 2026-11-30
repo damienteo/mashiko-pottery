@@ -1,10 +1,15 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit'
 import type { RootState } from '../store'
 import type { User, Credentials } from '@/types/user'
+import { buildEmailRedirectUrl } from '@/lib/auth/authRedirect'
 
 async function supabaseClient() {
   const { supabase } = await import('@/lib/supabase/client')
   return supabase
+}
+
+function getBrowserOrigin(): string | undefined {
+  return typeof window !== 'undefined' ? window.location.origin : undefined
 }
 
 interface AuthState {
@@ -21,26 +26,63 @@ const initialState: AuthState = {
   error: null,
 }
 
-// TODO: Update Supabase Dashboard ->  Authentication → URL Configuration → Site URL when site url is confirmed
-export const signUpWithOtp = createAsyncThunk<void, string>(
-  'auth/signUpWithOtp',
-  async (email, { rejectWithValue }) => {
+export const signUpWithOtp = createAsyncThunk<
+  void,
+  string | { email: string; callback?: string }
+>('auth/signUpWithOtp', async (arg, { rejectWithValue }) => {
+  const email = typeof arg === 'string' ? arg : arg.email
+  const callback = typeof arg === 'string' ? undefined : arg.callback
+  const origin = getBrowserOrigin()
+  const emailRedirectTo = origin
+    ? buildEmailRedirectUrl(origin, callback)
+    : undefined
+
+  const supabase = await supabaseClient()
+  const { error } = await supabase.auth.signInWithOtp({
+    email,
+    options: {
+      shouldCreateUser: true,
+      ...(emailRedirectTo ? { emailRedirectTo } : {}),
+    },
+  })
+  if (error) return rejectWithValue(error.message)
+})
+
+export const signUpWithPassword = createAsyncThunk<
+  { user: User | null; hasSession: boolean },
+  { email: string; password: string; callback?: string }
+>(
+  'auth/signUpWithPassword',
+  async ({ email, password, callback }, { rejectWithValue }) => {
+    const origin = getBrowserOrigin()
+    const emailRedirectTo = origin
+      ? buildEmailRedirectUrl(origin, callback)
+      : undefined
+
     const supabase = await supabaseClient()
-    const { error } = await supabase.auth.signInWithOtp({
+    const { data, error } = await supabase.auth.signUp({
       email,
-      options: {
-        shouldCreateUser: true,
-        emailRedirectTo: 'https://mashiko-pottery.vercel.app/',
-      },
+      password,
+      options: emailRedirectTo ? { emailRedirectTo } : undefined,
     })
+
     if (error) return rejectWithValue(error.message)
+
+    if (!data.session || !data.user) {
+      return { user: null, hasSession: false }
+    }
+
+    return {
+      user: {
+        id: data.user.id,
+        email: data.user.email,
+      },
+      hasSession: true,
+    }
   }
 )
 
 // Async thunk to sign in with either password or OTP (magic-link)
-// Now accepts an optional callback for OTP magic-link redirects
-// Note: Using {{ .RedirectTo }} in the Supabase Dashboard does not login for some reason
-// TODO: figure out the above in the future
 export const signInWithPasswordOrOtp = createAsyncThunk<
   User | null,
   Credentials & { callback?: string }
@@ -48,23 +90,62 @@ export const signInWithPasswordOrOtp = createAsyncThunk<
   'auth/signInWithPasswordOrOtp',
   async ({ email, password, callback }, { rejectWithValue }) => {
     const supabase = await supabaseClient()
+    const origin = getBrowserOrigin()
+    const emailRedirectTo =
+      !password && origin ? buildEmailRedirectUrl(origin, callback) : undefined
+
     const { data, error } = password
       ? await supabase.auth.signInWithPassword({ email, password })
       : await supabase.auth.signInWithOtp({
           email,
-          options: callback ? { emailRedirectTo: callback } : {},
+          options: emailRedirectTo ? { emailRedirectTo } : {},
         })
     if (error) {
       return rejectWithValue(error.message)
     }
 
-    // On signInWithOtp, data.user will be null, since it's just a magic link sent, and not actually signed in yet
+    // On signInWithOtp, data.user will be null until the user opens the magic link
     if (!data.user) return null
 
     const { id, email: userEmail } = data.user
     return {
       id,
       email: userEmail,
+    }
+  }
+)
+
+export const requestPasswordReset = createAsyncThunk<
+  void,
+  { email: string; locale: string }
+>(
+  'auth/requestPasswordReset',
+  async ({ email, locale }, { rejectWithValue }) => {
+    const origin = getBrowserOrigin()
+    const redirectTo = origin
+      ? buildEmailRedirectUrl(origin, `/${locale}/reset-password`)
+      : undefined
+
+    const supabase = await supabaseClient()
+    const { error } = await supabase.auth.resetPasswordForEmail(
+      email,
+      redirectTo ? { redirectTo } : undefined
+    )
+    if (error) return rejectWithValue(error.message)
+  }
+)
+
+export const updatePassword = createAsyncThunk<User | null, string>(
+  'auth/updatePassword',
+  async (password, { rejectWithValue }) => {
+    const supabase = await supabaseClient()
+    const { data, error } = await supabase.auth.updateUser({ password })
+    if (error) return rejectWithValue(error.message)
+
+    if (!data.user) return null
+    return {
+      id: data.user.id,
+      email: data.user.email,
     }
   }
 )
@@ -120,7 +201,11 @@ export const fetchSupabaseUser = createAsyncThunk<User | null>(
 const authSlice = createSlice({
   name: 'auth',
   initialState,
-  reducers: {},
+  reducers: {
+    clearAuthError(state) {
+      state.error = null
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(signUpWithOtp.pending, (state) => {
@@ -133,6 +218,23 @@ const authSlice = createSlice({
         state.isSuccess = true
       })
       .addCase(signUpWithOtp.rejected, (state, action) => {
+        state.isLoading = false
+        state.isSuccess = false
+        state.error = (action.payload as string) || action.error.message || null
+      })
+      .addCase(signUpWithPassword.pending, (state) => {
+        state.isLoading = true
+        state.isSuccess = false
+        state.error = null
+      })
+      .addCase(signUpWithPassword.fulfilled, (state, action) => {
+        state.isLoading = false
+        state.isSuccess = true
+        if (action.payload.user) {
+          state.user = action.payload.user
+        }
+      })
+      .addCase(signUpWithPassword.rejected, (state, action) => {
         state.isLoading = false
         state.isSuccess = false
         state.error = (action.payload as string) || action.error.message || null
@@ -151,6 +253,37 @@ const authSlice = createSlice({
         }
       )
       .addCase(signInWithPasswordOrOtp.rejected, (state, action) => {
+        state.isLoading = false
+        state.isSuccess = false
+        state.error = (action.payload as string) || action.error.message || null
+      })
+      .addCase(requestPasswordReset.pending, (state) => {
+        state.isLoading = true
+        state.isSuccess = false
+        state.error = null
+      })
+      .addCase(requestPasswordReset.fulfilled, (state) => {
+        state.isLoading = false
+        state.isSuccess = true
+      })
+      .addCase(requestPasswordReset.rejected, (state, action) => {
+        state.isLoading = false
+        state.isSuccess = false
+        state.error = (action.payload as string) || action.error.message || null
+      })
+      .addCase(updatePassword.pending, (state) => {
+        state.isLoading = true
+        state.isSuccess = false
+        state.error = null
+      })
+      .addCase(updatePassword.fulfilled, (state, action) => {
+        state.isLoading = false
+        state.isSuccess = true
+        if (action.payload) {
+          state.user = action.payload
+        }
+      })
+      .addCase(updatePassword.rejected, (state, action) => {
         state.isLoading = false
         state.isSuccess = false
         state.error = (action.payload as string) || action.error.message || null
@@ -203,6 +336,8 @@ const authSlice = createSlice({
       })
   },
 })
+
+export const { clearAuthError } = authSlice.actions
 
 export const selectCurrentUser = (state: RootState) => state.auth.user
 export const selectAuthLoading = (state: RootState) => state.auth.isLoading
