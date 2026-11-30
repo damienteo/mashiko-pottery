@@ -1,20 +1,153 @@
-import { NextResponse } from 'next/server'
-import { mockOrders, mockOrder } from '@/mocks/orders'
+import { NextRequest, NextResponse } from 'next/server'
+import { prisma } from '@/lib/prisma'
+import { requireAuthUser } from '@/lib/auth/apiAuth'
+import { handleApiError, parseJsonBody } from '@/lib/api/apiRoute'
+import { jsonErrorResponse } from '@/lib/errors/jsonErrorResponse'
+import { asLocalized, localizedText } from '@/lib/catalog/serialize'
+import { parseCartLocale } from '@/lib/cart/cartValidation'
+import { calculateShippingFee, getPaymentGateway } from '@/lib/payments'
+import {
+  formatOrderNumber,
+  formatShippingAddress,
+  parseCheckoutBody,
+} from '@/lib/orders/checkoutValidation'
 
-/**
- * GET /api/orders
- * Returns a list of mock orders
- */
 export async function GET() {
-  return NextResponse.json(mockOrders)
+  try {
+    const user = await requireAuthUser()
+    const orders = await prisma.order.findMany({
+      where: { userId: user.id },
+      include: { items: true },
+      orderBy: { id: 'desc' },
+    })
+    return NextResponse.json(orders, { status: 200 })
+  } catch (err) {
+    return handleApiError(
+      err,
+      'Failed to fetch orders',
+      'Error fetching orders:'
+    )
+  }
 }
 
-/**
- * POST /api/orders
- * Create a new order based on items in the request body
- */
-export async function POST(req: Request) {
-  const { items } = await req.json()
-  const order = mockOrder(items)
-  return NextResponse.json(order)
+export async function POST(req: NextRequest) {
+  try {
+    const user = await requireAuthUser()
+    const body = await parseJsonBody(req)
+    const parsed = parseCheckoutBody(body)
+    if (!parsed) {
+      return jsonErrorResponse('Invalid checkout payload', 400)
+    }
+
+    const locale = parseCartLocale(req.nextUrl.searchParams.get('locale'))
+    const productIds = [...new Set(parsed.items.map((item) => item.id))]
+
+    const products = await prisma.product.findMany({
+      where: { id: { in: productIds }, isDraft: false },
+      select: { id: true, title: true, price: true, stock: true },
+    })
+    const productMap = new Map(products.map((p) => [p.id, p]))
+
+    const verifiedItems: {
+      productId: number
+      title: string
+      unitPrice: number
+      quantity: number
+    }[] = []
+
+    for (const item of parsed.items) {
+      const product = productMap.get(item.id)
+      if (!product || typeof product.price !== 'number') {
+        return jsonErrorResponse(`Product ${item.id} not found`, 404)
+      }
+      if (typeof product.stock === 'number' && product.stock < item.quantity) {
+        return jsonErrorResponse(
+          `Insufficient stock for product ${item.id}`,
+          409
+        )
+      }
+      verifiedItems.push({
+        productId: product.id,
+        title:
+          localizedText(asLocalized(product.title), locale) ||
+          `Product #${product.id}`,
+        unitPrice: product.price,
+        quantity: item.quantity,
+      })
+    }
+
+    const subtotal = verifiedItems.reduce(
+      (sum, item) => sum + item.unitPrice * item.quantity,
+      0
+    )
+    const shippingFee = calculateShippingFee(subtotal, parsed.shippingMethod)
+    const totalAmount = subtotal + shippingFee
+
+    const gateway = getPaymentGateway()
+    const payment = await gateway.createAndConfirmPayment({
+      orderReference: `TMP-${Date.now()}`,
+      amountYen: totalAmount,
+      currency: 'jpy',
+      method: parsed.paymentMethod,
+      customerEmail: user.email ?? '',
+      shippingAddress: parsed.shippingAddress,
+      paymentDetails: parsed.paymentDetails,
+      stripePaymentMethodId: parsed.stripePaymentMethodId,
+    })
+
+    const orderStatus =
+      payment.status === 'succeeded' ? 'Processing' : 'Pending'
+
+    const created = await prisma.$transaction(async (tx) => {
+      const order = await tx.order.create({
+        data: {
+          userId: user.id,
+          status: orderStatus,
+          total: totalAmount,
+          address: formatShippingAddress(parsed.shippingAddress),
+          items: {
+            create: verifiedItems.map((item) => ({
+              productId: item.productId,
+              quantity: item.quantity,
+              price: item.unitPrice,
+            })),
+          },
+        },
+        select: { id: true },
+      })
+
+      await tx.cartItem.deleteMany({ where: { userId: user.id } })
+
+      if (payment.mode === 'live') {
+        for (const item of verifiedItems) {
+          await tx.product.updateMany({
+            where: { id: item.productId, stock: { gte: item.quantity } },
+            data: { stock: { decrement: item.quantity } },
+          })
+        }
+      }
+
+      return order
+    })
+
+    return NextResponse.json(
+      {
+        id: String(created.id),
+        orderNumber: formatOrderNumber(created.id),
+        status: orderStatus,
+        mode: payment.mode,
+        payment,
+        shippingMethod: parsed.shippingMethod,
+        shippingAddress: parsed.shippingAddress,
+        items: verifiedItems,
+        subtotal,
+        shippingFee,
+        totalAmount,
+        createdAt: new Date().toISOString(),
+      },
+      { status: 201 }
+    )
+  } catch (err) {
+    return handleApiError(err, 'Failed to place order', 'Error placing order:')
+  }
 }
