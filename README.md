@@ -1,11 +1,10 @@
 # Mashiko Pottery E-Commerce Platform
 
-A multi-locale, multi-role e-commerce marketplace for handmade Mashiko pottery.  
-Built with Next.js v15 (App Router) for customer-facing pages and an Express/TypeScript server for complex operations.
+A multi-locale, multi-role storefront and marketplace demo for handmade Mashiko pottery, built with Next.js App Router, Supabase Auth + PostgreSQL, Prisma 7, Tailwind CSS v4, and Redux Toolkit.
 
 ---
 
-## 🏺 Table of Contents
+## Table of Contents
 
 1. [Features](#features)
 2. [Tech Stack](#tech-stack)
@@ -13,66 +12,50 @@ Built with Next.js v15 (App Router) for customer-facing pages and an Express/Typ
    - [Prerequisites](#prerequisites)
    - [Installation](#installation)
    - [Environment Variables](#environment-variables)
-   - [Scripts](#scripts)
-4. [Project Structure](#project-structure)
-5. [Internationalization (i18n)](#internationalization-i18n)
-6. [Styling & Theming](#styling--theming)
-7. [Fonts](#fonts)
-8. [Authentication & Security](#authentication--security)
-9. [State Management (Redux)](#state-management-redux)
+   - [Database Setup](#database-setup)
+4. [Scripts](#scripts)
+5. [Project Structure](#project-structure)
+6. [Internationalization (i18n)](#internationalization-i18n)
+7. [Styling & Fonts](#styling--fonts)
+8. [Authentication, Authorization & Security](#authentication-authorization--security)
+9. [State Management & Cart Persistence](#state-management--cart-persistence)
 10. [API & Data Layer](#api--data-layer)
-11. [Testing](#testing)
-12. [Linting & Formatting](#linting--formatting)
-13. [Analytics & Monitoring](#analytics--monitoring)
-14. [Deployment](#deployment)
-15. [Roadmap & Next Steps](#roadmap--next-steps)
-16. [Contributing](#contributing)
-17. [License](#license)
+11. [Testing, Linting & Formatting](#testing-linting--formatting)
+12. [Deployment](#deployment)
+    - [Supabase TLS (Prisma 7 + `pg`)](#supabase-tls-prisma-7--pg)
+    - [Vercel Preview Deployments](#vercel-preview-deployments)
 
 ---
 
 ## Features
 
-- **Multi-Role**
-
-  - **Consumers:** Browse, filter, cart, checkout, order history
-  - **Admins:** Products/Order/Payout management, CSV/batch uploads, reporting
-  - **Potters:** Inventory management, sales stats, profile updates, payout tracking
-
-- **Multi-Locale**: English, 日本語, 简体中文
-- **Internationalized Metadata** for SEO
-- **Server-Side & Client-Side Routes**: Next.js Route Handlers for simple APIs; Express for heavy operations
-- **Offline-First Product Intake**: Form data locally then batch-upload
-- **Secure Authentication**: Sessions + JWT + OAuth (Google, Apple, LINE…)
-- **Payment Gateways**: Stripe (JP), PayPal, WeChat Pay/Alipay
-- **Headless CMS-Style Admin**: CRUD UIs with Role-Based Access Control
-- **Theming & Fonts**: Tailwind v4 CSS-first theming, next/font Google fonts
-- **Analytics**: Google Analytics 4 wrapper (cookieless mode supported)
-- **CI/CD**: ESLint, Prettier, Husky, lint-staged
-- **Testing**: Jest + Supertest, Cypress end-to-end
+- **Multi-Role Storefront:**
+  - **Consumers:** Browse multilingual catalog & potter profiles, manage cart (guest `localStorage` or authenticated PostgreSQL sync), demo checkout flow, and profile management.
+  - **Admins:** Role-guarded `/admin` workspace and `/api/admin/*` endpoints for potters and products management.
+  - **Sellers (Potters):** Role-guarded `/seller` workspace for inventory, profile, and portfolio management.
+- **Multi-Locale (`en`, `ja`, `zh`):** Default locale `ja`, localized metadata, per-namespace JSON dictionaries with automated parity tests, and locale-prefixed App Router routes.
+- **Authentication Options:** Supabase Auth supporting **Email + Password**, **Magic Link OTP**, password registration, password reset (`/reset-password`), and PKCE/OTP callback handling (`/api/auth/callback`).
+- **Security Hardening:**
+  - Open-redirect-safe callback parsing (`parseCallbackParam` / `isSafeRelativeCallback`)
+  - Server-side page role guards (`requirePageRole`) and API role checks (`assertAdminAccess`, `assertSellerSession`)
+  - Allowlisted customer profile writes (`src/lib/user/profilePayload.ts`) preventing role mass-assignment
+  - PostgreSQL Row Level Security (`supabase/rls/rls-policies.sql`) with `(select auth.uid())` `InitPlan` optimization and locked-down internal tables
+- **Media & Observability:** Signed Cloudinary upload signatures, responsive image loader (`next/image`), Google Analytics 4 wrapper, and Vercel Speed Insights.
 
 ---
 
 ## Tech Stack
 
-| Layer              | Framework / Library                                                   |
-| ------------------ | --------------------------------------------------------------------- |
-| Frontend           | Next.js 15 (App Router), React 19                                     |
-| Styling            | Tailwind v4, PostCSS, CSS-First `@theme`                              |
-| Fonts              | `next/font/google` (Inter, Playfair, Noto)                            |
-| State Management   | Redux Toolkit, React-Redux                                            |
-| i18n               | next-intl 4                                                           |
-| Data Fetching      | SWR                                                                   |
-| Form Validation    | React Hook Form + Yup + `@hookform/resolvers`                         |
-| Analytics          | Custom GA4 wrapper using `<Script>`                                   |
-| Backend (light)    | Next.js Route Handlers (API Routes)                                   |
-| Backend (heavy)    | Express 5 + TypeScript                                                |
-| ORM & DB           | Prisma 6 + PostgreSQL                                                 |
-| Auth & Sessions    | bcrypt, express-session, jsonwebtoken, OAuth2 via google-auth-library |
-| Email & PDF        | nodemailer, pdf-lib                                                   |
-| Logging & Security | morgan, helmet, cors, express-rate-limit                              |
-| Testing            | Jest + ts-jest + Supertest; Cypress                                   |
-| Lint & Format      | ESLint (Next config), Prettier, Husky, lint-staged                    |
+| Layer                | Technology                                                                                                     |
+| -------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Framework            | Next.js 16 (App Router), React 19, TypeScript                                                                  |
+| Styling & Fonts      | Tailwind CSS v4 (`@tailwindcss/postcss`), CSS-first `@theme`, `next/font/google` (`Inter`, `Playfair_Display`) |
+| Internationalization | `next-intl` v4 (`en`, `ja`, `zh`; default `ja`)                                                                |
+| State Management     | Redux Toolkit, `react-redux`                                                                                   |
+| Forms & Validation   | `react-hook-form`, `yup`, `@hookform/resolvers`                                                                |
+| Auth & Database      | Supabase Auth (`@supabase/ssr`, `@supabase/supabase-js`), PostgreSQL, Prisma 7 (`@prisma/adapter-pg`, `pg`)    |
+| Media & Rich Text    | Cloudinary, Lexical (`@lexical/react`), `isomorphic-dompurify`                                                 |
+| Testing & QA         | Jest, `ts-jest`, Testing Library, ESLint, Prettier, Husky, `lint-staged`                                       |
 
 ---
 
@@ -80,333 +63,190 @@ Built with Next.js v15 (App Router) for customer-facing pages and an Express/Typ
 
 ### Prerequisites
 
-- **Node.js** ≥ 18.18
-- **npm** ≥ 9.x or **yarn**
-- **PostgreSQL** database
-- (Optional) Docker & Docker-Compose for DB & Redis
+- **Node.js** >= 18.18 (LTS recommended)
+- **npm** >= 9.x
+- **PostgreSQL / Supabase** project
 
 ### Installation
 
-1. **Clone the repo**
+1. **Clone the repository:**
+
    ```bash
-   git clone https://github.com/your-org/mashiko-pottery.git
+   git clone https://github.com/damienteo/mashiko-pottery.git
    cd mashiko-pottery
    ```
-2. **Install dependencies**
+
+2. **Install dependencies:**
+
    ```bash
    npm install
-   # or
-   yarn install
-   ```
-3. **Set up environment variables**  
-   Create two `.env` files for different environments:
-
-   - `.env.staging` (used during development & preview deployments):
-
-     ```env
-     DATABASE_URL=your_supabase_postgres_url
-     NEXT_PUBLIC_BASE_URL=https://mashiko-pottery.vercel.app
-     NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-     NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-     GOOGLE_CLIENT_ID=your_google_client_id
-     GOOGLE_CLIENT_SECRET=your_google_client_secret
-     ```
-
-   - `.env.production` (used for production deployment):
-     ```env
-     DATABASE_URL=
-     NEXT_PUBLIC_BASE_URL=
-     NEXT_PUBLIC_SUPABASE_URL=
-     NEXT_PUBLIC_SUPABASE_ANON_KEY=
-     SESSION_SECRET=
-     JWT_SECRET=
-     GOOGLE_CLIENT_ID=
-     GOOGLE_CLIENT_SECRET=
-     ```
-
-   > `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are safe to expose to the browser, as they only allow client-side reads on public tables with Row Level Security.
-
-   > Use `.env.staging` by default during local development:
-
-   ```bash
-   cp .env.staging .env
    ```
 
-   > You can also persist Prisma CLI access to the `.env.staging` config with:
-   >
-   > ```bash
-   > alias prisma:staging="env $(cat .env.staging | xargs) npx prisma"
-   > ```
-   >
-   > Then use `prisma:staging db push` or `prisma:staging generate`.
+   (`postinstall` runs `prisma generate` automatically.)
 
-4. **Initialize the database**
+### Environment Variables
 
-   ⚠️ Prisma's `migrate reset` is **destructive** and should only be used in local dev.  
-   If you're using Supabase (or any remote PostgreSQL), follow this safe migration flow:
+Copy [`.env.example`](.env.example) to `.env.local` (or `.env` / `.env.staging`) and populate the required values:
 
-   1. **Create migration without applying it**
+```env
+# Application
+NEXT_PUBLIC_BASE_URL=http://localhost:3000
 
-      ```bash
-      npx prisma migrate dev --name init --create-only
-      ```
+# Supabase
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_public_anon_key
 
-   2. **Connect to Supabase and apply manually**
-      First, open a psql session:
+# Database
+DATABASE_URL=postgresql://username:password@host:5432/database
+# Optional PEM certificate for verified TLS in production (see Deployment section)
+# DATABASE_CA_CERT=
 
-      ```bash
-      env $(cat .env.staging | grep -v '^#' | xargs) bash -c 'psql "$DATABASE_URL"'
-      ```
+# Cloudinary
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+CLOUDINARY_URL=cloudinary://api_key:api_secret@cloud_name
 
-      Then from inside psql, run:
+# Optional Payment Keys
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=
+PAYPAL_CLIENT_ID=
+PAYPAL_SECRET=
+```
 
-      ```sql
-      \i prisma/migrations/2025xxxxxx-init/migration.sql
-      ```
+> `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are intentionally public client keys; table access from browser clients is enforced by Supabase PostgreSQL Row Level Security.
 
-   3. **Pull schema back into Prisma (if needed)**
+> **Supabase Auth Redirect URLs:** Add `http://localhost:3000/api/auth/callback` (and your production `https://<domain>/api/auth/callback`) under **Supabase Dashboard → Authentication → URL Configuration → Redirect URLs** so magic-link, sign-up confirmation, and password-reset links complete PKCE cookie exchange properly.
 
-      ```bash
-      npx prisma db pull
-      ```
+### Database Setup
 
-   4. **Regenerate the Prisma Client**
+Prisma schema and migrations live under `prisma/` (configured in `prisma.config.ts`).
 
-      ```bash
-      npx prisma generate
-      ```
+- **Generate Prisma Client:**
 
-   5. **Update Supabase schema manually (if needed)**
+  ```bash
+  npx prisma generate
+  ```
 
-      If you've updated your Prisma schema manually (e.g. changed `title`/`description` to `Json` or added `imageUrl`), you must also update your Supabase schema.
+- **Apply RLS Policies:** Run `supabase/rls/rls-policies.sql` against your Supabase Postgres database (via SQL Editor or `psql`) to configure row-level security policies across public and user-owned tables.
 
-      Open a `psql` session:
+- **Start the development server:**
 
-      ```bash
-      env $(cat .env.staging | grep -v '^#' | xargs) bash -c 'psql "$DATABASE_URL"'
-      ```
+  ```bash
+  npm run dev
+  # or npm run dev:local / npm run dev:staging
+  ```
 
-      Then apply the changes manually:
-
-      ```sql
-      -- Convert fields to JSON
-      ALTER TABLE "Product"
-        ALTER COLUMN "title" TYPE jsonb USING "title"::jsonb,
-        ALTER COLUMN "description" TYPE jsonb USING "description"::jsonb;
-
-      -- Add imageUrl to Potter model
-      ALTER TABLE "Potter" ADD COLUMN "imageUrl" text;
-      ```
-
-      > After making changes, pull the updated schema and regenerate the Prisma client:
-
-      ```bash
-      npx prisma db pull
-      npx prisma generate
-      ```
-
-   You can also create a shortcut:
-
-   ```bash
-   alias prisma:staging="env $(cat .env.staging | xargs) npx prisma"
-   ```
-
-   > Then use `prisma:staging db pull`, `prisma:staging generate`, etc.
-
-5. **Seed the database with mock data**
-
-   ```bash
-   npx dotenv -e .env.staging -- tsx prisma/seed.ts
-   ```
-
-   This will insert:
-
-   - 45 users across admin, ops, seller, and customer roles
-   - 10 potters linked to seller users
-   - 12 multilingual products distributed among potters
-   - 1 order with order items
-   - Reviews and favorites for seeded products
-   - 1 invoice and 1 refund transaction
-
-   > Run this step only after the database schema has been fully initialized.
-
-6. **Start development servers**
-   ```bash
-   npm run dev
-   # Next.js on http://localhost:3000
-   # (If using a separate Express server) Express on http://localhost:4000
-   ```
+  Open `http://localhost:3000`.
 
 ---
 
 ## Scripts
 
-- `npm run dev` – Run Next.js + Express dev servers
-- `npm run build` – Build for production
-- `npm run start` – Start Next.js in production mode
-- `npm run lint` – Run ESLint
-- `npm run test` – Run Jest & Supertest
-- `npm run cypress` – Open Cypress test runner
+- `npm run dev` — Start Next.js dev server (`dev:local` and `dev:staging` load `.env.local` / `.env.staging`)
+- `npm run build` — Build production Next.js bundle
+- `npm run start` — Start production Next.js server
+- `npm run lint` — Type-check (`tsc --noEmit`) and run ESLint (`eslint '*/**/*.{ts,tsx}' --quiet --fix`)
+- `npm run format:check` — Check repository formatting with Prettier
+- `npm run prettier-format` — Format TypeScript files with Prettier
+- `npm test` — Run the Jest test suite (`jest --config jest.config.cjs`)
+- `npm run dev:migrate` / `npm run migrate:staging` / `npm run db:push` / `npm run db:studio` — Prisma migration and inspection commands
 
 ---
 
 ## Project Structure
 
-```
+```text
 /
-├── prisma/                   # Prisma schema & migrations
-├── server/                   # Express custom server (TypeScript)
+├── prisma/
+│   ├── schema.prisma             # Prisma 7 schema (models & FK indexes)
+│   └── migrations/               # SQL migration history
+├── supabase/
+│   ├── config.toml               # Supabase project configuration
+│   └── rls/rls-policies.sql      # Row Level Security policies
 ├── src/
-│   ├── app/                  # Next.js App Router (i18n folders, pages, API)
-│   ├── components/           # Shared UI components
-│   ├── lib/                  # Utils (analytics, auth, etc.)
-│   ├── store/                # Redux slices & store
-│   ├── locales/              # Translation JSON files
-│   └── types/                # TypeScript types
-├── tailwind.config.ts        # Tailwind CSS configuration
-├── postcss.config.js         # PostCSS plugins
-├── next.config.js            # Next.js configuration (i18n)
-├── tsconfig.json             # TypeScript configuration
-└── package.json              # NPM scripts & dependencies
+│   ├── app/
+│   │   ├── [locale]/             # Localized App Router pages & layouts
+│   │   └── api/                  # Next.js Route Handlers (auth, cart, catalog, admin, seller, user)
+│   ├── components/               # UI, layout, form, catalog, and auth loader components
+│   ├── i18n/                     # next-intl routing configuration
+│   ├── lib/                      # Auth helpers, cart validation, catalog queries, Cloudinary, Prisma, Supabase
+│   ├── locales/                  # Modular translation JSONs under en/, ja/, zh/
+│   ├── store/                    # Redux Toolkit store, slices, and localStorage helpers
+│   ├── types/                    # Shared TypeScript interfaces
+│   └── proxy.ts                  # Next.js 16 proxy entry point (auth cookie refresh + next-intl)
+├── tests/                        # Jest unit, locale parity, middleware, auth, catalog, and store tests
+├── next.config.ts                # Next.js + next-intl + Cloudinary image configuration
+├── next-intl.config.ts           # next-intl request config
+├── postcss.config.mjs            # Tailwind CSS v4 PostCSS config
+└── prisma.config.ts              # Prisma 7 CLI & datasource configuration
 ```
 
 ---
 
 ## Internationalization (i18n)
 
-- **Locales**: `en`, `ja`, `zh`
-- **Route structure** under `src/app/[locale]/…`
-- **Config** in `next.config.js`:
-  ```js
-  module.exports = {
-    i18n: {
-      locales: ['en', 'ja', 'zh'],
-      defaultLocale: 'en',
-    },
-  }
-  ```
-- **Translations** in `src/locales/{en,ja,zh}.json`
-- **Hooks**: `useTranslations()` (client) and `getTranslations()` (server)
+- **Supported Locales:** `en`, `ja` (default in `src/i18n/routing.ts`), and `zh`.
+- **Routing & Proxy:** `src/proxy.ts` integrates `next-intl` middleware with Supabase session refresh (`src/lib/supabase/middleware.ts`), skipping Supabase auth checks on static public catalog routes (`isSessionRequiredPath`) while protecting `/admin`, `/seller`, `/profile`, and refreshing sessions on `/login`, `/register`, and `/reset-password`.
+- **Translation Files:** Namespaced JSON files live under `src/locales/{en,ja,zh}/*.json` and are verified for key parity by `tests/locales/parity.test.ts` and `tests/locales/key-parity.test.ts`.
 
 ---
 
-## Styling & Theming
+## Styling & Fonts
 
-- **Tailwind CSS v4** with CSS-first theming
-- Import in `src/app/[locale]/globals.css`:
-  ```css
-  @import 'tailwindcss';
-  @theme {
-    /* Custom CSS variables (colors, radii, etc.) */
-  }
-  ```
+- **Tailwind CSS v4** via CSS-first configuration in `src/app/[locale]/globals.css` and `postcss.config.mjs`.
+- **Google Fonts:** `Inter` (`--font-inter`) and `Playfair_Display` (`--font-playfair`) loaded via `next/font/google` in `src/app/[locale]/layout.tsx`.
 
 ---
 
-## Fonts
+## Authentication, Authorization & Security
 
-Loaded via `next/font/google` (e.g., Inter, Playfair Display, Noto Sans JP, Noto Serif SC) in `src/lib/fonts.ts`, then applied per-locale in `layout.tsx` using CSS variables (`--font-…`).
-
----
-
-## Authentication & Security
-
-- **bcrypt** for password hashing
-- **express-session** + **jsonwebtoken** for sessions & JWT
-- **OAuth** (Google, LINE, etc.) via `google-auth-library`
-- **Security middleware**: `helmet`, `cors`, `express-rate-limit`
-- **RBAC** in Express for Admin/Potter/Consumer routes
+- **Sign-In & Registration Flows:**
+  - `/[locale]/login` (`LoginClient.tsx`) supports **Password** login (`signInWithPassword`), **Magic Link** (`signInWithOtp`), and **Forgot Password** (`resetPasswordForEmail`), redirecting safely back to the validated `callback` destination.
+  - `/[locale]/register/entry` (`RegisterEntryClient.tsx`) supports Password sign-up and Magic Link registration before completing the user's profile at `/[locale]/register/complete-profile`.
+  - `/[locale]/reset-password` handles password recovery updates via `supabase.auth.updateUser`.
+  - `GET /api/auth/callback` exchanges PKCE `code` (or OTP `token_hash` + `type`) via `@supabase/ssr` to persist HTTP session cookies before redirecting.
+- **Role-Based Access Control (RBAC):**
+  - `AdminLayout` (`src/app/[locale]/admin/layout.tsx`) and `SellerLayout` (`src/app/[locale]/seller/layout.tsx`) enforce `Role.ADMIN` and `Role.SELLER` on the server via `requirePageRole`.
+  - API endpoints enforce `assertAdminAccess` and `assertSellerSession`, and user profile endpoints (`/api/user/create`, `/api/user/update-profile`) allowlist editable profile fields (`src/lib/user/profilePayload.ts`) to prevent privilege escalation.
+- **Row Level Security:** Configured in `supabase/rls/rls-policies.sql` across all application tables and `public._prisma_migrations`.
 
 ---
 
-## State Management (Redux)
+## State Management & Cart Persistence
 
-- **Redux Toolkit** slices for:
-  - Cart (`cartSlice`) – persisted to localStorage
-  - Products List & Single Product (`productsListSlice`, `productDetailSlice`)
-  - Potters List & Single Potter
-  - Orders List & Order Details
-  - Payouts List & Payout Details
-- Wrap `<Provider>` in a client component (`StoreProvider.tsx`)
+- Redux Toolkit store (`src/store/store.ts`) mounted via `src/app/[locale]/StoreProvider.tsx`.
+- **Hybrid Cart Persistence (`cartSlice.ts`, `AuthLoader.tsx`, `/api/cart`):**
+  - **Guests:** Cart items persist solely in browser `localStorage` (`mashiko:cart`) and never request `/api/cart`.
+  - **Authenticated Users:** `AuthLoader` merges any guest `localStorage` items on login (`mergeCart`), clears `localStorage` once merged, and `cartPersistenceMiddleware` syncs cart actions (`POST` / `PATCH` / `DELETE /api/cart`) with PostgreSQL `CartItem` rows. Signing out resets Redux cart state cleanly.
 
 ---
 
 ## API & Data Layer
 
-### Next.js Route Handlers
-
-- Under `src/app/api/…` for lightweight endpoints (products, cart, etc.)
-
-### Express Server
-
-- For heavy operations (batch uploads, PDF generation) in `server/src`
-
-### Database & ORM
-
-- **Prisma 6** connecting to PostgreSQL
-- Models: `User`, `Potter`, `Product`, `Order`, `OrderItem`, `Payout`
+- All server endpoints live under `src/app/api/` (catalog, cart, orders, products, potters, admin, seller, upload signatures, settings, notifications, user profiles, and auth callback).
+- Database access uses Prisma 7 with `@prisma/adapter-pg` (`src/lib/prisma.ts`). Core models in `prisma/schema.prisma` include `User`, `Potter`, `Product`, `Order`, `OrderItem`, `CartItem`, `Payout`, `Address`, `Favorite`, `Review`, `Report`, `Inquiry`, `Notification`, `Session`, `UserSettings`, `AuditLog`, `Invoice`, `ReturnRequest`, `RefundTransaction`, `ShippingRate`, and `PromoCode`.
 
 ---
 
-## Testing
+## Testing, Linting & Formatting
 
-- **Jest** + **ts-jest** for unit tests & calculation logic
-- **Supertest** for Express API tests
-- **Cypress** for E2E/user-flow testing
-
----
-
-## Linting & Formatting
-
-- **ESLint** with `eslint-config-next`
-- **Prettier**
-- **Husky** + **lint-staged** for pre-commit hooks
-
----
-
-## Analytics & Monitoring
-
-- **Google Analytics 4** via a custom React wrapper (`lib/analytics.ts`)
-- Cookieless tracking mode supported
+- **Unit & Integration Tests:** Jest + `ts-jest` + Testing Library under `tests/`. Run with `npm test`.
+- **Linting & Type-Checking:** `npm run lint` (`tsc --noEmit` + ESLint).
+- **Formatting:** `npm run format:check` (Prettier). Pre-commit hooks are managed via Husky and `lint-staged`.
 
 ---
 
 ## Deployment
 
-- **Frontend**: Vercel (Next.js App Router)
-- **Backend**: Vercel Serverless Functions or containerized Express
-- **Database**: Supabase, AWS RDS, PlanetScale, etc.
+- **Hosting:** Vercel (Next.js App Router & Route Handlers)
+- **Database & Auth:** Supabase PostgreSQL + Supabase Auth
 
 ### Supabase TLS (Prisma 7 + `pg`)
 
-With `@prisma/adapter-pg`, `sslmode=require` in `DATABASE_URL` is treated like full
-certificate verification. If production fails with a self-signed certificate in
-the chain (Prisma `P1011`), set **`DATABASE_CA_CERT`** on Vercel (Production and
-Preview) to the PEM from **Supabase → Project Settings → Database → SSL
-certificate** (paste the PEM as-is, or use `\n` for newlines in a single-line env
-value). You can then use a normal `DATABASE_URL` with `?sslmode=require` and remove
-temporary `uselibpqcompat=true` workarounds. Unset `DATABASE_CA_CERT` to roll back
-to the previous connection-string-only behaviour.
+With `@prisma/adapter-pg`, `sslmode=require` in `DATABASE_URL` is treated like full certificate verification. If production fails with a self-signed certificate in the chain (Prisma `P1011`), set **`DATABASE_CA_CERT`** on Vercel (Production and Preview) to the PEM from **Supabase → Project Settings → Database → SSL certificate** (paste the PEM as-is, or use `\n` for newlines in a single-line env value). You can then use a normal `DATABASE_URL` with `?sslmode=require` and remove temporary `uselibpqcompat=true` workarounds. Unset `DATABASE_CA_CERT` to roll back to the previous connection-string-only behaviour.
 
----
-
-## Roadmap & Next Steps
-
-1. Finalize Admin Portal features
-2. Build Potter Dashboard (self-service)
-3. Add B2B/Wholesale workflows
-4. Performance tuning (CDN, ISR, caching)
-5. PWA/offline catalog support
-
----
-
-## License
-
-MIT © 2025 Mashiko Pottery
-
----
-
-## Vercel preview deployments
+### Vercel Preview Deployments
 
 Production builds on `main` always run. Preview deployments for other branches or pull requests run only when the commit message includes `[preview]`.
 
