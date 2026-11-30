@@ -30,7 +30,7 @@ export default function LanguageSelector() {
     <select
       value={locale}
       onChange={handleChange}
-      className="ml-2 border border-stone-300 rounded-md px-2.5 py-1.5 bg-white/80 text-stone-800 text-xs font-medium tracking-wider focus:outline-none focus:ring-2 focus:ring-stone-900"
+      className="ml-2 border border-stone-300 dark:border-stone-700 rounded-md px-2.5 py-1.5 bg-white/80 dark:bg-stone-900 text-stone-800 dark:text-stone-100 text-xs font-medium tracking-wider focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
       aria-label="Select language"
     >
       {routing.locales.map((loc) => (

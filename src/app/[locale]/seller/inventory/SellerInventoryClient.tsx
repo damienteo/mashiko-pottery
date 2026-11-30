@@ -47,9 +47,9 @@ export default function SellerInventoryClient({ title }: { title: string }) {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-blue-700 flex items-center space-x-2">
+      <h1 className="text-2xl font-bold text-blue-700 dark:text-blue-400 flex items-center space-x-2">
         <span>{title}</span>
-        <span className="inline-block px-2 py-0.5 text-xs font-semibold bg-blue-100 text-blue-700 rounded">
+        <span className="inline-block px-2 py-0.5 text-xs font-semibold bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 rounded">
           Seller
         </span>
       </h1>
@@ -58,39 +58,39 @@ export default function SellerInventoryClient({ title }: { title: string }) {
       ) : error ? (
         <p className="text-red-500">{error}</p>
       ) : (
-        <table className="min-w-full divide-y divide-gray-200">
-          <thead className="bg-gray-50">
+        <table className="min-w-full divide-y divide-gray-200 dark:divide-stone-800">
+          <thead className="bg-gray-50 dark:bg-[#1a1714]">
             <tr>
-              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
                 {t('product')}
               </th>
-              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
                 {t('sku')}
               </th>
-              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
                 {t('stock')}
               </th>
-              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
                 {t('price')}
               </th>
-              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
                 {t('potterId')}
               </th>
-              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
                 {t('weight')}
               </th>
-              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
                 {t('category')}
               </th>
-              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
                 {t('status')}
               </th>
-              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
                 {t('actions')}
               </th>
             </tr>
           </thead>
-          <tbody className="bg-white divide-y divide-gray-200 text-sm">
+          <tbody className="bg-white dark:bg-[#1f1c19] divide-y divide-gray-200 dark:divide-stone-800 text-sm">
             {items.map((item) => {
               const isEditing = editIds.has(item.id)
               if (isEditing) {

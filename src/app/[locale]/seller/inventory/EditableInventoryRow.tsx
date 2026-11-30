@@ -79,7 +79,7 @@ export default function EditableInventoryRow({
       <td className="px-3 py-2 whitespace-nowrap">
         <input
           {...register('name')}
-          className="w-full border p-1 rounded text-sm"
+          className="w-full border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 p-1 rounded text-sm"
         />
         {errors.name && (
           <span className="text-red-500 text-xs">{errors.name.message}</span>
@@ -88,7 +88,7 @@ export default function EditableInventoryRow({
       <td className="px-3 py-2 whitespace-nowrap">
         <input
           {...register('sku')}
-          className="w-full border p-1 rounded text-sm"
+          className="w-full border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 p-1 rounded text-sm"
         />
         {errors.sku && (
           <span className="text-red-500 text-xs">{errors.sku.message}</span>
@@ -98,7 +98,7 @@ export default function EditableInventoryRow({
         <input
           {...register('stock')}
           type="number"
-          className="w-full border p-1 rounded text-sm"
+          className="w-full border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 p-1 rounded text-sm"
         />
         {errors.stock && (
           <span className="text-red-500 text-xs">{errors.stock.message}</span>
@@ -108,7 +108,7 @@ export default function EditableInventoryRow({
         <input
           {...register('price')}
           type="number"
-          className="w-full border p-1 rounded text-sm"
+          className="w-full border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 p-1 rounded text-sm"
         />
         {errors.price && (
           <span className="text-red-500 text-xs">{errors.price.message}</span>

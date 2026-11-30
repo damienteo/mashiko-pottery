@@ -108,9 +108,9 @@ export default function ProductsCatalog({
   const showServerGrid = data === initialData
 
   return (
-    <section className="py-12 bg-[#faf7f2]">
+    <section className="py-12 bg-[#faf7f2] dark:bg-[#161412]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="text-3xl sm:text-4xl font-serif font-semibold text-center text-stone-900 mb-8">
+        <h1 className="text-3xl sm:text-4xl font-serif font-semibold text-center text-stone-900 dark:text-stone-100 mb-8">
           {t('products.title')}
         </h1>
 
@@ -136,14 +136,16 @@ export default function ProductsCatalog({
 
         <div className="mt-8">
           {error ? (
-            <p className="text-center text-red-600">{error}</p>
+            <p className="text-center text-red-600 dark:text-red-400">
+              {error}
+            </p>
           ) : (
             <PendingSurface
               isPending={isPending}
               loadingLabel={t('common.loading')}
             >
               {data.products.length === 0 ? (
-                <p className="text-center text-gray-500">
+                <p className="text-center text-gray-500 dark:text-stone-400">
                   {t('products.empty')}
                 </p>
               ) : showServerGrid ? (

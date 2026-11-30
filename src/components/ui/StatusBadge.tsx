@@ -24,7 +24,7 @@ export default function StatusBadge({
   )
   const classes = normalizedStatus
     ? badgeClasses[normalizedStatus as keyof typeof badgeClasses]
-    : 'bg-gray-100 text-gray-800'
+    : 'bg-gray-100 text-gray-800 dark:bg-stone-800 dark:text-stone-200'
   const label = t(`status.${status.toLowerCase()}`, {
     default: status.charAt(0).toUpperCase() + status.slice(1),
   })

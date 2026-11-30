@@ -110,41 +110,41 @@ export default function PottersClient() {
   }
 
   return (
-    <div className="p-4 sm:p-8 space-y-6 max-w-7xl mx-auto bg-gray-50 border-l-4 border-yellow-500">
-      <h1 className="text-2xl font-bold text-yellow-700 flex items-center space-x-2">
+    <div className="p-4 sm:p-8 space-y-6 max-w-7xl mx-auto bg-gray-50 dark:bg-[#201d1a] border-l-4 border-yellow-500">
+      <h1 className="text-2xl font-bold text-yellow-700 dark:text-yellow-400 flex items-center space-x-2">
         <span>{t('title')}</span>
-        <span className="inline-block px-2 py-0.5 text-xs font-semibold bg-yellow-200 text-yellow-800 rounded">
+        <span className="inline-block px-2 py-0.5 text-xs font-semibold bg-yellow-200 dark:bg-yellow-900/60 text-yellow-800 dark:text-yellow-200 rounded">
           Admin
         </span>
       </h1>
       <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-gray-200">
-          <thead className="bg-gray-50">
+        <table className="min-w-full divide-y divide-gray-200 dark:divide-stone-800">
+          <thead className="bg-gray-50 dark:bg-[#1a1714]">
             <tr>
-              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase">
                 {t('image')}
               </th>
-              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase">
                 {t('name')}
               </th>
-              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase">
                 {t('bio')}
               </th>
-              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase">
                 {t('style')}
               </th>
-              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase">
                 {t('active')}
               </th>
-              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase">
                 {t('id')}
               </th>
-              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase">
                 {t('actions')}
               </th>
             </tr>
           </thead>
-          <tbody className="bg-white divide-y divide-gray-200">
+          <tbody className="bg-white dark:bg-[#1f1c19] divide-y divide-gray-200 dark:divide-stone-800">
             {potters.map((p) => {
               const name =
                 p.name[locale as keyof typeof p.name] || String(p.name)
@@ -163,7 +163,7 @@ export default function PottersClient() {
                           className="object-cover rounded"
                         />
                       ) : (
-                        <div className="w-12 h-12 bg-gray-200 rounded" />
+                        <div className="w-12 h-12 bg-gray-200 dark:bg-stone-800 rounded" />
                       )}
                     </div>
                   </td>
@@ -171,29 +171,29 @@ export default function PottersClient() {
                     {editingId === p.id ? (
                       <input
                         {...register('name')}
-                        className="w-full border p-1 rounded text-sm"
+                        className="w-full border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 p-1 rounded text-sm"
                       />
                     ) : (
                       name
                     )}
                     {errors.name && editingId === p.id && (
-                      <span className="text-red-600 text-xs">
+                      <span className="text-red-600 dark:text-red-400 text-xs">
                         {errors.name.message}
                       </span>
                     )}
                   </td>
-                  <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-600 line-clamp-2">
+                  <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-600 dark:text-stone-400 line-clamp-2">
                     {editingId === p.id ? (
                       <textarea
                         {...register('bio')}
                         rows={2}
-                        className="w-full border p-1 rounded text-sm"
+                        className="w-full border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 p-1 rounded text-sm"
                       />
                     ) : (
                       desc
                     )}
                     {errors.bio && editingId === p.id && (
-                      <span className="text-red-600 text-xs">
+                      <span className="text-red-600 dark:text-red-400 text-xs">
                         {errors.bio.message}
                       </span>
                     )}
@@ -202,7 +202,7 @@ export default function PottersClient() {
                     {editingId === p.id ? (
                       <input
                         {...register('style')}
-                        className="w-full border p-1 rounded text-sm"
+                        className="w-full border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 p-1 rounded text-sm"
                       />
                     ) : (
                       styleText || '-'

@@ -126,6 +126,9 @@ const UserProfileForm = ({ onSubmit, submitLabel }: Props) => {
     }
   }, [userProfile, reset])
 
+  const fieldClass = (hasError: boolean) =>
+    `w-full p-2 border rounded bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 ${hasError ? 'border-red-600 dark:border-red-500' : 'border-stone-300 dark:border-stone-700'}`
+
   return (
     <form
       onSubmit={(e) => {
@@ -143,10 +146,10 @@ const UserProfileForm = ({ onSubmit, submitLabel }: Props) => {
           type="text"
           {...register('firstName')}
           placeholder={t('register.firstNamePlaceholder')}
-          className={`w-full p-2 border rounded ${errors.firstName ? 'border-red-600' : ''}`}
+          className={fieldClass(Boolean(errors.firstName))}
         />
         {errors.firstName?.message && (
-          <p className="text-red-600 mt-1">
+          <p className="text-red-600 dark:text-red-400 mt-1">
             {t('register.' + errors.firstName.message)}
           </p>
         )}
@@ -160,10 +163,10 @@ const UserProfileForm = ({ onSubmit, submitLabel }: Props) => {
           type="text"
           {...register('lastName')}
           placeholder={t('register.lastNamePlaceholder')}
-          className={`w-full p-2 border rounded ${errors.lastName ? 'border-red-600' : ''}`}
+          className={fieldClass(Boolean(errors.lastName))}
         />
         {errors.lastName?.message && (
-          <p className="text-red-600 mt-1">
+          <p className="text-red-600 dark:text-red-400 mt-1">
             {t('register.' + errors.lastName.message)}
           </p>
         )}
@@ -177,10 +180,10 @@ const UserProfileForm = ({ onSubmit, submitLabel }: Props) => {
           type="text"
           {...register('firstNameKana')}
           placeholder="カタカナ"
-          className={`w-full p-2 border rounded ${errors.firstNameKana ? 'border-red-600' : ''}`}
+          className={fieldClass(Boolean(errors.firstNameKana))}
         />
         {errors.firstNameKana?.message && (
-          <p className="text-red-600 mt-1">
+          <p className="text-red-600 dark:text-red-400 mt-1">
             {t('register.' + errors.firstNameKana.message)}
           </p>
         )}
@@ -194,10 +197,10 @@ const UserProfileForm = ({ onSubmit, submitLabel }: Props) => {
           type="text"
           {...register('lastNameKana')}
           placeholder="カタカナ"
-          className={`w-full p-2 border rounded ${errors.lastNameKana ? 'border-red-600' : ''}`}
+          className={fieldClass(Boolean(errors.lastNameKana))}
         />
         {errors.lastNameKana?.message && (
-          <p className="text-red-600 mt-1">
+          <p className="text-red-600 dark:text-red-400 mt-1">
             {t('register.' + errors.lastNameKana.message)}
           </p>
         )}
@@ -211,10 +214,10 @@ const UserProfileForm = ({ onSubmit, submitLabel }: Props) => {
           type="text"
           {...register('phone')}
           placeholder="09012345678"
-          className={`w-full p-2 border rounded ${errors.phone ? 'border-red-600' : ''}`}
+          className={fieldClass(Boolean(errors.phone))}
         />
         {errors.phone?.message && (
-          <p className="text-red-600 mt-1">
+          <p className="text-red-600 dark:text-red-400 mt-1">
             {t('register.' + errors.phone.message)}
           </p>
         )}
@@ -226,7 +229,7 @@ const UserProfileForm = ({ onSubmit, submitLabel }: Props) => {
         <select
           id="gender"
           {...register('gender')}
-          className={`w-full p-2 border rounded ${errors.gender ? 'border-red-600' : ''}`}
+          className={fieldClass(Boolean(errors.gender))}
         >
           <option value="none">{t('register.genderNotSelected')}</option>
           <option value="male">{t('register.genderMale')}</option>
@@ -234,7 +237,7 @@ const UserProfileForm = ({ onSubmit, submitLabel }: Props) => {
           <option value="other">{t('register.genderOther')}</option>
         </select>
         {errors.gender?.message && (
-          <p className="text-red-600 mt-1">
+          <p className="text-red-600 dark:text-red-400 mt-1">
             {t('register.' + errors.gender.message)}
           </p>
         )}
@@ -249,10 +252,10 @@ const UserProfileForm = ({ onSubmit, submitLabel }: Props) => {
             type="number"
             {...register('birthYear')}
             placeholder="1980"
-            className={`w-full p-2 border rounded ${errors.birthYear ? 'border-red-600' : ''}`}
+            className={fieldClass(Boolean(errors.birthYear))}
           />
           {errors.birthYear?.message && (
-            <p className="text-red-600 mt-1">
+            <p className="text-red-600 dark:text-red-400 mt-1">
               {t('register.' + errors.birthYear.message)}
             </p>
           )}
@@ -266,10 +269,10 @@ const UserProfileForm = ({ onSubmit, submitLabel }: Props) => {
             type="number"
             {...register('birthMonth')}
             placeholder="1"
-            className={`w-full p-2 border rounded ${errors.birthMonth ? 'border-red-600' : ''}`}
+            className={fieldClass(Boolean(errors.birthMonth))}
           />
           {errors.birthMonth?.message && (
-            <p className="text-red-600 mt-1">
+            <p className="text-red-600 dark:text-red-400 mt-1">
               {t('register.' + errors.birthMonth.message)}
             </p>
           )}
@@ -283,10 +286,10 @@ const UserProfileForm = ({ onSubmit, submitLabel }: Props) => {
             type="number"
             {...register('birthDay')}
             placeholder="1"
-            className={`w-full p-2 border rounded ${errors.birthDay ? 'border-red-600' : ''}`}
+            className={fieldClass(Boolean(errors.birthDay))}
           />
           {errors.birthDay?.message && (
-            <p className="text-red-600 mt-1">
+            <p className="text-red-600 dark:text-red-400 mt-1">
               {t('register.' + errors.birthDay.message)}
             </p>
           )}
@@ -301,10 +304,10 @@ const UserProfileForm = ({ onSubmit, submitLabel }: Props) => {
           type="text"
           {...register('zip')}
           placeholder="0000000"
-          className={`w-full p-2 border rounded ${errors.zip ? 'border-red-600' : ''}`}
+          className={fieldClass(Boolean(errors.zip))}
         />
         {errors.zip?.message && (
-          <p className="text-red-600 mt-1">
+          <p className="text-red-600 dark:text-red-400 mt-1">
             {t('register.' + errors.zip.message)}
           </p>
         )}
@@ -318,10 +321,10 @@ const UserProfileForm = ({ onSubmit, submitLabel }: Props) => {
           type="text"
           {...register('pref')}
           placeholder="選択してください"
-          className={`w-full p-2 border rounded ${errors.pref ? 'border-red-600' : ''}`}
+          className={fieldClass(Boolean(errors.pref))}
         />
         {errors.pref?.message && (
-          <p className="text-red-600 mt-1">
+          <p className="text-red-600 dark:text-red-400 mt-1">
             {t('register.' + errors.pref.message)}
           </p>
         )}
@@ -335,10 +338,10 @@ const UserProfileForm = ({ onSubmit, submitLabel }: Props) => {
           type="text"
           {...register('city')}
           placeholder="〇〇市△△町123番地"
-          className={`w-full p-2 border rounded ${errors.city ? 'border-red-600' : ''}`}
+          className={fieldClass(Boolean(errors.city))}
         />
         {errors.city?.message && (
-          <p className="text-red-600 mt-1">
+          <p className="text-red-600 dark:text-red-400 mt-1">
             {t('register.' + errors.city.message)}
           </p>
         )}
@@ -352,10 +355,10 @@ const UserProfileForm = ({ onSubmit, submitLabel }: Props) => {
           type="text"
           {...register('street')}
           placeholder="××マンション123号"
-          className={`w-full p-2 border rounded ${errors.street ? 'border-red-600' : ''}`}
+          className={fieldClass(Boolean(errors.street))}
         />
         {errors.street?.message && (
-          <p className="text-red-600 mt-1">
+          <p className="text-red-600 dark:text-red-400 mt-1">
             {t('register.' + errors.street.message)}
           </p>
         )}

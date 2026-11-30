@@ -190,44 +190,44 @@ export default function ProductsClient() {
       />
 
       <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-gray-200">
-          <thead className="bg-gray-50">
+        <table className="min-w-full divide-y divide-gray-200 dark:divide-stone-800">
+          <thead className="bg-gray-50 dark:bg-[#1a1714]">
             <tr>
-              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase">
                 {t('table.image')}
               </th>
-              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase">
                 {t('table.title')}
               </th>
-              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase">
                 {t('table.price')}
               </th>
-              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase">
                 {t('table.description')}
               </th>
-              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase">
                 {t('table.stock')}
               </th>
-              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase">
                 {t('table.potterId')}
               </th>
-              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase">
                 {t('table.weight')}
               </th>
-              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase">
                 {t('table.category')}
               </th>
-              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase">
                 {t('table.actions')}
               </th>
             </tr>
           </thead>
-          <tbody className="bg-white divide-y divide-gray-200">
+          <tbody className="bg-white dark:bg-[#1f1c19] divide-y divide-gray-200 dark:divide-stone-800">
             {isLoading ? (
               <tr>
                 <td
                   colSpan={9}
-                  className="px-4 py-6 text-center text-sm text-gray-500"
+                  className="px-4 py-6 text-center text-sm text-gray-500 dark:text-stone-400"
                 >
                   {t('loading')}
                 </td>
@@ -261,13 +261,13 @@ export default function ProductsClient() {
                         {editingId === p.id ? (
                           <input
                             {...register('title')}
-                            className="w-full border p-1 rounded text-sm"
+                            className="w-full border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 p-1 rounded text-sm"
                           />
                         ) : (
                           title
                         )}
                         {errors.title && editingId === p.id && (
-                          <span className="text-red-600 text-xs">
+                          <span className="text-red-600 dark:text-red-400 text-xs">
                             {errors.title.message}
                           </span>
                         )}
@@ -277,29 +277,29 @@ export default function ProductsClient() {
                           <input
                             type="number"
                             {...register('price')}
-                            className="w-full border p-1 rounded text-sm"
+                            className="w-full border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 p-1 rounded text-sm"
                           />
                         ) : (
                           formatYen(p.price)
                         )}
                         {errors.price && editingId === p.id && (
-                          <span className="text-red-600 text-xs">
+                          <span className="text-red-600 dark:text-red-400 text-xs">
                             {errors.price.message}
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-600 line-clamp-2">
+                      <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-600 dark:text-stone-400 line-clamp-2">
                         {editingId === p.id ? (
                           <textarea
                             {...register('description')}
                             rows={2}
-                            className="w-full border p-1 rounded text-sm"
+                            className="w-full border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 p-1 rounded text-sm"
                           />
                         ) : (
                           desc
                         )}
                         {errors.description && editingId === p.id && (
-                          <span className="text-red-600 text-xs">
+                          <span className="text-red-600 dark:text-red-400 text-xs">
                             {errors.description.message}
                           </span>
                         )}
@@ -309,7 +309,7 @@ export default function ProductsClient() {
                           <input
                             type="number"
                             {...register('stock')}
-                            className="w-20 border p-1 rounded text-sm"
+                            className="w-20 border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 p-1 rounded text-sm"
                           />
                         ) : (
                           p.stock

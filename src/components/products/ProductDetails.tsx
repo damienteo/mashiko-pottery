@@ -63,10 +63,16 @@ export default async function ProductDetails({
   return (
     <>
       <div className="px-4 pt-6 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-        <nav aria-label={t('breadcrumb')} className="text-sm text-gray-500">
+        <nav
+          aria-label={t('breadcrumb')}
+          className="text-sm text-gray-500 dark:text-stone-400"
+        >
           <ol className="flex flex-wrap items-center gap-1.5">
             <li>
-              <IntentLink href={`/${locale}`} className="hover:text-gray-800">
+              <IntentLink
+                href={`/${locale}`}
+                className="hover:text-gray-800 dark:hover:text-stone-200"
+              >
                 {t('home')}
               </IntentLink>
             </li>
@@ -74,7 +80,7 @@ export default async function ProductDetails({
             <li>
               <IntentLink
                 href={`/${locale}/products`}
-                className="hover:text-gray-800"
+                className="hover:text-gray-800 dark:hover:text-stone-200"
               >
                 {t('products')}
               </IntentLink>
@@ -85,7 +91,7 @@ export default async function ProductDetails({
                 <li>
                   <IntentLink
                     href={`/${locale}/products?category=${encodeURIComponent(product.category)}`}
-                    className="hover:text-gray-800"
+                    className="hover:text-gray-800 dark:hover:text-stone-200"
                   >
                     {productCategoryLabel(tCategory, product.category)}
                   </IntentLink>
@@ -95,7 +101,7 @@ export default async function ProductDetails({
             <li aria-hidden="true">/</li>
             <li
               aria-current="page"
-              className="text-gray-900 font-medium truncate"
+              className="text-gray-900 dark:text-stone-100 font-medium truncate"
             >
               {title}
             </li>
@@ -115,23 +121,23 @@ export default async function ProductDetails({
 
         {/* Right column: sticky purchase & spec panel */}
         <div className="md:sticky md:top-24">
-          <h1 className="text-2xl sm:text-3xl font-serif font-semibold text-stone-900 mb-2">
+          <h1 className="text-2xl sm:text-3xl font-serif font-semibold text-stone-900 dark:text-stone-100 mb-2">
             {title}
           </h1>
-          <div className="text-xl font-semibold text-stone-900 tabular-nums mb-3">
+          <div className="text-xl font-semibold text-stone-900 dark:text-stone-100 tabular-nums mb-3">
             {formatYen(product.price)}
           </div>
           {soldOut ? (
-            <p className="mb-4 inline-block rounded bg-stone-900 px-2.5 py-0.5 text-xs font-medium text-white">
+            <p className="mb-4 inline-block rounded bg-stone-900 dark:bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-white dark:text-stone-900">
               {t('soldOut')}
             </p>
           ) : typeof product.stock === 'number' && product.stock > 0 ? (
             <div className="mb-4 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center rounded-full bg-stone-100 border border-stone-200 px-2.5 py-0.5 text-xs font-medium text-stone-700 tabular-nums">
+              <span className="inline-flex items-center rounded-full bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-2.5 py-0.5 text-xs font-medium text-stone-700 dark:text-stone-300 tabular-nums">
                 {t('inStock', { count: product.stock })}
               </span>
               {product.stock === 1 && (
-                <span className="text-xs font-medium text-[#9A4D2A]">
+                <span className="text-xs font-medium text-[#9A4D2A] dark:text-[#d47b52]">
                   {t('oneOfAKind')}
                 </span>
               )}
@@ -144,10 +150,10 @@ export default async function ProductDetails({
             image={images[0] ?? ''}
             stock={product.stock}
           />
-          <p className="mb-5 text-xs text-stone-600 rounded-md border border-stone-200 bg-stone-100/80 px-3.5 py-2.5">
+          <p className="mb-5 text-xs text-stone-600 dark:text-stone-300 rounded-md border border-stone-200 dark:border-stone-800 bg-stone-100/80 dark:bg-[#201d1a] px-3.5 py-2.5">
             {t('insuredPackagingNote')}
           </p>
-          <p className="mb-6 text-stone-700 text-left leading-relaxed">
+          <p className="mb-6 text-stone-700 dark:text-stone-300 text-left leading-relaxed">
             {product.description[locale]}
           </p>
           {(dimensionsStr || weightStr) && (
@@ -155,10 +161,12 @@ export default async function ProductDetails({
               <h2 id="specs-heading" className="sr-only">
                 {t('specs')}
               </h2>
-              <dl className="divide-y divide-stone-200 border-t border-stone-200 text-sm text-stone-700">
+              <dl className="divide-y divide-stone-200 dark:divide-stone-800 border-t border-stone-200 dark:border-stone-800 text-sm text-stone-700 dark:text-stone-300">
                 {dimensionsStr && (
                   <div className="py-2.5 flex justify-between gap-4">
-                    <dt className="text-stone-500">{t('dimensions')}</dt>
+                    <dt className="text-stone-500 dark:text-stone-400">
+                      {t('dimensions')}
+                    </dt>
                     <dd className="font-medium tabular-nums text-right">
                       {dimensionsStr}
                     </dd>
@@ -166,7 +174,9 @@ export default async function ProductDetails({
                 )}
                 {weightStr && (
                   <div className="py-2.5 flex justify-between gap-4">
-                    <dt className="text-stone-500">{t('weight')}</dt>
+                    <dt className="text-stone-500 dark:text-stone-400">
+                      {t('weight')}
+                    </dt>
                     <dd className="font-medium tabular-nums text-right">
                       {weightStr}
                     </dd>
@@ -180,10 +190,12 @@ export default async function ProductDetails({
               <h2 id="metadata-heading" className="sr-only">
                 {t('metadata')}
               </h2>
-              <dl className="divide-y divide-stone-200 border-y border-stone-200 text-sm text-stone-700">
+              <dl className="divide-y divide-stone-200 dark:divide-stone-800 border-y border-stone-200 dark:border-stone-800 text-sm text-stone-700 dark:text-stone-300">
                 {product.category && (
                   <div className="py-2.5 flex justify-between gap-4">
-                    <dt className="text-stone-500">{t('category')}</dt>
+                    <dt className="text-stone-500 dark:text-stone-400">
+                      {t('category')}
+                    </dt>
                     <dd className="font-medium text-right">
                       {productCategoryLabel(tCategory, product.category)}
                     </dd>
@@ -191,7 +203,9 @@ export default async function ProductDetails({
                 )}
                 {product.tags && product.tags.length > 0 && (
                   <div className="py-2.5 flex justify-between gap-4">
-                    <dt className="text-stone-500">{t('tags')}</dt>
+                    <dt className="text-stone-500 dark:text-stone-400">
+                      {t('tags')}
+                    </dt>
                     <dd className="text-right">{product.tags.join(', ')}</dd>
                   </div>
                 )}
@@ -206,11 +220,11 @@ export default async function ProductDetails({
           {potter && (
             <section
               aria-labelledby="potter-heading"
-              className="rounded-lg border border-stone-200 bg-stone-50 p-5 sm:p-6"
+              className="rounded-lg border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-[#201d1a] p-5 sm:p-6"
             >
               <h2
                 id="potter-heading"
-                className="text-xs font-semibold uppercase tracking-widest text-stone-500 mb-3"
+                className="text-xs font-semibold uppercase tracking-widest text-stone-500 dark:text-stone-400 mb-3"
               >
                 {t('aboutPotter', { default: 'About the potter' })}
               </h2>
@@ -219,7 +233,7 @@ export default async function ProductDetails({
                 className="group flex items-start gap-4"
               >
                 {potter.imageUrl && (
-                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md bg-stone-200">
+                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md bg-stone-200 dark:bg-stone-800">
                     <SmartImage
                       src={potter.imageUrl}
                       alt={potter.name[locale] || 'Potter'}
@@ -231,20 +245,20 @@ export default async function ProductDetails({
                 )}
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="font-serif text-lg font-semibold text-stone-900 group-hover:text-[#9A4D2A] transition-colors">
+                    <div className="font-serif text-lg font-semibold text-stone-900 dark:text-stone-100 group-hover:text-[#9A4D2A] dark:group-hover:text-[#d47b52] transition-colors">
                       {potter.name[locale]}
                     </div>
-                    <span className="text-xs font-medium text-[#9A4D2A] group-hover:underline">
+                    <span className="text-xs font-medium text-[#9A4D2A] dark:text-[#d47b52] group-hover:underline">
                       {t('viewStudio')}
                     </span>
                   </div>
                   {isNonEmptyText(styleText) ? (
-                    <div className="mt-1 inline-block rounded-full bg-stone-200/70 px-2.5 py-0.5 text-xs font-medium text-stone-700">
+                    <div className="mt-1 inline-block rounded-full bg-stone-200/70 dark:bg-stone-800 px-2.5 py-0.5 text-xs font-medium text-stone-700 dark:text-stone-300">
                       {styleText.trim()}
                     </div>
                   ) : null}
                   {potter.bio?.[locale] && (
-                    <p className="mt-2 text-sm text-stone-700 line-clamp-3 text-left leading-relaxed">
+                    <p className="mt-2 text-sm text-stone-700 dark:text-stone-300 line-clamp-3 text-left leading-relaxed">
                       {potter.bio[locale].replace(/\s+/g, ' ').trim()}
                     </p>
                   )}
@@ -255,7 +269,10 @@ export default async function ProductDetails({
 
           {relatedProducts && relatedProducts.length > 0 && (
             <section aria-labelledby="related-heading" className="pt-8">
-              <h2 id="related-heading" className="text-lg font-semibold mb-3">
+              <h2
+                id="related-heading"
+                className="text-lg font-semibold text-stone-900 dark:text-stone-100 mb-3"
+              >
                 {t('moreFromThisPotter', { default: 'More from this potter' })}
               </h2>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
@@ -268,7 +285,7 @@ export default async function ProductDetails({
                       href={`/${locale}/products/${rp.id}`}
                       className="group block"
                     >
-                      <div className="relative aspect-square w-full overflow-hidden rounded">
+                      <div className="relative aspect-square w-full overflow-hidden rounded bg-stone-100 dark:bg-stone-800">
                         {rpImg && (
                           <SmartImage
                             src={rpImg}
@@ -280,10 +297,10 @@ export default async function ProductDetails({
                           />
                         )}
                       </div>
-                      <div className="mt-2 text-sm font-medium line-clamp-1">
+                      <div className="mt-2 text-sm font-medium text-stone-900 dark:text-stone-100 line-clamp-1">
                         {rpTitle}
                       </div>
-                      <div className="text-sm text-gray-600">
+                      <div className="text-sm text-gray-600 dark:text-stone-400">
                         {formatYen(rp.price)}
                       </div>
                     </IntentLink>

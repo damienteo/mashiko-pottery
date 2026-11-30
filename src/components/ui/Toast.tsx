@@ -9,7 +9,7 @@ export function ToasterContainer() {
       containerStyle={{ bottom: 20, right: 16, zIndex: 50 }}
       toastOptions={{
         className:
-          'bg-white border-l-4 border-[#9A4D2A] text-stone-900 shadow-lg',
+          'bg-white dark:bg-[#24201c] border-l-4 border-[#9A4D2A] dark:border-[#d47b52] text-stone-900 dark:text-stone-100 shadow-lg dark:shadow-black/40',
         success: { icon: '✅' },
         error: { icon: '❌' },
       }}

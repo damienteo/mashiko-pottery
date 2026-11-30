@@ -18,18 +18,18 @@ export default async function HowItWorks() {
   }))
 
   return (
-    <section className="py-14 bg-white border-t border-stone-200">
+    <section className="py-14 bg-white dark:bg-[#1b1815] border-t border-stone-200 dark:border-stone-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-2xl md:text-3xl font-serif font-semibold text-center text-stone-900 mb-10">
+        <h2 className="text-2xl md:text-3xl font-serif font-semibold text-center text-stone-900 dark:text-stone-100 mb-10">
           {t('howItWorks.title')}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {steps.map((step, index) => (
             <div
               key={step.title}
-              className="flex flex-col items-center text-center rounded-lg border border-stone-200 bg-stone-50/70 p-6"
+              className="flex flex-col items-center text-center rounded-lg border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-[#24201c] p-6"
             >
-              <span className="text-xs font-semibold tracking-widest text-[#9A4D2A] mb-3 tabular-nums">
+              <span className="text-xs font-semibold tracking-widest text-[#9A4D2A] dark:text-[#d47b52] mb-3 tabular-nums">
                 0{index + 1}
               </span>
               <div className="w-14 h-14 mb-4 relative">
@@ -38,14 +38,14 @@ export default async function HowItWorks() {
                   alt=""
                   aria-hidden="true"
                   fill
-                  className="object-contain"
+                  className="object-contain dark:invert dark:opacity-90"
                   sizes="56px"
                 />
               </div>
-              <h3 className="text-lg md:text-xl font-serif font-semibold text-stone-900 mb-2">
+              <h3 className="text-lg md:text-xl font-serif font-semibold text-stone-900 dark:text-stone-100 mb-2">
                 {step.title}
               </h3>
-              <p className="text-sm text-stone-600 leading-relaxed">
+              <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
                 {step.description}
               </p>
             </div>

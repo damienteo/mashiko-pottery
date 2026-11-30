@@ -53,9 +53,11 @@ export default function RichTextField<T extends Record<string, unknown>>({
           >
             <RichTextPlugin
               contentEditable={
-                <ContentEditable className="mt-1 block w-full border p-2 rounded min-h-[150px]" />
+                <ContentEditable className="mt-1 block w-full border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#1a1714] text-stone-900 dark:text-stone-100 p-2 rounded min-h-[150px]" />
               }
-              placeholder={<div className="text-gray-400">{label}</div>}
+              placeholder={
+                <div className="text-gray-400 dark:text-stone-500">{label}</div>
+              }
               ErrorBoundary={LexicalErrorBoundary}
             />
             <HistoryPlugin />

@@ -74,7 +74,7 @@ export default function AddToCartControls({
   return (
     <div className="mb-4 flex flex-wrap items-center gap-3">
       <div
-        className="inline-flex items-center rounded border border-gray-300 bg-white"
+        className="inline-flex items-center rounded border border-gray-300 dark:border-stone-700 bg-white dark:bg-[#1f1c19]"
         aria-label={t('quantity')}
       >
         <button
@@ -82,11 +82,11 @@ export default function AddToCartControls({
           onClick={handleDecrement}
           disabled={soldOut || maxReached || clampedQuantity <= 1}
           aria-label={t('decreaseQuantity')}
-          className="px-3 py-2 text-gray-700 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="px-3 py-2 text-gray-700 dark:text-stone-200 hover:bg-gray-100 dark:hover:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         >
           −
         </button>
-        <span className="px-3 py-2 text-sm font-medium min-w-[2.25rem] text-center">
+        <span className="px-3 py-2 text-sm font-medium min-w-[2.25rem] text-center text-stone-900 dark:text-stone-100">
           {soldOut || maxReached ? 0 : clampedQuantity}
         </span>
         <button
@@ -94,7 +94,7 @@ export default function AddToCartControls({
           onClick={handleIncrement}
           disabled={soldOut || maxReached || clampedQuantity >= maxQuantity}
           aria-label={t('increaseQuantity')}
-          className="px-3 py-2 text-gray-700 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="px-3 py-2 text-gray-700 dark:text-stone-200 hover:bg-gray-100 dark:hover:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         >
           +
         </button>

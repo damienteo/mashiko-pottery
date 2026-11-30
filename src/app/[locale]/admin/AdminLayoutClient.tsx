@@ -14,8 +14,8 @@ export default function AdminLayoutClient({
   const t = useTranslations('admin')
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
-      <header className="bg-gray-900 text-white py-3 shadow-md">
+    <div className="min-h-screen bg-gray-50 dark:bg-[#161412] flex flex-col">
+      <header className="bg-gray-900 dark:bg-[#1f1c19] dark:border-b dark:border-stone-800 text-white py-3 shadow-md">
         <nav className="max-w-7xl mx-auto px-4 flex space-x-6">
           <Link
             href={`/${locale}/admin/products`}
@@ -55,7 +55,7 @@ export default function AdminLayoutClient({
           </Link> */}
         </nav>
       </header>
-      <main className="flex-1 p-6 bg-white">{children}</main>
+      <main className="flex-1 p-6 bg-white dark:bg-[#161412]">{children}</main>
     </div>
   )
 }

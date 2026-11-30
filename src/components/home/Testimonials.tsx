@@ -49,29 +49,29 @@ export default async function Testimonials() {
   const locale = await getLocale()
 
   return (
-    <section className="py-14 bg-white">
+    <section className="py-14 bg-white dark:bg-[#1b1815]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-2xl md:text-3xl font-serif font-semibold text-center text-stone-900 mb-10">
+        <h2 className="text-2xl md:text-3xl font-serif font-semibold text-center text-stone-900 dark:text-stone-100 mb-10">
           {t('testimonials.title')}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {mockTestimonials.map((item, idx) => (
             <figure
               key={idx}
-              className="flex flex-col justify-between rounded-lg border border-stone-200 bg-stone-50/70 px-6 py-7 text-left"
+              className="flex flex-col justify-between rounded-lg border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-[#24201c] px-6 py-7 text-left"
             >
               <div>
                 <span
                   aria-hidden="true"
-                  className="block font-serif text-3xl leading-none text-[#9A4D2A] mb-2"
+                  className="block font-serif text-3xl leading-none text-[#9A4D2A] dark:text-[#d47b52] mb-2"
                 >
                   “
                 </span>
-                <blockquote className="border-none pl-0 m-0 font-serif italic text-stone-700 leading-relaxed mb-4">
+                <blockquote className="border-none pl-0 m-0 font-serif italic text-stone-700 dark:text-stone-300 leading-relaxed mb-4">
                   {item.quote[locale] ?? item.quote.en}
                 </blockquote>
               </div>
-              <figcaption className="text-sm font-semibold tracking-wide text-stone-900 pt-3 border-t border-stone-200">
+              <figcaption className="text-sm font-semibold tracking-wide text-stone-900 dark:text-stone-100 pt-3 border-t border-stone-200 dark:border-stone-700">
                 {item.author[locale] ?? item.author.en}
               </figcaption>
             </figure>
