@@ -2,5 +2,13 @@
   "button": "结账",
   "redirecting": "正在重定向到登录…",
   "success": "订单提交成功！",
-  "error": "提交订单失败，请重试。"
+  "error": "提交订单失败，请重试。",
+  "loginRequired": "请登录后继续结账。",
+  "processing": "正在提交订单…",
+  "confirmation": {
+    "title": "模拟订单确认",
+    "orderId": "订单编号",
+    "total": "订单总额",
+    "demoNotice": "这是一个演示模拟订单。未进行真实付款，也不会实际发货。"
+  }
 }

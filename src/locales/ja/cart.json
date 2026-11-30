@@ -7,5 +7,8 @@
   "empty": "カートは空です。",
   "reAdd": "カートに再追加",
   "total": "合計",
-  "continueShopping": "お買い物を続ける"
+  "continueShopping": "お買い物を続ける",
+  "decreaseQuantity": "数量を減らす",
+  "increaseQuantity": "数量を増やす",
+  "noImage": "画像なし"
 }

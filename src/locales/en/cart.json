@@ -7,5 +7,8 @@
   "empty": "Your cart is empty.",
   "reAdd": "Re-add to Cart",
   "total": "Total",
-  "continueShopping": "Continue Shopping"
+  "continueShopping": "Continue Shopping",
+  "decreaseQuantity": "Decrease quantity",
+  "increaseQuantity": "Increase quantity",
+  "noImage": "No image"
 }

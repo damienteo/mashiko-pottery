@@ -11,6 +11,7 @@ import { uniqueGalleryImages } from '@/lib/catalog/galleryImages'
 import { localizedText } from '@/lib/catalog/serialize'
 import { isNonEmptyText } from '@/lib/catalog/trimAtBoundary'
 import { productCategoryLabel } from '@/constants/productCategories'
+import AddToCartControls from '@/components/products/AddToCartControls'
 
 const formatNum = (n: number, locale: Locale) =>
   new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(n)
@@ -61,7 +62,45 @@ export default async function ProductDetails({
 
   return (
     <>
-      <div className="px-4 pt-8 pb-3 sm:px-6 sm:pt-10 sm:pb-4 lg:px-8 lg:pt-12 lg:pb-5 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+      <div className="px-4 pt-6 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        <nav aria-label={t('breadcrumb')} className="text-sm text-gray-500">
+          <ol className="flex flex-wrap items-center gap-1.5">
+            <li>
+              <IntentLink href={`/${locale}`} className="hover:text-gray-800">
+                {t('home')}
+              </IntentLink>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <IntentLink
+                href={`/${locale}/products`}
+                className="hover:text-gray-800"
+              >
+                {t('products')}
+              </IntentLink>
+            </li>
+            {product.category && (
+              <>
+                <li aria-hidden="true">/</li>
+                <li>
+                  <IntentLink
+                    href={`/${locale}/products?category=${encodeURIComponent(product.category)}`}
+                    className="hover:text-gray-800"
+                  >
+                    {productCategoryLabel(tCategory, product.category)}
+                  </IntentLink>
+                </li>
+              </>
+            )}
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="text-gray-900 font-medium truncate">
+              {title}
+            </li>
+          </ol>
+        </nav>
+      </div>
+
+      <div className="px-4 pt-4 pb-3 sm:px-6 sm:pt-6 sm:pb-4 lg:px-8 lg:pt-8 lg:pb-5 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
         {/* Left column: images and thumbnails */}
         <div>
           <Gallery
@@ -74,14 +113,28 @@ export default async function ProductDetails({
         {/* Right column: product details */}
         <div>
           <h1 className="text-2xl font-bold mb-2">{title}</h1>
-          <div className="text-xl font-semibold mb-4">
+          <div className="text-xl font-semibold mb-3">
             {formatYen(product.price)}
           </div>
           {soldOut ? (
             <p className="mb-4 inline-block rounded bg-gray-900/80 px-2 py-0.5 text-sm font-medium text-white">
               {t('soldOut')}
             </p>
+          ) : typeof product.stock === 'number' && product.stock > 0 ? (
+            <p className="mb-4 text-sm text-gray-600">
+              {t('inStock', { count: product.stock })}
+            </p>
           ) : null}
+          <AddToCartControls
+            productId={product.id}
+            title={title}
+            price={product.price}
+            image={images[0] ?? ''}
+            stock={product.stock}
+          />
+          <p className="mb-4 text-xs text-gray-600 rounded border border-gray-200 bg-gray-50 px-3 py-2">
+            {t('insuredPackagingNote')}
+          </p>
           <p className="mb-4 text-gray-700 text-justify">
             {product.description[locale]}
           </p>
