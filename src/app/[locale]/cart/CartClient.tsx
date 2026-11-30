@@ -40,10 +40,15 @@ export default function CartClient() {
   const locale = useLocale()
 
   const { success, error: toastError } = useToast()
+  const [hasMounted, setHasMounted] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [confirmedOrder, setConfirmedOrder] = useState<ConfirmedOrder | null>(
     null
   )
+
+  useEffect(() => {
+    setHasMounted(true)
+  }, [])
 
   useEffect(() => {
     document.title = `${t('cart.title')} (${cartCount}) — Mashiko Pottery`
@@ -91,7 +96,9 @@ export default function CartClient() {
     }
   }
 
-  if (isLoading) return <p className="p-8 text-center">{t('common.loading')}</p>
+  if (!hasMounted || isLoading) {
+    return <p className="p-8 text-center">{t('common.loading')}</p>
+  }
   if (error)
     return <p className="p-8 text-center text-red-600">{t('common.error')}</p>
 

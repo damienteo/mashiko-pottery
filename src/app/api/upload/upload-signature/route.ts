@@ -1,5 +1,7 @@
 import { v2 as cloudinary } from 'cloudinary'
 import { NextResponse } from 'next/server'
+import { createClient } from '@/lib/supabase/server'
+import { prisma } from '@/lib/prisma'
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME!,
@@ -8,6 +10,28 @@ cloudinary.config({
 })
 
 export async function POST(req: Request) {
+  const supabase = await createClient()
+  const {
+    data: { user },
+    error,
+  } = await supabase.auth.getUser()
+
+  if (error || !user) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+
+  const dbUser = await prisma.user.findUnique({
+    where: { id: user.id },
+    select: { role: true },
+  })
+
+  if (!dbUser || (dbUser.role !== 'ADMIN' && dbUser.role !== 'SELLER')) {
+    return NextResponse.json(
+      { error: 'Forbidden: Seller or Admin access only' },
+      { status: 403 }
+    )
+  }
+
   const body = await req.json()
 
   // Accept either a flat payload or a nested { paramsToSign: {...} } shape
@@ -58,14 +82,6 @@ export async function POST(req: Request) {
         : Number(paramsToSign.timestamp)
     paramsToSign.timestamp = ts > 9_999_999_999 ? Math.floor(ts / 1000) : ts
   }
-
-  // Dev-only: log the exact string we are signing
-  const stringToSign = Object.keys(paramsToSign)
-    .sort()
-    .map((k) => `${k}=${paramsToSign[k]}`)
-    .join('&')
-  console.log('[cloudinary] string_to_sign:', stringToSign)
-  console.log('[cloudinary] params:', paramsToSign)
 
   const signature = cloudinary.utils.api_sign_request(
     paramsToSign,
