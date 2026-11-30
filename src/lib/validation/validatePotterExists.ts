@@ -1,5 +1,5 @@
 import { PrismaClient } from '@/generated/prisma/client'
-import { NextResponse } from 'next/server'
+import { jsonErrorResponse } from '@/lib/errors/jsonErrorResponse'
 
 export const validatePotterExists = async (
   potterId: number,
@@ -10,7 +10,7 @@ export const validatePotterExists = async (
   })
 
   if (!potter) {
-    throw new NextResponse('Potter not found', { status: 404 })
+    throw jsonErrorResponse('Potter not found', 404)
   }
 
   return potter

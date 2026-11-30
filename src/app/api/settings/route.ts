@@ -1,19 +1,13 @@
 import { NextResponse } from 'next/server'
 import { Prisma } from '@/generated/prisma/client'
 import { prisma } from '@/lib/prisma'
-import { createClient } from '@/lib/supabase/server'
+import { requireAuthUser } from '@/lib/auth/apiAuth'
+import { handleApiError, parseJsonBody } from '@/lib/api/apiRoute'
+import { jsonErrorResponse } from '@/lib/errors/jsonErrorResponse'
 
 export async function GET() {
   try {
-    const supabase = await createClient()
-    const {
-      data: { user },
-      error,
-    } = await supabase.auth.getUser()
-
-    if (error || !user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
+    const user = await requireAuthUser()
 
     const settings = await prisma.userSettings.findUnique({
       where: { userId: user.id },
@@ -21,27 +15,19 @@ export async function GET() {
 
     return NextResponse.json(settings ?? {})
   } catch (err) {
-    console.error('Error fetching settings:', err)
-    return NextResponse.json(
-      { error: 'Failed to fetch settings' },
-      { status: 500 }
+    return handleApiError(
+      err,
+      'Failed to fetch settings',
+      'Error fetching settings:'
     )
   }
 }
 
 export async function PATCH(req: Request) {
   try {
-    const supabase = await createClient()
-    const {
-      data: { user },
-      error,
-    } = await supabase.auth.getUser()
+    const user = await requireAuthUser()
 
-    if (error || !user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
-
-    const body = (await req.json()) as Record<string, unknown>
+    const body = await parseJsonBody<Record<string, unknown>>(req)
     const data: Prisma.UserSettingsUpdateInput = {}
     if (typeof body.preferredLang === 'string') {
       data.preferredLang = body.preferredLang
@@ -70,7 +56,7 @@ export async function PATCH(req: Request) {
     })
 
     if (!existing) {
-      return NextResponse.json({ error: 'Settings not found' }, { status: 404 })
+      return jsonErrorResponse('Settings not found', 404)
     }
 
     const updated = await prisma.userSettings.update({
@@ -80,10 +66,10 @@ export async function PATCH(req: Request) {
 
     return NextResponse.json(updated)
   } catch (err) {
-    console.error('Error updating settings:', err)
-    return NextResponse.json(
-      { error: 'Failed to update settings' },
-      { status: 500 }
+    return handleApiError(
+      err,
+      'Failed to update settings',
+      'Error updating settings:'
     )
   }
 }

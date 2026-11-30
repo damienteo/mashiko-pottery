@@ -1,5 +1,5 @@
 import { PrismaClient } from '@/generated/prisma/client'
-import { NextResponse } from 'next/server'
+import { jsonErrorResponse } from '@/lib/errors/jsonErrorResponse'
 
 export const validateProductExists = async (
   productId: number,
@@ -10,7 +10,7 @@ export const validateProductExists = async (
   })
 
   if (!product) {
-    throw new NextResponse('Product not found', { status: 404 })
+    throw jsonErrorResponse('Product not found', 404)
   }
 
   return product

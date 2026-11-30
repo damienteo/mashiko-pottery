@@ -1,30 +1,23 @@
 import { NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
 import { prisma } from '@/lib/prisma'
+import { requireAuthUser } from '@/lib/auth/apiAuth'
+import { handleApiError } from '@/lib/api/apiRoute'
+import { jsonErrorResponse } from '@/lib/errors/jsonErrorResponse'
 
 export async function GET() {
-  const supabase = await createClient()
-  const { data: sessionData, error: sessionError } =
-    await supabase.auth.getUser()
-
-  if (sessionError || !sessionData.user) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  }
-
-  const userId = sessionData.user.id
-
   try {
-    const user = await prisma.user.findUnique({
-      where: { id: userId },
+    const user = await requireAuthUser()
+
+    const profile = await prisma.user.findUnique({
+      where: { id: user.id },
     })
 
-    if (!user) {
-      return NextResponse.json({ error: 'User not found' }, { status: 404 })
+    if (!profile) {
+      return jsonErrorResponse('User not found', 404)
     }
 
-    return NextResponse.json(user, { status: 200 })
+    return NextResponse.json(profile, { status: 200 })
   } catch (err) {
-    console.error('Error fetching user:', err)
-    return NextResponse.json({ error: 'Failed to fetch user' }, { status: 500 })
+    return handleApiError(err, 'Failed to fetch user', 'Error fetching user:')
   }
 }

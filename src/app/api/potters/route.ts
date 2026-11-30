@@ -1,7 +1,10 @@
-import { createClient } from '@/lib/supabase/server'
-import { assertSellerAccess } from '@/lib/auth/assertSellerAccess'
 import { NextRequest, NextResponse } from 'next/server'
+import type { Prisma } from '@/generated/prisma/client'
 import { prisma } from '@/lib/prisma'
+import { requireAuthUser } from '@/lib/auth/apiAuth'
+import { assertSellerAccess } from '@/lib/auth/assertSellerAccess'
+import { handleApiError, parseJsonBody } from '@/lib/api/apiRoute'
+import { jsonErrorResponse } from '@/lib/errors/jsonErrorResponse'
 import { listPotters } from '@/lib/catalog/potters'
 
 export async function GET(req: NextRequest) {
@@ -33,76 +36,34 @@ export async function GET(req: NextRequest) {
     })
   } catch (error) {
     console.error('Error fetching potters:', error)
-    return NextResponse.json(
-      { error: 'Failed to fetch potters' },
-      { status: 500 }
-    )
+    return jsonErrorResponse('Failed to fetch potters', 500)
   }
 }
 
 export async function POST(req: NextRequest) {
-  const supabase = await createClient()
-  const {
-    data: { user },
-    error: authError,
-  } = await supabase.auth.getUser()
-
-  if (authError || !user) {
-    return new NextResponse(JSON.stringify({ error: 'Unauthorized' }), {
-      status: 401,
-    })
-  }
-
-  await assertSellerAccess(user.id)
-
-  const data = await req.json()
-
   try {
+    const user = await requireAuthUser()
+    await assertSellerAccess(user.id)
+
+    const data = await parseJsonBody<Record<string, unknown>>(req)
+
     const existingPotter = await prisma.potter.findUnique({
       where: { userId: user.id },
     })
 
     if (existingPotter) {
-      return new NextResponse(
-        JSON.stringify({ error: 'Potter already exists' }),
-        {
-          status: 400,
-        }
-      )
+      return jsonErrorResponse('Potter already exists', 400)
     }
 
     const newPotter = await prisma.potter.create({
       data: {
-        ...data,
+        ...(data as Prisma.PotterUncheckedCreateInput),
         userId: user.id,
       },
     })
 
     return NextResponse.json(newPotter, { status: 201 })
   } catch (err) {
-    console.error('Create potter failed:', err)
-    return new NextResponse(JSON.stringify({ error: 'Create failed' }), {
-      status: 500,
-    })
+    return handleApiError(err, 'Create failed', 'Create potter failed:')
   }
 }
-
-/**
- * Optional Enhancements (KIV):
- *
- * 1. Full-text search on localized names:
- *    - Implement flexible name search over `name` JSON field across all locales (e.g., "en", "ja", "zh").
- *    - Requires use of raw Prisma extensions or PostgreSQL-specific JSON path queries.
- *
- * 2. Filter by tags or categories:
- *    - Once added to the schema (e.g., potter tags or pottery category), support filtering by these fields.
- *
- * 3. Public vs Admin filtering:
- *    - Optionally restrict inactive potters from appearing in public views, while keeping them accessible to admin routes.
- *
- * 4. Search by related fields:
- *    - Enable filtering or sorting based on fields within related `products`, such as product count or titles.
- *
- * 5. Cursor-based pagination:
- *    - For scalability, replace skip/take pagination with cursor-based pagination using `createdAt` or `id` as a cursor.
- */
