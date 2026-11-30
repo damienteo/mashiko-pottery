@@ -112,6 +112,14 @@ export default async function RootLayout({
       lang={locale}
       className={`${inter.variable} ${playfair.variable} antialiased`}
     >
+      <head>
+        <link
+          rel="preconnect"
+          href="https://res.cloudinary.com"
+          crossOrigin="anonymous"
+        />
+        <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+      </head>
       <body className="flex flex-col min-h-screen bg-gray-50 text-gray-800">
         <NextIntlClientProvider locale={locale} messages={clientMessages}>
           <StoreProvider>

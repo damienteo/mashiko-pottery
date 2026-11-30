@@ -158,23 +158,13 @@ export async function listProducts(
       skip,
       take: limit,
       where: whereClause,
-      include: { potter: true },
       orderBy: { createdAt: 'desc' },
     }),
     prisma.product.count({ where: whereClause }),
   ])
 
   return {
-    products: rows.map((row) => {
-      const product = serializeProduct(row)
-      const potterRow = (row as { potter?: Record<string, unknown> }).potter
-      return potterRow
-        ? ({
-            ...product,
-            potter: serializePotter(potterRow),
-          } as Product)
-        : product
-    }),
+    products: rows.map((row) => serializeProduct(row)),
     filters: {
       name: query.q ?? null,
       q: query.q ?? null,
