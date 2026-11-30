@@ -1,10 +1,34 @@
 {
   "origin": "日本栃木县益子町",
   "tagline": "益子手作 · 全球配送",
+  "subtitle": "由益子独立陶艺家亲手烧制的独一无二陶器作品。",
   "heading": "欢迎来到 Mashiko 陶艺",
   "link": "首页",
   "cta": {
     "shop": "选购系列",
     "meet": "认识陶艺家"
+  },
+  "trust": {
+    "direct": {
+      "title": "益子窑口直发",
+      "detail": "来自当地陶艺工作室"
+    },
+    "shipping": {
+      "title": "投保全球配送",
+      "detail": "全程追踪 · 双层加固包装"
+    },
+    "authentic": {
+      "title": "手工匠心陶器",
+      "detail": "每件作品皆为独立手作"
+    },
+    "guarantee": {
+      "title": "破损保障",
+      "detail": "运输途中破损享保障"
+    }
+  },
+  "categories": {
+    "title": "按器型选购",
+    "subtitle": "探索益子烧经典器型",
+    "viewAll": "查看全部"
   }
 }

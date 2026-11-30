@@ -1,10 +1,34 @@
 {
   "origin": "Mashiko, Tochigi",
   "tagline": "Handmade in Mashiko. Delivered worldwide.",
+  "subtitle": "One-of-a-kind stoneware fired by independent artisans in Mashiko.",
   "heading": "Welcome to Mashiko Pottery",
   "link": "Home",
   "cta": {
     "shop": "Shop the Collection",
     "meet": "Meet the Potters"
+  },
+  "trust": {
+    "direct": {
+      "title": "Direct from Mashiko",
+      "detail": "Sourced straight from local kilns"
+    },
+    "shipping": {
+      "title": "Insured Global Shipping",
+      "detail": "Tracked & double-boxed packaging"
+    },
+    "authentic": {
+      "title": "Handcrafted Stoneware",
+      "detail": "Every piece individually shaped"
+    },
+    "guarantee": {
+      "title": "Breakage Guarantee",
+      "detail": "Covered if damaged in transit"
+    }
+  },
+  "categories": {
+    "title": "Shop by Form",
+    "subtitle": "Explore traditional Mashiko silhouettes",
+    "viewAll": "All pieces"
   }
 }

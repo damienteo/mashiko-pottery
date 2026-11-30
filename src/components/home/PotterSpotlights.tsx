@@ -30,9 +30,22 @@ export default async function PotterSpotlights({
   return (
     <section className="py-14 bg-[#faf7f2] dark:bg-[#161412] border-t border-stone-200 dark:border-stone-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-2xl md:text-3xl font-serif font-semibold text-center text-stone-900 dark:text-stone-100 mb-10">
-          {t('potterSpotlights.title')}
-        </h2>
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-8">
+          <div>
+            <h2 className="text-2xl md:text-3xl font-serif font-semibold text-stone-900 dark:text-stone-100">
+              {t('potterSpotlights.title')}
+            </h2>
+            <p className="mt-1 italic text-stone-600 dark:text-stone-400">
+              {t('potterSpotlights.subtitle')}
+            </p>
+          </div>
+          <IntentLink
+            href={`/${locale}/potters`}
+            className="inline-flex items-center justify-center self-start sm:self-auto px-5 py-2.5 rounded-md border border-stone-900 dark:border-stone-300 text-stone-900 dark:text-stone-100 text-sm font-medium hover:bg-stone-900 hover:text-white dark:hover:bg-stone-100 dark:hover:text-stone-900 transition-colors"
+          >
+            {t('potterSpotlights.viewAll')}
+          </IntentLink>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {potters.map((potter) => {
             const styleText = localizedText(potter.style, locale)
