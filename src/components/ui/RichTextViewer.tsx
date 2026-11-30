@@ -23,7 +23,7 @@ export default function RichTextViewer({ html }: RichTextViewerProps) {
 
   return (
     <div
-      className="prose max-w-none [&_iframe]:w-full [&_iframe]:aspect-video"
+      className="prose dark:prose-invert max-w-none [&_iframe]:w-full [&_iframe]:aspect-video"
       dangerouslySetInnerHTML={{ __html: clean }}
     />
   )

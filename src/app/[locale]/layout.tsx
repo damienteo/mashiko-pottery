@@ -120,7 +120,7 @@ export default async function RootLayout({
         />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
       </head>
-      <body className="flex flex-col min-h-screen bg-[#faf7f2] text-stone-900">
+      <body className="flex flex-col min-h-screen bg-[#faf7f2] text-stone-900 dark:bg-[#161412] dark:text-stone-100">
         <NextIntlClientProvider locale={locale} messages={clientMessages}>
           <StoreProvider>
             <AuthLoader />

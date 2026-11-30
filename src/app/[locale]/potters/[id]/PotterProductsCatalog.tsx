@@ -96,11 +96,11 @@ export default function PotterProductsCatalog({
       />
 
       {error ? (
-        <div className="p-8 text-red-600">
+        <div className="p-8 text-red-600 dark:text-red-400">
           <p>{error}</p>
           <button
             type="button"
-            className="mt-2 rounded bg-gray-800 text-white px-3 py-1"
+            className="mt-2 rounded bg-gray-800 dark:bg-stone-100 text-white dark:text-stone-900 px-3 py-1"
             onClick={() => runLoad(1, pagination.limit || 20, filtersLocal)}
           >
             {tProduct('list.retry')}

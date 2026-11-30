@@ -33,7 +33,9 @@ export function SellerProfileForm({
 }: SellerProfileFormProps) {
   return (
     <div className="mt-8 space-y-6">
-      <h1 className="text-2xl font-bold text-blue-700">{t('title')}</h1>
+      <h1 className="text-2xl font-bold text-blue-700 dark:text-blue-400">
+        {t('title')}
+      </h1>
       <form onSubmit={onSubmit} className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {(['en', 'ja', 'zh'] as const).map((loc) => (
@@ -43,10 +45,10 @@ export function SellerProfileForm({
               </label>
               <input
                 {...register(`name.${loc}` as Path<ProfileFormValues>)}
-                className="mt-1 block w-full border p-2 rounded"
+                className="mt-1 block w-full border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 p-2 rounded"
               />
               {errors.name?.[loc] && (
-                <p className="text-red-600 text-xs mt-1">
+                <p className="text-red-600 dark:text-red-400 text-xs mt-1">
                   {errors.name[loc]?.message}
                 </p>
               )}
@@ -75,10 +77,10 @@ export function SellerProfileForm({
               </label>
               <input
                 {...register(`portfolio.${loc}` as Path<ProfileFormValues>)}
-                className="mt-1 block w-full border p-2 rounded"
+                className="mt-1 block w-full border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 p-2 rounded"
               />
               {errors.portfolio?.[loc] && (
-                <p className="text-red-600 text-xs mt-1">
+                <p className="text-red-600 dark:text-red-400 text-xs mt-1">
                   {errors.portfolio[loc]?.message}
                 </p>
               )}
@@ -94,10 +96,10 @@ export function SellerProfileForm({
               </label>
               <input
                 {...register(`style.${loc}` as Path<ProfileFormValues>)}
-                className="mt-1 block w-full border p-2 rounded"
+                className="mt-1 block w-full border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 p-2 rounded"
               />
               {errors.style?.[loc] && (
-                <p className="text-red-600 text-xs mt-1">
+                <p className="text-red-600 dark:text-red-400 text-xs mt-1">
                   {errors.style[loc]?.message}
                 </p>
               )}
@@ -111,7 +113,7 @@ export function SellerProfileForm({
               <label className="block text-sm font-medium">
                 {t('fields.createdAt')}
               </label>
-              <p className="mt-1 text-sm text-gray-600">
+              <p className="mt-1 text-sm text-gray-600 dark:text-stone-400">
                 {new Date(control._formValues.createdAt).toLocaleDateString()}
               </p>
             </div>
@@ -121,7 +123,7 @@ export function SellerProfileForm({
               <label className="block text-sm font-medium">
                 {t('fields.updatedAt')}
               </label>
-              <p className="mt-1 text-sm text-gray-600">
+              <p className="mt-1 text-sm text-gray-600 dark:text-stone-400">
                 {new Date(control._formValues.updatedAt).toLocaleDateString()}
               </p>
             </div>

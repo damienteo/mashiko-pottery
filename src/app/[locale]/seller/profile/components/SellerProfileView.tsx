@@ -19,7 +19,9 @@ export function SellerProfileView({ onEdit }: SellerProfileViewProps) {
 
   return (
     <div className="mt-8 space-y-6">
-      <h1 className="text-2xl font-bold text-blue-700">{t('title')}</h1>
+      <h1 className="text-2xl font-bold text-blue-700 dark:text-blue-400">
+        {t('title')}
+      </h1>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {(['en', 'ja', 'zh'] as const).map((loc) => (
           <div key={loc}>

@@ -15,9 +15,9 @@ import Button from '@/components/ui/Button'
 import { Role } from '@/generated/prisma/enums'
 
 const adminBadgeClass =
-  'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-stone-900 text-white hover:bg-stone-700 transition-colors'
+  'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-stone-900 text-white hover:bg-stone-700 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-300 transition-colors'
 const sellerBadgeClass =
-  'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-stone-100 text-stone-800 border border-stone-300 hover:bg-stone-200 transition-colors'
+  'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-stone-100 text-stone-800 border border-stone-300 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-100 dark:border-stone-700 dark:hover:bg-stone-700 transition-colors'
 
 export default function Navbar() {
   const t = useTranslations()
@@ -34,20 +34,20 @@ export default function Navbar() {
   }, [])
 
   return (
-    <header className="sticky top-0 bg-[#faf7f2]/95 backdrop-blur border-b border-stone-200 z-10">
+    <header className="sticky top-0 bg-[#faf7f2]/95 dark:bg-[#161412]/95 backdrop-blur border-b border-stone-200 dark:border-stone-800 z-10">
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between py-4">
           {/* Logo / Site Title */}
           <Link
             href={`/${locale}`}
-            className="text-xl sm:text-2xl font-serif font-semibold tracking-tight text-stone-900"
+            className="text-xl sm:text-2xl font-serif font-semibold tracking-tight text-stone-900 dark:text-stone-100"
           >
             {t('common.site.title')}
           </Link>
           {/* Menu toggle for mobile */}
           <button
             type="button"
-            className="sm:hidden p-2 rounded-md text-gray-700 hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500"
+            className="sm:hidden p-2 rounded-md text-gray-700 dark:text-stone-300 hover:text-gray-900 dark:hover:text-stone-100 hover:bg-gray-100 dark:hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-[#161412] focus:ring-gray-500"
             aria-label={menuOpen ? t('common.closeMenu') : t('common.menu')}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation-drawer"
@@ -85,11 +85,11 @@ export default function Navbar() {
             )}
           </button>
           {/* Desktop menu items */}
-          <ul className="hidden sm:flex sm:space-x-6 items-center text-sm font-medium text-stone-700">
+          <ul className="hidden sm:flex sm:space-x-6 items-center text-sm font-medium text-stone-700 dark:text-stone-300">
             <li>
               <Link
                 href={`/${locale}/products`}
-                className="hover:text-stone-900 hover:underline underline-offset-4"
+                className="hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4"
               >
                 {t('products.title')}
               </Link>
@@ -97,7 +97,7 @@ export default function Navbar() {
             <li>
               <Link
                 href={`/${locale}/potters`}
-                className="hover:text-stone-900 hover:underline underline-offset-4"
+                className="hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4"
               >
                 {t('potters.title')}
               </Link>
@@ -105,10 +105,10 @@ export default function Navbar() {
             <li>
               <Link
                 href={`/${locale}/cart`}
-                className="inline-flex items-center gap-1.5 hover:text-stone-900 hover:underline underline-offset-4 tabular-nums"
+                className="inline-flex items-center gap-1.5 hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4 tabular-nums"
               >
                 <svg
-                  className="h-4 w-4 text-stone-600"
+                  className="h-4 w-4 text-stone-600 dark:text-stone-400"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -203,7 +203,7 @@ export default function Navbar() {
           <div className="fixed inset-0 z-20 sm:hidden pointer-events-none">
             {/* Overlay: click to close */}
             <div
-              className={`fixed inset-0 bg-black/30 transition-opacity duration-300 ${
+              className={`fixed inset-0 bg-black/30 dark:bg-black/60 transition-opacity duration-300 ${
                 menuOpen
                   ? 'opacity-100 pointer-events-auto'
                   : 'opacity-0 pointer-events-none'
@@ -215,7 +215,7 @@ export default function Navbar() {
               id="mobile-navigation-drawer"
               aria-hidden={!menuOpen}
               inert={!menuOpen}
-              className={`fixed top-0 right-0 h-full w-56 bg-white p-6 shadow transform transition-all duration-300 ease-in-out pointer-events-auto ${
+              className={`fixed top-0 right-0 h-full w-56 bg-white dark:bg-[#1f1c19] dark:text-stone-100 dark:border-l dark:border-stone-800 p-6 shadow transform transition-all duration-300 ease-in-out pointer-events-auto ${
                 menuOpen
                   ? 'translate-x-0 visible'
                   : 'translate-x-full invisible pointer-events-none'
@@ -224,7 +224,7 @@ export default function Navbar() {
               <div className="flex justify-end mb-4">
                 <button
                   type="button"
-                  className="p-2 -mr-2 rounded-md text-gray-700 hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500"
+                  className="p-2 -mr-2 rounded-md text-gray-700 dark:text-stone-300 hover:text-gray-900 dark:hover:text-stone-100 hover:bg-gray-100 dark:hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-[#1f1c19] focus:ring-gray-500"
                   aria-label={t('common.closeMenu')}
                   onClick={() => setMenuOpen(false)}
                 >

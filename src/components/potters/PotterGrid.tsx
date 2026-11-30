@@ -21,7 +21,7 @@ export default function PotterGrid({
             href={`/${locale}/potters/${potter.id}`}
             className="group block"
           >
-            <div className="w-full aspect-square relative mb-4 overflow-hidden rounded-lg bg-stone-100 border border-stone-200/80">
+            <div className="w-full aspect-square relative mb-4 overflow-hidden rounded-lg bg-stone-100 dark:bg-stone-800 border border-stone-200/80 dark:border-stone-800">
               <SmartImage
                 src={potter.imageUrl ?? '/images/potter-fallback.webp'}
                 alt={potter.name[locale]}
@@ -32,15 +32,15 @@ export default function PotterGrid({
                 fetchPriority={index === 0 ? 'high' : undefined}
               />
             </div>
-            <h2 className="text-xl font-serif font-semibold text-stone-900 mb-1.5 group-hover:text-[#9A4D2A] transition-colors">
+            <h2 className="text-xl font-serif font-semibold text-stone-900 dark:text-stone-100 mb-1.5 group-hover:text-[#9A4D2A] dark:group-hover:text-[#d47b52] transition-colors">
               {potter.name[locale]}
             </h2>
             {styleText ? (
-              <p className="inline-block rounded-full bg-stone-100 border border-stone-200 px-2.5 py-0.5 text-xs font-medium text-stone-700 mb-2">
+              <p className="inline-block rounded-full bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-2.5 py-0.5 text-xs font-medium text-stone-700 dark:text-stone-300 mb-2">
                 {styleText}
               </p>
             ) : null}
-            <p className="text-sm text-stone-600 leading-relaxed line-clamp-3">
+            <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed line-clamp-3">
               {potter.bio[locale]}
             </p>
           </IntentLink>

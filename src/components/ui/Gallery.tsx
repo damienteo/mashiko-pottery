@@ -182,7 +182,7 @@ const Gallery: React.FC<GalleryProps> = ({
                 >
                   <span className="sr-only">{spinnerLabel}</span>
                   <div
-                    className="h-8 w-8 rounded-full border-2 border-gray-300 border-t-gray-700 animate-spin"
+                    className="h-8 w-8 rounded-full border-2 border-gray-300 border-t-gray-700 dark:border-stone-700 dark:border-t-stone-200 animate-spin"
                     aria-hidden
                   />
                 </div>
@@ -198,8 +198,8 @@ const Gallery: React.FC<GalleryProps> = ({
                       onClick={() => selectImage(idx)}
                       className={`relative w-20 h-20 md:w-16 md:h-16 flex-shrink-0 rounded overflow-hidden border-2 focus:outline-none ${
                         idx === currentIndex
-                          ? 'border-stone-900'
-                          : 'border-transparent hover:border-stone-300'
+                          ? 'border-stone-900 dark:border-stone-100'
+                          : 'border-transparent hover:border-stone-300 dark:hover:border-stone-600'
                       }`}
                       aria-label={t('gallery.selectImage', { n: idx + 1 })}
                       aria-current={idx === currentIndex ? 'true' : undefined}

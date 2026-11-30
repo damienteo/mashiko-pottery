@@ -55,9 +55,9 @@ export default async function PottersPage({
   )
 
   return (
-    <section className="py-12 bg-[#faf7f2]">
+    <section className="py-12 bg-[#faf7f2] dark:bg-[#161412]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="text-3xl sm:text-4xl font-serif font-semibold text-center text-stone-900 mb-10">
+        <h1 className="text-3xl sm:text-4xl font-serif font-semibold text-center text-stone-900 dark:text-stone-100 mb-10">
           {t('potters.title')}
         </h1>
         {initialData.potters.length === 0 ? (

@@ -184,14 +184,16 @@ export default function ProductForm({
           id="potterId"
           type="number"
           {...register('potterId')}
-          className="w-full p-2 border rounded"
+          className="w-full p-2 border border-stone-300 dark:border-stone-700 rounded bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100"
         />
         {errors.potterId && (
-          <p className="text-red-600 text-sm mt-1">{errors.potterId.message}</p>
+          <p className="text-red-600 dark:text-red-400 text-sm mt-1">
+            {errors.potterId.message}
+          </p>
         )}
       </div>
 
-      <fieldset className="border p-3 rounded">
+      <fieldset className="border border-stone-300 dark:border-stone-700 p-3 rounded">
         <legend className="font-semibold mb-2">
           {t('product.create.titleSection')}
         </legend>
@@ -203,10 +205,10 @@ export default function ProductForm({
             <input
               id={`title.${lang}`}
               {...register(`title.${lang}`)}
-              className="w-full p-2 border rounded"
+              className="w-full p-2 border border-stone-300 dark:border-stone-700 rounded bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100"
             />
             {errors.title?.[lang] && (
-              <p className="text-red-600 text-sm mt-1">
+              <p className="text-red-600 dark:text-red-400 text-sm mt-1">
                 {errors.title[lang]?.message}
               </p>
             )}
@@ -214,7 +216,7 @@ export default function ProductForm({
         ))}
       </fieldset>
 
-      <fieldset className="border p-3 rounded">
+      <fieldset className="border border-stone-300 dark:border-stone-700 p-3 rounded">
         <legend className="font-semibold mb-2">
           {t('product.create.descriptionSection')}
         </legend>
@@ -230,10 +232,10 @@ export default function ProductForm({
               id={`description.${lang}`}
               {...register(`description.${lang}`)}
               rows={3}
-              className="w-full p-2 border rounded"
+              className="w-full p-2 border border-stone-300 dark:border-stone-700 rounded bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100"
             />
             {errors.description?.[lang] && (
-              <p className="text-red-600 text-sm mt-1">
+              <p className="text-red-600 dark:text-red-400 text-sm mt-1">
                 {errors.description[lang]?.message}
               </p>
             )}
@@ -250,10 +252,12 @@ export default function ProductForm({
           type="number"
           step="0.01"
           {...register('price')}
-          className="w-full p-2 border rounded"
+          className="w-full p-2 border border-stone-300 dark:border-stone-700 rounded bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100"
         />
         {errors.price && (
-          <p className="text-red-600 text-sm mt-1">{errors.price.message}</p>
+          <p className="text-red-600 dark:text-red-400 text-sm mt-1">
+            {errors.price.message}
+          </p>
         )}
       </div>
 
@@ -265,10 +269,12 @@ export default function ProductForm({
           id="stock"
           type="number"
           {...register('stock')}
-          className="w-full p-2 border rounded"
+          className="w-full p-2 border border-stone-300 dark:border-stone-700 rounded bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100"
         />
         {errors.stock && (
-          <p className="text-red-600 text-sm mt-1">{errors.stock.message}</p>
+          <p className="text-red-600 dark:text-red-400 text-sm mt-1">
+            {errors.stock.message}
+          </p>
         )}
       </div>
 
@@ -281,7 +287,7 @@ export default function ProductForm({
           type="number"
           step="0.1"
           {...register('weight')}
-          className="w-full p-2 border rounded"
+          className="w-full p-2 border border-stone-300 dark:border-stone-700 rounded bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100"
         />
       </div>
 
@@ -294,7 +300,7 @@ export default function ProductForm({
           type="number"
           step="0.1"
           {...register('lengthCm')}
-          className="w-full p-2 border rounded"
+          className="w-full p-2 border border-stone-300 dark:border-stone-700 rounded bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100"
         />
       </div>
 
@@ -307,7 +313,7 @@ export default function ProductForm({
           type="number"
           step="0.1"
           {...register('widthCm')}
-          className="w-full p-2 border rounded"
+          className="w-full p-2 border border-stone-300 dark:border-stone-700 rounded bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100"
         />
       </div>
 
@@ -320,7 +326,7 @@ export default function ProductForm({
           type="number"
           step="0.1"
           {...register('heightCm')}
-          className="w-full p-2 border rounded"
+          className="w-full p-2 border border-stone-300 dark:border-stone-700 rounded bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100"
         />
       </div>
 
@@ -332,7 +338,7 @@ export default function ProductForm({
           id="leadTimeDays"
           type="number"
           {...register('leadTimeDays')}
-          className="w-full p-2 border rounded"
+          className="w-full p-2 border border-stone-300 dark:border-stone-700 rounded bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100"
         />
       </div>
 
@@ -368,7 +374,7 @@ export default function ProductForm({
           id="tags"
           type="text"
           {...register('tags')}
-          className="w-full p-2 border rounded"
+          className="w-full p-2 border border-stone-300 dark:border-stone-700 rounded bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100"
         />
       </div>
 
@@ -379,7 +385,7 @@ export default function ProductForm({
         <select
           id="category"
           {...register('category')}
-          className="w-full p-2 border rounded bg-white"
+          className="w-full p-2 border border-stone-300 dark:border-stone-700 rounded bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100"
         >
           <option value="" />
           {PRODUCT_CATEGORIES.map((c) => (

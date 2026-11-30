@@ -156,10 +156,10 @@ export default function ProductsToolbar({
   }
 
   return (
-    <section className="px-4 py-5 sm:px-6 lg:px-8 rounded-lg border border-stone-200 bg-white/85 backdrop-blur">
+    <section className="px-4 py-5 sm:px-6 lg:px-8 rounded-lg border border-stone-200 dark:border-stone-800 bg-white/85 dark:bg-[#201d1a]/90 backdrop-blur">
       {categories.length > 0 && (
         <div
-          className="max-w-7xl mx-auto flex flex-wrap items-center gap-2 pb-4 mb-4 border-b border-stone-200"
+          className="max-w-7xl mx-auto flex flex-wrap items-center gap-2 pb-4 mb-4 border-b border-stone-200 dark:border-stone-800"
           role="group"
         >
           <button
@@ -168,8 +168,8 @@ export default function ProductsToolbar({
             aria-pressed={activeCategory === ''}
             className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
               activeCategory === ''
-                ? 'bg-stone-900 text-white'
-                : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
+                ? 'bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900'
+                : 'bg-stone-100 text-stone-700 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700'
             }`}
           >
             {t('category.all')}
@@ -184,8 +184,8 @@ export default function ProductsToolbar({
                 aria-pressed={selected}
                 className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                   selected
-                    ? 'bg-stone-900 text-white'
-                    : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
+                    ? 'bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900'
+                    : 'bg-stone-100 text-stone-700 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700'
                 }`}
               >
                 {categoryLabel(c)}
@@ -204,7 +204,7 @@ export default function ProductsToolbar({
           {/* Search */}
           <div className="md:col-span-2">
             <label
-              className="block text-sm font-medium text-stone-700 mb-1"
+              className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1"
               htmlFor="pfb-name"
             >
               {t('search.label')}
@@ -213,7 +213,7 @@ export default function ProductsToolbar({
               id="pfb-name"
               type="text"
               {...register('q')}
-              className="w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900"
+              className="w-full rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] px-3 py-2 text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
               placeholder={t('search.placeholder')}
             />
           </div>
@@ -221,7 +221,7 @@ export default function ProductsToolbar({
           {/* Category */}
           <div>
             <label
-              className="block text-sm font-medium text-stone-700 mb-1"
+              className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1"
               htmlFor="pfb-category"
             >
               {t('category.label')}
@@ -229,7 +229,7 @@ export default function ProductsToolbar({
             <select
               id="pfb-category"
               {...register('category')}
-              className="w-full rounded-md border border-stone-300 px-3 py-2 bg-white text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900"
+              className="w-full rounded-md border border-stone-300 dark:border-stone-700 px-3 py-2 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
             >
               <option value="">{t('category.all')}</option>
               {categories.map((c) => (
@@ -243,7 +243,7 @@ export default function ProductsToolbar({
           {showStyle ? (
             <div>
               <label
-                className="block text-sm font-medium text-gray-700 mb-1"
+                className="block text-sm font-medium text-gray-700 dark:text-stone-300 mb-1"
                 htmlFor="pfb-style"
               >
                 {t('style.label')}
@@ -251,7 +251,7 @@ export default function ProductsToolbar({
               <select
                 id="pfb-style"
                 {...register('style')}
-                className="w-full rounded border border-gray-300 px-3 py-2 bg-white"
+                className="w-full rounded border border-gray-300 dark:border-stone-700 px-3 py-2 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100"
               >
                 <option value="">{t('style.all')}</option>
                 {styles.map((s) => (
@@ -266,7 +266,7 @@ export default function ProductsToolbar({
           {showActive ? (
             <div>
               <label
-                className="block text-sm font-medium text-gray-700 mb-1"
+                className="block text-sm font-medium text-gray-700 dark:text-stone-300 mb-1"
                 htmlFor="pfb-active"
               >
                 {t('active.label')}
@@ -274,7 +274,7 @@ export default function ProductsToolbar({
               <select
                 id="pfb-active"
                 {...register('active')}
-                className="w-full rounded border border-gray-300 px-3 py-2 bg-white"
+                className="w-full rounded border border-gray-300 dark:border-stone-700 px-3 py-2 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100"
               >
                 <option value="">{t('active.all')}</option>
                 <option value="true">{t('active.true')}</option>
@@ -286,7 +286,7 @@ export default function ProductsToolbar({
           {/* Price min */}
           <div>
             <label
-              className="block text-sm font-medium text-gray-700 mb-1"
+              className="block text-sm font-medium text-gray-700 dark:text-stone-300 mb-1"
               htmlFor="pfb-min"
             >
               {t('price.minLabel')}
@@ -299,14 +299,14 @@ export default function ProductsToolbar({
               {...register('priceMin', {
                 setValueAs: (v) => (v === '' ? null : Number(v)),
               })}
-              className="w-full rounded border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-300"
+              className="w-full rounded border border-gray-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-300 dark:focus:ring-stone-400"
             />
           </div>
 
           {/* Price max */}
           <div>
             <label
-              className="block text-sm font-medium text-gray-700 mb-1"
+              className="block text-sm font-medium text-gray-700 dark:text-stone-300 mb-1"
               htmlFor="pfb-max"
             >
               {t('price.maxLabel')}
@@ -319,14 +319,14 @@ export default function ProductsToolbar({
               {...register('priceMax', {
                 setValueAs: (v) => (v === '' ? null : Number(v)),
               })}
-              className="w-full rounded border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-300"
+              className="w-full rounded border border-gray-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-300 dark:focus:ring-stone-400"
             />
           </div>
 
           {showPotterId && (
             <div>
               <label
-                className="block text-sm font-medium text-gray-700 mb-1"
+                className="block text-sm font-medium text-gray-700 dark:text-stone-300 mb-1"
                 htmlFor="pfb-potter"
               >
                 {t('potter.label')}
@@ -339,7 +339,7 @@ export default function ProductsToolbar({
                 {...register('potterId', {
                   setValueAs: (v) => (v === '' ? null : Number(v)),
                 })}
-                className="w-full rounded border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-300"
+                className="w-full rounded border border-gray-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-300 dark:focus:ring-stone-400"
                 placeholder={t('potter.placeholder')}
               />
             </div>
@@ -350,14 +350,14 @@ export default function ProductsToolbar({
             <div className="flex items-center gap-2">
               <button
                 type="submit"
-                className="rounded-md bg-stone-900 text-white px-4 py-2 text-sm font-medium hover:bg-stone-800 transition-colors cursor-pointer"
+                className="rounded-md bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 px-4 py-2 text-sm font-medium hover:bg-stone-800 dark:hover:bg-stone-200 transition-colors cursor-pointer"
               >
                 {t('search.apply')}
               </button>
               <button
                 type="button"
                 onClick={onClear}
-                className="rounded-md border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer"
+                className="rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 px-4 py-2 text-sm font-medium text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-700 transition-colors cursor-pointer"
               >
                 {t('clear')}
               </button>
@@ -370,7 +370,7 @@ export default function ProductsToolbar({
           <div className="flex items-center space-x-2">
             <label
               htmlFor="page-size"
-              className="text-sm font-medium text-gray-700"
+              className="text-sm font-medium text-gray-700 dark:text-stone-300"
             >
               {t('pagination.pageSize')}
             </label>
@@ -378,7 +378,7 @@ export default function ProductsToolbar({
               id="page-size"
               value={limit}
               onChange={(e) => onChangeLimit(Number(e.target.value))}
-              className="rounded border border-gray-300 px-3 py-2 bg-white"
+              className="rounded border border-gray-300 dark:border-stone-700 px-3 py-2 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100"
             >
               {[10, 20, 30, 50].map((size) => (
                 <option key={size} value={size}>
@@ -388,12 +388,12 @@ export default function ProductsToolbar({
             </select>
           </div>
 
-          <div className="mt-3 md:mt-0 flex justify-end items-center text-sm text-gray-700">
+          <div className="mt-3 md:mt-0 flex justify-end items-center text-sm text-gray-700 dark:text-stone-300">
             <button
               type="button"
               disabled={page <= 1}
               onClick={() => onChangePage(page - 1)}
-              className="rounded border border-gray-300 px-3 py-1 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="rounded border border-gray-300 dark:border-stone-700 px-3 py-1 hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {t('pagination.prev')}
             </button>
@@ -407,7 +407,7 @@ export default function ProductsToolbar({
               type="button"
               disabled={page >= totalPages || totalPages === 0}
               onClick={() => onChangePage(page + 1)}
-              className="rounded border border-gray-300 px-3 py-1 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="rounded border border-gray-300 dark:border-stone-700 px-3 py-1 hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {t('pagination.next')}
             </button>

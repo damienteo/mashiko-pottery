@@ -45,11 +45,11 @@ export default function NewsletterForm() {
           placeholder={t('placeholder')}
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={error ? 'newsletter-email-error' : undefined}
-          className="w-full px-4 py-2.5 border border-stone-300 rounded-md bg-white text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-stone-900 focus:border-stone-900 transition-colors"
+          className="w-full px-4 py-2.5 border border-stone-300 dark:border-stone-700 rounded-md bg-white dark:bg-[#1f1c19] text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300 focus:border-stone-900 dark:focus:border-stone-300 transition-colors"
         />
         <button
           type="submit"
-          className="shrink-0 px-6 py-2.5 bg-stone-900 text-white font-medium rounded-md hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-900 focus:ring-offset-2 transition-colors cursor-pointer"
+          className="shrink-0 px-6 py-2.5 bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 font-medium rounded-md hover:bg-stone-800 dark:hover:bg-stone-200 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300 focus:ring-offset-2 dark:focus:ring-offset-[#161412] transition-colors cursor-pointer"
         >
           {t('button')}
         </button>
@@ -58,7 +58,7 @@ export default function NewsletterForm() {
         <p
           id="newsletter-email-error"
           role="alert"
-          className="mt-2 text-sm text-red-700 text-left"
+          className="mt-2 text-sm text-red-700 dark:text-red-400 text-left"
         >
           {error}
         </p>

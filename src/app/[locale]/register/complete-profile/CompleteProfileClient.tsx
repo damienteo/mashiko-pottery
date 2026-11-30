@@ -45,8 +45,8 @@ export default function CompleteProfileClient() {
   }
 
   return (
-    <div className="max-w-md mx-auto my-16 p-8 border rounded shadow-sm bg-white">
-      <h1 className="text-2xl font-bold mb-6">
+    <div className="max-w-md mx-auto my-16 p-8 border border-stone-200 dark:border-stone-800 rounded shadow-sm bg-white dark:bg-[#201d1a]">
+      <h1 className="text-2xl font-bold text-stone-900 dark:text-stone-100 mb-6">
         {t('register.completeProfile.title')}
       </h1>
       <UserProfileForm onSubmit={onSubmit} submitLabel={t('register.submit')} />

@@ -107,10 +107,16 @@ export default function PotterForm({
           id="userId"
           type={showUserIdInput ? 'text' : 'hidden'}
           {...register('userId')}
-          className={showUserIdInput ? 'w-full p-2 border rounded' : undefined}
+          className={
+            showUserIdInput
+              ? 'w-full p-2 border border-stone-300 dark:border-stone-700 rounded bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100'
+              : undefined
+          }
         />
         {showUserIdInput && errors.userId && (
-          <p className="text-red-600 text-sm">{errors.userId.message}</p>
+          <p className="text-red-600 dark:text-red-400 text-sm">
+            {errors.userId.message}
+          </p>
         )}
       </div>
 
@@ -127,10 +133,10 @@ export default function PotterForm({
             <input
               id={`name.${lang}`}
               {...register(`name.${lang}`)}
-              className="w-full p-2 border rounded"
+              className="w-full p-2 border border-stone-300 dark:border-stone-700 rounded bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100"
             />
             {errors.name?.[lang] && (
-              <p className="text-red-600 text-sm">
+              <p className="text-red-600 dark:text-red-400 text-sm">
                 {errors.name[lang]?.message}
               </p>
             )}
@@ -150,10 +156,10 @@ export default function PotterForm({
               id={`bio.${lang}`}
               {...register(`bio.${lang}`)}
               rows={3}
-              className="w-full p-2 border rounded"
+              className="w-full p-2 border border-stone-300 dark:border-stone-700 rounded bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100"
             />
             {errors.bio?.[lang] && (
-              <p className="text-red-600 text-sm">
+              <p className="text-red-600 dark:text-red-400 text-sm">
                 {errors.bio[lang]?.message}
               </p>
             )}
@@ -174,10 +180,10 @@ export default function PotterForm({
             <input
               id={`style.${lang}`}
               {...register(`style.${lang}`)}
-              className="w-full p-2 border rounded"
+              className="w-full p-2 border border-stone-300 dark:border-stone-700 rounded bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100"
             />
             {errors.style?.[lang] && (
-              <p className="text-red-600 text-sm">
+              <p className="text-red-600 dark:text-red-400 text-sm">
                 {errors.style[lang]?.message}
               </p>
             )}

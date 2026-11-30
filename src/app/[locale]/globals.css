@@ -17,6 +17,20 @@
 
 /* 3) Wire them up at the root: */
 @layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #161412;
+      --color-surface: #201d1a;
+      --color-text: #f5f2ed;
+      --color-primary: #e7e2da;
+      --color-accent: #d47b52;
+    }
+  }
+
   html {
     --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
     --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
@@ -79,4 +93,14 @@
 .thumbnail-scroll::-webkit-scrollbar-thumb {
   background-color: #e5e7eb; /* Tailwind gray-200 */
   border-radius: 9999px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .thumbnail-scroll {
+    scrollbar-color: #44403c transparent;
+  }
+
+  .thumbnail-scroll::-webkit-scrollbar-thumb {
+    background-color: #44403c; /* Tailwind stone-700 */
+  }
 }
