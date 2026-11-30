@@ -92,7 +92,7 @@ export function SellerProfileView({ onEdit }: SellerProfileViewProps) {
         </div>
       )}
 
-      <div className="text-sm text-gray-500">
+      <div className="text-sm text-gray-500 dark:text-stone-400">
         {profile?.createdAt && (
           <p>
             {t('fields.createdAt')}:{' '}

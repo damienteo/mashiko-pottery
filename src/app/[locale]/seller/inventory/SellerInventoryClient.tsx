@@ -58,87 +58,97 @@ export default function SellerInventoryClient({ title }: { title: string }) {
       ) : error ? (
         <p className="text-red-500">{error}</p>
       ) : (
-        <table className="min-w-full divide-y divide-gray-200 dark:divide-stone-800">
-          <thead className="bg-gray-50 dark:bg-[#1a1714]">
-            <tr>
-              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
-                {t('product')}
-              </th>
-              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
-                {t('sku')}
-              </th>
-              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
-                {t('stock')}
-              </th>
-              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
-                {t('price')}
-              </th>
-              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
-                {t('potterId')}
-              </th>
-              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
-                {t('weight')}
-              </th>
-              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
-                {t('category')}
-              </th>
-              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
-                {t('status')}
-              </th>
-              <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
-                {t('actions')}
-              </th>
-            </tr>
-          </thead>
-          <tbody className="bg-white dark:bg-[#1f1c19] divide-y divide-gray-200 dark:divide-stone-800 text-sm">
-            {items.map((item) => {
-              const isEditing = editIds.has(item.id)
-              if (isEditing) {
-                return (
-                  <EditableInventoryRow
-                    key={item.id}
-                    item={item}
-                    onCancel={() => handleCancelEdit(item.id)}
-                  />
-                )
-              } else {
-                return (
-                  <tr key={item.id} id={`row-${item.id}`}>
-                    <td className="px-3 py-2 whitespace-nowrap">{item.name}</td>
-                    <td className="px-3 py-2 whitespace-nowrap">{item.sku}</td>
-                    <td className="px-3 py-2 whitespace-nowrap">
-                      {item.stock}
-                    </td>
-                    <td className="px-3 py-2 whitespace-nowrap">{`¥${item.price}`}</td>
-                    <td className="px-3 py-2 whitespace-nowrap">
-                      {item.potterId}
-                    </td>
-                    <td className="px-3 py-2 whitespace-nowrap">
-                      {item.weight ?? '-'}
-                    </td>
-                    <td className="px-3 py-2 whitespace-nowrap">
-                      {item.category
-                        ? productCategoryLabel(tCategory, item.category)
-                        : '-'}
-                    </td>
-                    <td className="px-3 py-2 whitespace-nowrap">
-                      {item.active ? (
-                        <span className="text-green-600">{t('active')}</span>
-                      ) : (
-                        <span className="text-red-500">{t('inactive')}</span>
-                      )}
-                    </td>
-                    <td className="px-3 py-2 whitespace-nowrap space-x-2 flex items-center">
-                      <Button onClick={() => toggleEdit(item.id)}>
-                        {t('edit')}
-                      </Button>
-                    </td>
-                  </tr>
-                )
-              }
-            })}
-          </tbody>
-        </table>
+        <div className="overflow-x-auto">
+          <table className="min-w-full divide-y divide-gray-200 dark:divide-stone-800">
+            <thead className="bg-gray-50 dark:bg-[#1a1714]">
+              <tr>
+                <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
+                  {t('product')}
+                </th>
+                <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
+                  {t('sku')}
+                </th>
+                <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
+                  {t('stock')}
+                </th>
+                <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
+                  {t('price')}
+                </th>
+                <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
+                  {t('potterId')}
+                </th>
+                <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
+                  {t('weight')}
+                </th>
+                <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
+                  {t('category')}
+                </th>
+                <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
+                  {t('status')}
+                </th>
+                <th className="px-3 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase tracking-wider">
+                  {t('actions')}
+                </th>
+              </tr>
+            </thead>
+            <tbody className="bg-white dark:bg-[#1f1c19] divide-y divide-gray-200 dark:divide-stone-800 text-sm">
+              {items.map((item) => {
+                const isEditing = editIds.has(item.id)
+                if (isEditing) {
+                  return (
+                    <EditableInventoryRow
+                      key={item.id}
+                      item={item}
+                      onCancel={() => handleCancelEdit(item.id)}
+                    />
+                  )
+                } else {
+                  return (
+                    <tr key={item.id} id={`row-${item.id}`}>
+                      <td className="px-3 py-2 whitespace-nowrap">
+                        {item.name}
+                      </td>
+                      <td className="px-3 py-2 whitespace-nowrap">
+                        {item.sku}
+                      </td>
+                      <td className="px-3 py-2 whitespace-nowrap">
+                        {item.stock}
+                      </td>
+                      <td className="px-3 py-2 whitespace-nowrap">{`¥${item.price}`}</td>
+                      <td className="px-3 py-2 whitespace-nowrap">
+                        {item.potterId}
+                      </td>
+                      <td className="px-3 py-2 whitespace-nowrap">
+                        {item.weight ?? '-'}
+                      </td>
+                      <td className="px-3 py-2 whitespace-nowrap">
+                        {item.category
+                          ? productCategoryLabel(tCategory, item.category)
+                          : '-'}
+                      </td>
+                      <td className="px-3 py-2 whitespace-nowrap">
+                        {item.active ? (
+                          <span className="text-green-600 dark:text-green-400">
+                            {t('active')}
+                          </span>
+                        ) : (
+                          <span className="text-red-500 dark:text-red-400">
+                            {t('inactive')}
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-3 py-2 whitespace-nowrap space-x-2 flex items-center">
+                        <Button onClick={() => toggleEdit(item.id)}>
+                          {t('edit')}
+                        </Button>
+                      </td>
+                    </tr>
+                  )
+                }
+              })}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   )
