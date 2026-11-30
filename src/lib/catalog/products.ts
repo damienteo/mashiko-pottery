@@ -6,6 +6,7 @@ import type { Product } from '@/types/product'
 import { isProductionBuild, withCatalogGuard } from './guard'
 import { whereJsonLocaleContains } from './jsonLocale'
 import { serializePotter, serializeProduct } from './serialize'
+import { selectFeaturedProducts } from './featuredSelection'
 
 export type ProductListQuery = {
   page?: number
@@ -236,5 +237,28 @@ export const getCachedProductList = unstable_cache(
 export const getCachedProductById = unstable_cache(
   async (id: number) => getProductById(id),
   ['public-product-by-id'],
+  { revalidate: 60 }
+)
+
+export async function listFeaturedProducts(limit = 3): Promise<Product[]> {
+  const rows = await prisma.product.findMany({
+    where: {
+      isDraft: false,
+      stock: { gt: 0 },
+      mainImage: { not: null },
+      potter: { active: true, isDraft: false },
+    },
+    orderBy: { createdAt: 'desc' },
+    take: 30,
+  })
+  return selectFeaturedProducts(
+    rows.map((row) => serializeProduct(row)),
+    limit
+  )
+}
+
+export const getCachedFeaturedProducts = unstable_cache(
+  async (limit = 3) => listFeaturedProducts(limit),
+  ['public-featured-products'],
   { revalidate: 60 }
 )

@@ -6,6 +6,7 @@ import type { Potter } from '@/types/potter'
 import { isProductionBuild, withCatalogGuard } from './guard'
 import { whereJsonLocaleContains } from './jsonLocale'
 import { serializePotter, serializeProduct } from './serialize'
+import { selectFeaturedPotters } from './featuredSelection'
 
 export type PotterListQuery = {
   page?: number
@@ -148,5 +149,37 @@ export const getCachedPotterList = unstable_cache(
 export const getCachedPotterById = unstable_cache(
   async (id: number) => getPotterById(id),
   ['public-potter-by-id'],
+  { revalidate: 60 }
+)
+
+export async function listFeaturedPotters(limit = 3): Promise<Potter[]> {
+  const rows = await prisma.potter.findMany({
+    where: {
+      active: true,
+      isDraft: false,
+      products: { some: { isDraft: false, stock: { gt: 0 } } },
+    },
+    include: {
+      _count: {
+        select: {
+          products: { where: { isDraft: false, stock: { gt: 0 } } },
+        },
+      },
+    },
+    orderBy: { createdAt: 'desc' },
+    take: 15,
+  })
+  return selectFeaturedPotters(
+    rows.map((row) => ({
+      ...serializePotter(row),
+      inStockCount: row._count.products,
+    })),
+    limit
+  )
+}
+
+export const getCachedFeaturedPotters = unstable_cache(
+  async (limit = 3) => listFeaturedPotters(limit),
+  ['public-featured-potters'],
   { revalidate: 60 }
 )
