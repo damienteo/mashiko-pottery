@@ -13,13 +13,25 @@ export default async function FeaturedCollections({
   const locale = (await getLocale()) as Locale
 
   return (
-    <section className="py-12 px-4">
+    <section className="py-14 px-4 sm:px-6 lg:px-8 bg-[#faf7f2]">
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-2xl font-semibold mb-4">{t('featured.title')}</h2>
-        <p className="mb-6 italic text-gray-600">{t('featured.season')}</p>
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-8">
+          <div>
+            <h2 className="text-2xl md:text-3xl font-serif font-semibold text-stone-900">
+              {t('featured.title')}
+            </h2>
+            <p className="mt-1 italic text-stone-600">{t('featured.season')}</p>
+          </div>
+          <IntentLink
+            href={`/${locale}/products`}
+            className="inline-flex items-center justify-center self-start sm:self-auto px-5 py-2.5 rounded-md border border-stone-900 text-stone-900 text-sm font-medium hover:bg-stone-900 hover:text-white transition-colors"
+          >
+            {t('featured.viewAll')}
+          </IntentLink>
+        </div>
 
         {products.length === 0 ? (
-          <p className="text-center text-gray-500 min-h-64 flex items-center justify-center">
+          <p className="text-center text-stone-500 min-h-64 flex items-center justify-center">
             {t('featured.empty')}
           </p>
         ) : (
@@ -30,15 +42,6 @@ export default async function FeaturedCollections({
             className="grid grid-cols-1 sm:grid-cols-3 gap-8"
           />
         )}
-
-        <div className="mt-6 text-center">
-          <IntentLink
-            href={`/${locale}/products`}
-            className="text-blue-600 underline"
-          >
-            {t('featured.viewAll')}
-          </IntentLink>
-        </div>
       </div>
     </section>
   )

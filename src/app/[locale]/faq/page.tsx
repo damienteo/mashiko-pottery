@@ -39,36 +39,44 @@ export default async function FaqPage({
   const items = t.raw('items') as FaqItem[]
 
   return (
-    <div className="bg-white">
+    <div className="bg-[#faf7f2]">
       <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-        <p className="text-xs font-semibold uppercase tracking-widest text-gray-500 mb-3">
+        <p className="text-xs font-semibold uppercase tracking-widest text-stone-500 mb-3">
           {t('eyebrow')}
         </p>
-        <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+        <h1 className="text-3xl sm:text-4xl font-serif font-semibold text-stone-900 mb-4">
           {t('title')}
         </h1>
-        <p className="text-lg text-gray-600 leading-relaxed mb-10">
+        <p className="text-lg text-stone-600 leading-relaxed mb-10">
           {t('subtitle')}
         </p>
 
-        <dl className="divide-y divide-gray-200 border-t border-b border-gray-200">
+        <div className="divide-y divide-stone-200 border-t border-b border-stone-200 bg-white rounded-lg px-5 sm:px-6">
           {items.map((item, idx) => (
-            <div key={idx} className="py-6">
-              <dt className="text-lg font-bold text-gray-900 mb-2">
-                {item.question}
-              </dt>
-              <dd className="text-gray-600 leading-relaxed">{item.answer}</dd>
-            </div>
+            <details key={idx} className="group py-5" open={idx === 0}>
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base sm:text-lg font-serif font-semibold text-stone-900">
+                <span>{item.question}</span>
+                <span
+                  aria-hidden="true"
+                  className="text-stone-400 group-open:rotate-180 transition-transform"
+                >
+                  ▾
+                </span>
+              </summary>
+              <p className="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">
+                {item.answer}
+              </p>
+            </details>
           ))}
-        </dl>
+        </div>
 
-        <div className="mt-10 rounded-lg bg-gray-50 border border-gray-200 p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <p className="text-gray-700 text-sm sm:text-base">
+        <div className="mt-10 rounded-lg bg-stone-100 border border-stone-200 p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <p className="text-stone-700 text-sm sm:text-base">
             {t('contactPrompt')}
           </p>
           <Link
             href={`/${locale}/contact`}
-            className="inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors shrink-0"
+            className="inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-stone-900 text-white text-sm font-medium hover:bg-stone-800 transition-colors shrink-0"
           >
             {t('contactLink')}
           </Link>

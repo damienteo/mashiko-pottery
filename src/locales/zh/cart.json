@@ -10,5 +10,7 @@
   "continueShopping": "继续购物",
   "decreaseQuantity": "减少数量",
   "increaseQuantity": "增加数量",
-  "noImage": "暂无图片"
+  "noImage": "暂无图片",
+  "orderSummary": "订单摘要",
+  "shippingNote": "包含国际陶瓷保价包装。"
 }

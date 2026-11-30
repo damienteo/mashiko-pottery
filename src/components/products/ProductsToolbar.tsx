@@ -146,8 +146,54 @@ export default function ProductsToolbar({
 
   const categoryLabel = (c: string) => productCategoryLabel(tCategory, c)
 
+  const activeCategory = value.category ?? ''
+
+  const selectCategoryPill = (nextCategory: string) => {
+    onSearch({
+      ...value,
+      category: nextCategory === '' ? null : nextCategory,
+    })
+  }
+
   return (
-    <section className="px-4 py-4 sm:px-6 lg:px-8 bg-white/60 backdrop-blur">
+    <section className="px-4 py-5 sm:px-6 lg:px-8 rounded-lg border border-stone-200 bg-white/85 backdrop-blur">
+      {categories.length > 0 && (
+        <div
+          className="max-w-7xl mx-auto flex flex-wrap items-center gap-2 pb-4 mb-4 border-b border-stone-200"
+          role="group"
+        >
+          <button
+            type="button"
+            onClick={() => selectCategoryPill('')}
+            aria-pressed={activeCategory === ''}
+            className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+              activeCategory === ''
+                ? 'bg-stone-900 text-white'
+                : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
+            }`}
+          >
+            {t('category.all')}
+          </button>
+          {categories.map((c) => {
+            const selected = activeCategory === c
+            return (
+              <button
+                key={c}
+                type="button"
+                onClick={() => selectCategoryPill(c)}
+                aria-pressed={selected}
+                className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                  selected
+                    ? 'bg-stone-900 text-white'
+                    : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
+                }`}
+              >
+                {categoryLabel(c)}
+              </button>
+            )
+          })}
+        </div>
+      )}
       <form
         onSubmit={(e) => {
           void onSubmit(e)
@@ -158,7 +204,7 @@ export default function ProductsToolbar({
           {/* Search */}
           <div className="md:col-span-2">
             <label
-              className="block text-sm font-medium text-gray-700 mb-1"
+              className="block text-sm font-medium text-stone-700 mb-1"
               htmlFor="pfb-name"
             >
               {t('search.label')}
@@ -167,7 +213,7 @@ export default function ProductsToolbar({
               id="pfb-name"
               type="text"
               {...register('q')}
-              className="w-full rounded border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-300"
+              className="w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900"
               placeholder={t('search.placeholder')}
             />
           </div>
@@ -175,7 +221,7 @@ export default function ProductsToolbar({
           {/* Category */}
           <div>
             <label
-              className="block text-sm font-medium text-gray-700 mb-1"
+              className="block text-sm font-medium text-stone-700 mb-1"
               htmlFor="pfb-category"
             >
               {t('category.label')}
@@ -183,7 +229,7 @@ export default function ProductsToolbar({
             <select
               id="pfb-category"
               {...register('category')}
-              className="w-full rounded border border-gray-300 px-3 py-2 bg-white"
+              className="w-full rounded-md border border-stone-300 px-3 py-2 bg-white text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900"
             >
               <option value="">{t('category.all')}</option>
               {categories.map((c) => (
@@ -304,14 +350,14 @@ export default function ProductsToolbar({
             <div className="flex items-center gap-2">
               <button
                 type="submit"
-                className="rounded bg-gray-900 text-white px-4 py-2 text-sm hover:bg-black"
+                className="rounded-md bg-stone-900 text-white px-4 py-2 text-sm font-medium hover:bg-stone-800 transition-colors cursor-pointer"
               >
                 {t('search.apply')}
               </button>
               <button
                 type="button"
                 onClick={onClear}
-                className="rounded border border-gray-300 bg-white px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                className="rounded-md border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer"
               >
                 {t('clear')}
               </button>

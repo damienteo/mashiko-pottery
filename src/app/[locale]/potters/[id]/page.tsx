@@ -18,6 +18,7 @@ import {
   trimAtBoundary,
 } from '@/lib/catalog/trimAtBoundary'
 import Gallery from '@/components/ui/Gallery'
+import IntentLink from '@/components/ui/IntentLink'
 import ProductGrid from '@/components/products/ProductGrid'
 import PotterProductsCatalog from './PotterProductsCatalog'
 import type { Locale } from '@/types/i18n'
@@ -96,6 +97,8 @@ export default async function PotterPage({
   setRequestLocale(locale)
   const typedLocale = locale as Locale
   const t = await getTranslations('potter')
+  const tPotters = await getTranslations('potters')
+  const tCommon = await getTranslations('common')
   const idNum = Number(id)
   if (Number.isNaN(idNum)) notFound()
 
@@ -135,7 +138,26 @@ export default async function PotterPage({
 
   return (
     <div className="px-4 py-8 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+      <nav
+        aria-label="Breadcrumb"
+        className="mb-6 text-xs sm:text-sm text-stone-500 flex items-center gap-2"
+      >
+        <IntentLink href={`/${typedLocale}`} className="hover:text-stone-800">
+          {tCommon('site.title')}
+        </IntentLink>
+        <span aria-hidden="true">/</span>
+        <IntentLink
+          href={`/${typedLocale}/potters`}
+          className="hover:text-stone-800"
+        >
+          {tPotters('title')}
+        </IntentLink>
+        <span aria-hidden="true">/</span>
+        <span className="text-stone-900 font-medium truncate">
+          {potter.name[typedLocale]}
+        </span>
+      </nav>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start pb-10 border-b border-stone-200">
         <div className="w-full lg:h-full">
           <Gallery
             images={galleryImages}
@@ -144,16 +166,17 @@ export default async function PotterPage({
           />
         </div>
         <div className="flex flex-col justify-center">
-          <h1 className="text-3xl font-semibold mb-4">
+          {isNonEmptyText(styleText) ? (
+            <span className="inline-block self-start rounded-full bg-stone-100 border border-stone-200 px-3 py-1 text-xs font-medium text-stone-700 mb-3">
+              {styleText.trim()}
+            </span>
+          ) : null}
+          <h1 className="text-3xl sm:text-4xl font-serif font-semibold text-stone-900 mb-4">
             {potter.name[typedLocale]}
           </h1>
-          <p className="text-gray-700 text-lg">{potter.bio[typedLocale]}</p>
-          {isNonEmptyText(styleText) ? (
-            <dl className="mt-4 text-gray-600">
-              <dt className="font-medium">{t('style')}</dt>
-              <dd className="mb-2">{styleText.trim()}</dd>
-            </dl>
-          ) : null}
+          <p className="text-stone-700 text-base sm:text-lg leading-relaxed">
+            {potter.bio[typedLocale]}
+          </p>
         </div>
       </div>
 

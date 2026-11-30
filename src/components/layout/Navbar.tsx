@@ -15,9 +15,9 @@ import Button from '@/components/ui/Button'
 import { Role } from '@/generated/prisma/enums'
 
 const adminBadgeClass =
-  'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-900 text-white hover:bg-gray-700 transition-colors'
+  'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-stone-900 text-white hover:bg-stone-700 transition-colors'
 const sellerBadgeClass =
-  'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 border border-gray-300 hover:bg-gray-200 transition-colors'
+  'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-stone-100 text-stone-800 border border-stone-300 hover:bg-stone-200 transition-colors'
 
 export default function Navbar() {
   const t = useTranslations()
@@ -34,13 +34,13 @@ export default function Navbar() {
   }, [])
 
   return (
-    <header className="sticky top-0 bg-white shadow z-10">
+    <header className="sticky top-0 bg-[#faf7f2]/95 backdrop-blur border-b border-stone-200 z-10">
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between py-4">
           {/* Logo / Site Title */}
           <Link
             href={`/${locale}`}
-            className="text-xl font-[var(--font-playfair)]"
+            className="text-xl sm:text-2xl font-serif font-semibold tracking-tight text-stone-900"
           >
             {t('common.site.title')}
           </Link>
@@ -85,21 +85,46 @@ export default function Navbar() {
             )}
           </button>
           {/* Desktop menu items */}
-          <ul className="hidden sm:flex sm:space-x-6 items-center">
+          <ul className="hidden sm:flex sm:space-x-6 items-center text-sm font-medium text-stone-700">
             <li>
-              <Link href={`/${locale}/products`} className="hover:underline">
+              <Link
+                href={`/${locale}/products`}
+                className="hover:text-stone-900 hover:underline underline-offset-4"
+              >
                 {t('products.title')}
               </Link>
             </li>
             <li>
-              <Link href={`/${locale}/potters`} className="hover:underline">
+              <Link
+                href={`/${locale}/potters`}
+                className="hover:text-stone-900 hover:underline underline-offset-4"
+              >
                 {t('potters.title')}
               </Link>
             </li>
             <li>
-              <Link href={`/${locale}/cart`} className="hover:underline">
-                {t('cart.title')}
-                {hasMounted ? ` (${cartCount})` : ''}
+              <Link
+                href={`/${locale}/cart`}
+                className="inline-flex items-center gap-1.5 hover:text-stone-900 hover:underline underline-offset-4 tabular-nums"
+              >
+                <svg
+                  className="h-4 w-4 text-stone-600"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                  <path d="M3 6h18" />
+                  <path d="M16 10a4 4 0 0 1-8 0" />
+                </svg>
+                <span>
+                  {t('cart.title')}
+                  {hasMounted ? ` (${cartCount})` : ''}
+                </span>
               </Link>
             </li>
 

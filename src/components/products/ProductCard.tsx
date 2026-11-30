@@ -40,7 +40,7 @@ export default function ProductCard({
         className="block"
         aria-label={title || 'Product'}
       >
-        <div className="relative w-full aspect-square overflow-hidden rounded-lg bg-gray-100">
+        <div className="relative w-full aspect-square overflow-hidden rounded-lg bg-stone-100 border border-stone-200/80">
           {imageSrc ? (
             <SmartImage
               src={imageSrc}
@@ -71,18 +71,27 @@ export default function ProductCard({
             </div>
           )}
           {soldOut ? (
-            <span className="absolute top-2 left-2 rounded bg-gray-900/80 px-2 py-0.5 text-xs font-medium text-white">
+            <span className="absolute top-2.5 left-2.5 rounded bg-stone-900/85 px-2.5 py-0.5 text-xs font-medium text-white">
               {t('soldOut')}
             </span>
           ) : null}
         </div>
-        <div className="mt-3 flex flex-col items-center text-center">
-          <h3 className="text-lg leading-snug font-serif line-clamp-2">
+        <div className="mt-3 flex flex-col items-start text-left">
+          <h3 className="text-lg leading-snug font-serif text-stone-900 line-clamp-2 group-hover:text-[#9A4D2A] transition-colors">
             {title}
           </h3>
-          <p className="text-gray-800">{formatYen(product.price)}</p>
+          <div className="mt-1 flex items-center gap-2">
+            <p className="text-stone-800 font-medium tabular-nums">
+              {formatYen(product.price)}
+            </p>
+            {product.stock === 1 ? (
+              <span className="text-xs font-medium text-[#9A4D2A]">
+                {t('oneOfAKind')}
+              </span>
+            ) : null}
+          </div>
           {!compact && !!description && (
-            <p className="mt-1 text-md text-center text-gray-600 line-clamp-4">
+            <p className="mt-1.5 text-sm text-stone-600 line-clamp-3 leading-relaxed">
               {description}
             </p>
           )}

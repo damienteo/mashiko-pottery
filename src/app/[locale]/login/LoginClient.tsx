@@ -59,8 +59,13 @@ export default function LoginClient({ callback }: Props) {
 
   return (
     <div className="px-4 py-10 sm:py-16">
-      <div className="max-w-md mx-auto p-6 sm:p-8 border rounded shadow-sm bg-white">
-        <h1 className="text-2xl font-bold mb-6">{t('login.title')}</h1>
+      <div className="max-w-md mx-auto p-6 sm:p-8 border border-stone-200 rounded-lg shadow-sm bg-white">
+        <p className="text-xs font-semibold uppercase tracking-widest text-stone-500 mb-2">
+          {t('site.title')}
+        </p>
+        <h1 className="text-2xl font-serif font-semibold text-stone-900 mb-6">
+          {t('login.title')}
+        </h1>
 
         {emailSent && (
           <div className="text-center space-y-4">

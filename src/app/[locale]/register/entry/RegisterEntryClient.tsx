@@ -44,8 +44,13 @@ export default function RegistryEntryClient() {
 
   return (
     <div className="px-4 py-10 sm:py-16">
-      <div className="max-w-md mx-auto p-6 sm:p-8 border rounded shadow-sm bg-white">
-        <h1 className="text-2xl font-bold mb-6">{t('register.title')}</h1>
+      <div className="max-w-md mx-auto p-6 sm:p-8 border border-stone-200 rounded-lg shadow-sm bg-white">
+        <p className="text-xs font-semibold uppercase tracking-widest text-stone-500 mb-2">
+          {t('common.site.title')}
+        </p>
+        <h1 className="text-2xl font-serif font-semibold text-stone-900 mb-6">
+          {t('register.title')}
+        </h1>
         {authError && (
           <div className="mb-4 text-red-600 text-sm font-medium">
             {t('register.error')} – {authError}

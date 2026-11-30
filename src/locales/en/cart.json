@@ -10,5 +10,7 @@
   "continueShopping": "Continue Shopping",
   "decreaseQuantity": "Decrease quantity",
   "increaseQuantity": "Increase quantity",
-  "noImage": "No image"
+  "noImage": "No image",
+  "orderSummary": "Order Summary",
+  "shippingNote": "Insured international ceramic packaging included."
 }

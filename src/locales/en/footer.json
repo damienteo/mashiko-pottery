@@ -1,6 +1,13 @@
 {
+  "brandSummary": "Curated handmade stoneware and porcelain crafted by independent potters in Mashiko, Tochigi.",
+  "origin": "Mashiko, Tochigi, Japan",
+  "sections": {
+    "explore": "Shop & Explore",
+    "policies": "Care & Policies"
+  },
   "nav": {
     "shop": "Shop",
+    "potters": "Potters",
     "about": "About",
     "faq": "FAQ",
     "shipping": "Shipping & Returns",
