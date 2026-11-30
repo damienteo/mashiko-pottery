@@ -99,25 +99,24 @@ export default async function PotterPage({
   const idNum = Number(id)
   if (Number.isNaN(idNum)) notFound()
 
-  const { value: potter, buildFallback: potterBuildFallback } =
-    await catalogForStaticPageWithBuildFallback(
-      () => getCachedPotterById(idNum),
-      null
-    )
-  const products =
-    potter != null
-      ? await catalogForStaticPage(
-          () =>
-            getCachedProductList(
-              JSON.stringify({
-                potterId: potter.id,
-                page: 1,
-                limit: 20,
-              })
-            ),
-          emptyProductList({ potterId: potter.id, page: 1, limit: 20 })
-        )
-      : emptyProductList({ potterId: idNum, page: 1, limit: 20 })
+  const [{ value: potter, buildFallback: potterBuildFallback }, products] =
+    await Promise.all([
+      catalogForStaticPageWithBuildFallback(
+        () => getCachedPotterById(idNum),
+        null
+      ),
+      catalogForStaticPage(
+        () =>
+          getCachedProductList(
+            JSON.stringify({
+              potterId: idNum,
+              page: 1,
+              limit: 20,
+            })
+          ),
+        emptyProductList({ potterId: idNum, page: 1, limit: 20 })
+      ),
+    ])
 
   if (!potter) {
     if (potterBuildFallback) {
