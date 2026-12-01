@@ -10,6 +10,7 @@ import {
 import { jsonErrorResponse } from '@/lib/errors/jsonErrorResponse'
 import { getPotterById } from '@/lib/catalog/potters'
 import { validatePotterExists } from '@/lib/validation/validatePotterExists'
+import { revalidateCatalog } from '@/lib/catalog/revalidate'
 
 async function authorizeSellerForPotter(userId: string, potterId: number) {
   await assertSellerAccess(userId)
@@ -57,6 +58,8 @@ export async function PATCH(
       data: data,
     })
 
+    revalidateCatalog({ potterId: idNum })
+
     return NextResponse.json(updatedPotter)
   } catch (err) {
     return handleApiError(err, 'Update failed')
@@ -77,6 +80,8 @@ export async function DELETE(
     await prisma.potter.delete({
       where: { id: idNum },
     })
+
+    revalidateCatalog({ potterId: idNum })
 
     return new NextResponse(null, { status: 204 })
   } catch (err) {

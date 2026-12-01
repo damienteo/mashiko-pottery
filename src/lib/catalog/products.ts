@@ -231,13 +231,13 @@ export const getCachedProductList = unstable_cache(
     return listProducts(query)
   },
   ['public-product-list'],
-  { revalidate: 60 }
+  { revalidate: 60, tags: ['catalog', 'catalog-products'] }
 )
 
 export const getCachedProductById = unstable_cache(
   async (id: number) => getProductById(id),
   ['public-product-by-id'],
-  { revalidate: 60 }
+  { revalidate: 60, tags: ['catalog', 'catalog-products'] }
 )
 
 export async function listFeaturedProducts(limit = 3): Promise<Product[]> {
@@ -260,5 +260,5 @@ export async function listFeaturedProducts(limit = 3): Promise<Product[]> {
 export const getCachedFeaturedProducts = unstable_cache(
   async (limit = 3) => listFeaturedProducts(limit),
   ['public-featured-products'],
-  { revalidate: 60 }
+  { revalidate: 60, tags: ['catalog', 'catalog-products'] }
 )

@@ -12,6 +12,7 @@ import { localizedText } from '@/lib/catalog/serialize'
 import { isNonEmptyText } from '@/lib/catalog/trimAtBoundary'
 import { productCategoryLabel } from '@/constants/productCategories'
 import AddToCartControls from '@/components/products/AddToCartControls'
+import CareAccordion from '@/components/products/CareAccordion'
 
 const formatNum = (n: number, locale: Locale) =>
   new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(n)
@@ -307,7 +308,7 @@ export default async function ProductDetails({
                           {product.tags.map((tag) => (
                             <IntentLink
                               key={tag}
-                              href={`/${locale}/products?search=${encodeURIComponent(tag)}`}
+                              href={`/${locale}/products?q=${encodeURIComponent(tag)}`}
                               className="inline-block rounded-full bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-2.5 py-0.5 text-xs text-stone-700 dark:text-stone-300 hover:border-[#9A4D2A] dark:hover:border-[#d47b52] transition-colors"
                             >
                               {tag}
@@ -323,22 +324,10 @@ export default async function ProductDetails({
           )}
 
           {/* Care & Handling Accordion */}
-          <details className="group border-y border-stone-200 dark:border-stone-800 py-3.5 text-sm">
-            <summary className="flex cursor-pointer list-none items-center justify-between font-medium text-stone-900 dark:text-stone-100">
-              <span>{t('careTitle')}</span>
-              <span
-                aria-hidden="true"
-                className="text-stone-500 dark:text-stone-400 transition-transform duration-200 group-open:rotate-45 text-lg leading-none"
-              >
-                +
-              </span>
-            </summary>
-            <ul className="mt-3 space-y-1.5 text-xs sm:text-sm text-stone-600 dark:text-stone-400 list-disc pl-4 leading-relaxed">
-              <li>{t('careHandWash')}</li>
-              <li>{t('careThermal')}</li>
-              <li>{t('careGlaze')}</li>
-            </ul>
-          </details>
+          <CareAccordion
+            title={t('careTitle')}
+            items={[t('careHandWash'), t('careThermal'), t('careGlaze')]}
+          />
         </div>
       </div>
 
@@ -422,6 +411,7 @@ export default async function ProductDetails({
                     <IntentLink
                       key={rp.id}
                       href={`/${locale}/products/${rp.id}`}
+                      aria-label={rpTitle || 'Product'}
                       className="group block"
                     >
                       <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-800">

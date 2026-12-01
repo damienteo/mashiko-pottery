@@ -67,4 +67,10 @@ describe('parseProductListSearchParams', () => {
     expect(result.filters.name).toBe('cup')
     expect(result.pagination.total).toBe(0)
   })
+
+  it('falls back to legacy ?search= when ?q= is absent', () => {
+    const parsed = parseProductListSearchParams(params('search=mishima'), 'en')
+    expect(parsed.hasQuery).toBe(true)
+    expect(parsed.filters.q).toBe('mishima')
+  })
 })

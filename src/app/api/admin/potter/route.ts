@@ -8,6 +8,7 @@ import { jsonErrorResponse } from '@/lib/errors/jsonErrorResponse'
 import { validateUserExists } from '@/lib/validation/validateUserExists'
 import { updateUserRole } from '@/lib/user/updateUserRole'
 import { getFinalisedImagePatch } from '@/lib/cloudinary/finaliseDraftImages'
+import { revalidateCatalog } from '@/lib/catalog/revalidate'
 
 export async function POST(req: Request) {
   try {
@@ -49,6 +50,7 @@ export async function POST(req: Request) {
     }
 
     await updateUserRole(userId, 'SELLER')
+    revalidateCatalog({ potterId: potter.id })
 
     return NextResponse.json({ potter }, { status: 201 })
   } catch (error) {
@@ -100,6 +102,8 @@ export async function PATCH(req: Request) {
       })
     }
 
+    revalidateCatalog({ potterId: potter.id })
+
     return NextResponse.json({ potter: updatedPotter }, { status: 200 })
   } catch (error) {
     return handleApiError(
@@ -129,6 +133,7 @@ export async function DELETE(req: Request) {
     await prisma.potter.delete({ where: { userId } })
 
     await updateUserRole(userId, 'CUSTOMER')
+    revalidateCatalog({ potterId: potter.id })
 
     return NextResponse.json(
       { message: 'Potter deleted and user role reverted.' },

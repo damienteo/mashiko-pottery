@@ -3,6 +3,7 @@
 import { FormEvent, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import Button from '@/components/ui/Button'
+import { formatYen } from '@/utils/format'
 import {
   calculateShippingFee,
   FREE_STANDARD_SHIPPING_THRESHOLD_YEN,
@@ -385,7 +386,7 @@ export default function CheckoutForm({
                 <span className="text-sm font-medium text-stone-900 dark:text-stone-100 tabular-nums shrink-0">
                   {fee === 0
                     ? t('delivery.free')
-                    : `¥${SHIPPING_RATES_YEN[method].toLocaleString()}`}
+                    : formatYen(SHIPPING_RATES_YEN[method])}
                 </span>
               </label>
             )
@@ -618,21 +619,17 @@ export default function CheckoutForm({
         <div className="border-t border-stone-200 dark:border-stone-800 pt-4 space-y-2 text-sm">
           <div className="flex justify-between text-stone-600 dark:text-stone-400">
             <span>{t('delivery.subtotal')}</span>
-            <span className="tabular-nums">¥{subtotal.toLocaleString()}</span>
+            <span className="tabular-nums">{formatYen(subtotal)}</span>
           </div>
           <div className="flex justify-between text-stone-600 dark:text-stone-400">
             <span>{t('delivery.shippingFee')}</span>
             <span className="tabular-nums">
-              {shippingFee === 0
-                ? t('delivery.free')
-                : `¥${shippingFee.toLocaleString()}`}
+              {shippingFee === 0 ? t('delivery.free') : formatYen(shippingFee)}
             </span>
           </div>
           <div className="flex justify-between text-base font-semibold text-stone-900 dark:text-stone-100 pt-1">
             <span>{t('confirmation.total')}</span>
-            <span className="tabular-nums">
-              ¥{totalAmount.toLocaleString()}
-            </span>
+            <span className="tabular-nums">{formatYen(totalAmount)}</span>
           </div>
         </div>
 
@@ -644,7 +641,7 @@ export default function CheckoutForm({
         >
           {isSubmitting
             ? t('processing')
-            : t('payButton', { amount: `¥${totalAmount.toLocaleString()}` })}
+            : t('payButton', { amount: formatYen(totalAmount) })}
         </Button>
       </section>
     </form>

@@ -2,6 +2,7 @@ import {
   asLocalized,
   localizedText,
   serializePotter,
+  serializeProduct,
 } from '@/lib/catalog/serialize'
 
 const jsonbStyle = {
@@ -126,5 +127,21 @@ describe('asLocalized', () => {
   it('hides empty objects as empty strings', () => {
     expect(asLocalized({})).toEqual({ en: '', ja: '', zh: '' })
     expect(asLocalized(null)).toEqual({ en: '', ja: '', zh: '' })
+  })
+})
+
+describe('serializeProduct tags', () => {
+  it('strips internal mock tags while keeping real ceramic tags', () => {
+    const product = serializeProduct({
+      id: 10,
+      potterId: 1,
+      title: { en: 'Tea Bowl', ja: '茶碗', zh: '茶碗' },
+      description: { en: '', ja: '', zh: '' },
+      price: 5000,
+      photos: [],
+      tags: ['mishima', 'mock', 'Mock', 'zogan'],
+      isDraft: false,
+    })
+    expect(product.tags).toEqual(['mishima', 'zogan'])
   })
 })

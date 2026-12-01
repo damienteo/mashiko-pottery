@@ -7,6 +7,7 @@ import { handleApiError, parseJsonBody } from '@/lib/api/apiRoute'
 import { jsonErrorResponse } from '@/lib/errors/jsonErrorResponse'
 import { validateProductExists } from '@/lib/validation/validateProductExists'
 import { validatePotterExists } from '@/lib/validation/validatePotterExists'
+import { revalidateCatalog } from '@/lib/catalog/revalidate'
 
 export async function POST(req: NextRequest) {
   try {
@@ -80,6 +81,11 @@ export async function POST(req: NextRequest) {
       })
     }
 
+    revalidateCatalog({
+      productId: newProduct.id,
+      potterId: newProduct.potterId,
+    })
+
     return NextResponse.json(newProduct, { status: 201 })
   } catch (error) {
     return handleApiError(
@@ -131,6 +137,11 @@ export async function PATCH(req: NextRequest) {
       data: updatePayload,
     })
 
+    revalidateCatalog({
+      productId: updatedProduct.id,
+      potterId: updatedProduct.potterId,
+    })
+
     return NextResponse.json(updatedProduct)
   } catch (error) {
     return handleApiError(
@@ -154,6 +165,7 @@ export async function DELETE(req: NextRequest) {
     await validatePotterExists(product.potterId, prisma)
 
     await prisma.product.delete({ where: { id } })
+    revalidateCatalog({ productId: id, potterId: product.potterId })
 
     return NextResponse.json({ message: 'Product deleted successfully' })
   } catch (error) {

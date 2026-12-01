@@ -22,6 +22,7 @@ import { selectUserProfile } from '@/store/user/userSlice'
 import Button from '@/components/ui/Button'
 import SmartImage from '@/components/ui/SmartImage'
 import { useToast } from '@/components/ui/Toast'
+import { formatYen } from '@/utils/format'
 import { logPurchase } from '@/lib/analytics'
 import CheckoutForm, {
   type CheckoutSubmitPayload,
@@ -74,7 +75,7 @@ export default function CartClient() {
   }, [])
 
   useEffect(() => {
-    document.title = `${t('cart.title')} (${cartCount}) — Mashiko Pottery`
+    document.title = `${t('cart.title')} (${cartCount}) – Mashiko Pottery`
   }, [cartCount, t])
 
   useEffect(() => {
@@ -203,7 +204,7 @@ export default function CartClient() {
                   {t('checkout.confirmation.subtotal')}
                 </dt>
                 <dd className="tabular-nums text-gray-900 dark:text-stone-100">
-                  ¥{confirmedOrder.subtotal.toLocaleString()}
+                  {formatYen(confirmedOrder.subtotal)}
                 </dd>
               </>
             )}
@@ -215,7 +216,7 @@ export default function CartClient() {
                 <dd className="tabular-nums text-gray-900 dark:text-stone-100">
                   {confirmedOrder.shippingFee === 0
                     ? t('checkout.delivery.free')
-                    : `¥${confirmedOrder.shippingFee.toLocaleString()}`}
+                    : formatYen(confirmedOrder.shippingFee)}
                 </dd>
               </>
             )}
@@ -223,7 +224,7 @@ export default function CartClient() {
               {t('checkout.confirmation.total')}
             </dt>
             <dd className="font-semibold text-gray-900 dark:text-stone-100 tabular-nums pt-1 border-t border-stone-200 dark:border-stone-800">
-              ¥{confirmedOrder.totalAmount.toLocaleString()}
+              {formatYen(confirmedOrder.totalAmount)}
             </dd>
           </dl>
 
@@ -256,7 +257,7 @@ export default function CartClient() {
                       {item.title} × {item.quantity}
                     </span>
                     <span className="tabular-nums">
-                      ¥{(item.unitPrice * item.quantity).toLocaleString()}
+                      {formatYen(item.unitPrice * item.quantity)}
                     </span>
                   </li>
                 ))}
@@ -299,30 +300,39 @@ export default function CartClient() {
                     className="py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
                   >
                     <div className="flex items-center gap-4 min-w-0">
-                      {item.image ? (
-                        <div className="w-20 h-20 relative shrink-0 overflow-hidden rounded-md bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700">
-                          <SmartImage
-                            src={item.image}
-                            alt={item.title}
-                            fill
-                            sizes="80px"
-                            className="object-cover"
-                          />
-                        </div>
-                      ) : (
-                        <div
-                          className="w-20 h-20 shrink-0 rounded-md bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 flex items-center justify-center text-xs text-stone-400 dark:text-stone-500"
-                          aria-label={t('cart.noImage')}
-                        >
-                          {t('cart.noImage')}
-                        </div>
-                      )}
+                      <Link
+                        href={`/${locale}/products/${item.id}`}
+                        className="shrink-0"
+                        aria-label={item.title}
+                      >
+                        {item.image ? (
+                          <div className="w-20 h-20 relative overflow-hidden rounded-md bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700">
+                            <SmartImage
+                              src={item.image}
+                              alt={item.title}
+                              fill
+                              sizes="80px"
+                              className="object-cover"
+                            />
+                          </div>
+                        ) : (
+                          <div
+                            className="w-20 h-20 rounded-md bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 flex items-center justify-center text-xs text-stone-400 dark:text-stone-500"
+                            aria-label={t('cart.noImage')}
+                          >
+                            {t('cart.noImage')}
+                          </div>
+                        )}
+                      </Link>
                       <div className="min-w-0">
-                        <p className="font-serif font-medium text-stone-900 dark:text-stone-100 break-words">
+                        <Link
+                          href={`/${locale}/products/${item.id}`}
+                          className="font-serif font-medium text-stone-900 dark:text-stone-100 hover:text-[#9A4D2A] dark:hover:text-[#d47b52] transition-colors break-words"
+                        >
                           {item.title}
-                        </p>
+                        </Link>
                         <p className="text-sm text-stone-600 dark:text-stone-400 tabular-nums mt-0.5">
-                          {t('cart.unitPrice')}: ¥{item.price.toLocaleString()}
+                          {t('cart.unitPrice')}: {formatYen(item.price)}
                         </p>
                       </div>
                     </div>
@@ -370,8 +380,8 @@ export default function CartClient() {
                       </div>
 
                       <span className="text-sm font-medium text-stone-900 dark:text-stone-100 min-w-[6rem] text-right tabular-nums">
-                        {t('cart.lineTotal')}: ¥
-                        {(item.price * item.quantity).toLocaleString()}
+                        {t('cart.lineTotal')}:{' '}
+                        {formatYen(item.price * item.quantity)}
                       </span>
 
                       <button
@@ -400,7 +410,7 @@ export default function CartClient() {
               </div>
               <div className="flex justify-between text-base font-semibold text-stone-900 dark:text-stone-100">
                 <dt>{t('cart.total')}</dt>
-                <dd className="tabular-nums">¥{cartTotal.toLocaleString()}</dd>
+                <dd className="tabular-nums">{formatYen(cartTotal)}</dd>
               </div>
             </dl>
 
