@@ -265,7 +265,12 @@ export default function CartClient() {
             </div>
           )}
 
-          <div className="text-center">
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link href={`/${locale}/orders`}>
+              <Button variant="secondary">
+                {t('checkout.history.viewOrders')}
+              </Button>
+            </Link>
             <Link href={`/${locale}/products`}>
               <Button variant="primary">{t('cart.continueShopping')}</Button>
             </Link>

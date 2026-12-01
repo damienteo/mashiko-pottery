@@ -22,6 +22,7 @@ export default function ContactClient() {
   const [message, setMessage] = useState('')
   const [errors, setErrors] = useState<FormErrors>({})
   const [submitted, setSubmitted] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   const validate = (): FormErrors => {
     const next: FormErrors = {}
@@ -37,8 +38,9 @@ export default function ContactClient() {
     return next
   }
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (isSubmitting) return
     const nextErrors = validate()
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors)
@@ -49,12 +51,30 @@ export default function ContactClient() {
     }
 
     setErrors({})
-    setSubmitted(true)
-    success(t('successToast'))
-    setName('')
-    setEmail('')
-    setTopic('piece')
-    setMessage('')
+    setIsSubmitting(true)
+    try {
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          topic,
+          message: message.trim(),
+        }),
+      })
+      if (!res.ok) throw new Error('Inquiry failed')
+      setSubmitted(true)
+      success(t('successToast'))
+      setName('')
+      setEmail('')
+      setTopic('piece')
+      setMessage('')
+    } catch {
+      toastError(t('submitError'))
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -71,7 +91,11 @@ export default function ContactClient() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-5">
+      <form
+        onSubmit={(e) => void handleSubmit(e)}
+        noValidate
+        className="space-y-5"
+      >
         <div>
           <label
             htmlFor="contact-name"
@@ -184,7 +208,8 @@ export default function ContactClient() {
 
         <button
           type="submit"
-          className="w-full sm:w-auto px-6 py-2.5 rounded-md bg-gray-900 dark:bg-stone-100 text-white dark:text-stone-900 font-medium hover:bg-gray-800 dark:hover:bg-stone-200 focus:outline-none focus:ring-2 focus:ring-gray-900 dark:focus:ring-stone-300 focus:ring-offset-2 dark:focus:ring-offset-[#201d1a] transition-colors cursor-pointer"
+          disabled={isSubmitting}
+          className="w-full sm:w-auto px-6 py-2.5 rounded-md bg-gray-900 dark:bg-stone-100 text-white dark:text-stone-900 font-medium hover:bg-gray-800 dark:hover:bg-stone-200 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-gray-900 dark:focus:ring-stone-300 focus:ring-offset-2 dark:focus:ring-offset-[#201d1a] transition-colors cursor-pointer"
         >
           {t('submitButton')}
         </button>

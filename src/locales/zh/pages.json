@@ -131,7 +131,8 @@
       },
       "successToast": "已收到您的留言（演示）。感谢您的联系！",
       "successBannerTitle": "感谢您——已记录您的演示咨询。",
-      "successBannerBody": "在正式商店中，此留言会通知我们的益子团队。您随时可以再次测试提交。"
+      "successBannerBody": "在正式商店中，此留言会通知我们的益子团队。您随时可以再次测试提交。",
+      "submitError": "发送失败，请重试。"
     }
   },
   "privacy": {

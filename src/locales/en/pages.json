@@ -131,7 +131,8 @@
       },
       "successToast": "Message received (demo). Thank you for reaching out!",
       "successBannerTitle": "Thank you—your demo inquiry has been recorded.",
-      "successBannerBody": "In a live store this would notify our Mashiko studio team. You can submit another note anytime."
+      "successBannerBody": "In a live store this would notify our Mashiko studio team. You can submit another note anytime.",
+      "submitError": "Failed to send message. Please try again."
     }
   },
   "privacy": {
