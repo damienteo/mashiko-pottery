@@ -76,5 +76,18 @@
     "items": "商品明细",
     "instructions": "付款说明",
     "demoNotice": "此订单通过演示支付网关完成，未产生真实扣款，也不会实际发货。"
+  },
+  "history": {
+    "link": "我的订单",
+    "title": "订单记录",
+    "subtitle": "查看您的订单状态、收货地址与物流单号。",
+    "empty": "您还没有任何订单。",
+    "browseProducts": "浏览陶器作品",
+    "orderNumber": "订单编号",
+    "trackingNumber": "物流单号",
+    "trackingPending": "待发货",
+    "shippingAddress": "收货地址",
+    "viewOrders": "查看我的订单",
+    "fetchError": "加载订单失败，请重试。"
   }
 }

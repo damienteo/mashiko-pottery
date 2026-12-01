@@ -76,5 +76,18 @@
     "items": "Items",
     "instructions": "Payment Instructions",
     "demoNotice": "This order ran through the Demo Payment Gateway. No real charge was made and no items will be shipped."
+  },
+  "history": {
+    "link": "Orders",
+    "title": "My Orders",
+    "subtitle": "Review your order status, shipping details, and tracking numbers.",
+    "empty": "You haven't placed any orders yet.",
+    "browseProducts": "Browse Pottery",
+    "orderNumber": "Order",
+    "trackingNumber": "Tracking Number",
+    "trackingPending": "Pending dispatch",
+    "shippingAddress": "Shipping Address",
+    "viewOrders": "View My Orders",
+    "fetchError": "Failed to load your orders. Please try again."
   }
 }

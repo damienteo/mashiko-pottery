@@ -164,6 +164,14 @@ export default function Navbar() {
                 <>
                   <li>
                     <Link
+                      href={`/${locale}/orders`}
+                      className="hover:underline"
+                    >
+                      {t('checkout.history.link')}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
                       href={`/${locale}/profile`}
                       className="hover:underline"
                     >
@@ -316,6 +324,15 @@ export default function Navbar() {
               )}
               {authUser ? (
                 <>
+                  <li>
+                    <Link
+                      href={`/${locale}/orders`}
+                      onClick={() => setMenuOpen(false)}
+                      className="block text-lg"
+                    >
+                      {t('checkout.history.link')}
+                    </Link>
+                  </li>
                   <li>
                     <Link
                       href={`/${locale}/profile`}

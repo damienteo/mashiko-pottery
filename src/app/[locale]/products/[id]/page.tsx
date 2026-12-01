@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
-import { routing } from '@/i18n/routing'
 import {
   catalogForStaticPage,
   catalogForStaticPageWithBuildFallback,
@@ -12,7 +11,6 @@ import {
   emptyProductList,
   getCachedProductById,
   getCachedProductList,
-  safeListProductIds,
 } from '@/lib/catalog/products'
 import { getCachedPotterById } from '@/lib/catalog/potters'
 import { localizedText } from '@/lib/catalog/serialize'
@@ -23,12 +21,12 @@ import ViewItemBeacon from '@/components/analytics/ViewItemBeacon'
 import type { Locale } from '@/types/i18n'
 
 export const revalidate = 60
+export const dynamicParams = true
 
-export async function generateStaticParams() {
-  const ids = await safeListProductIds()
-  return routing.locales.flatMap((locale) =>
-    ids.map((id) => ({ locale, id: String(id) }))
-  )
+export function generateStaticParams() {
+  // On-demand ISR: render and cache product pages on first visit instead of
+  // pre-building 2,100+ locale/product pages on every deploy.
+  return []
 }
 
 export async function generateMetadata({

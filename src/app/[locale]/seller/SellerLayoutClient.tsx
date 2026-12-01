@@ -20,6 +20,7 @@ export default function SellerLayoutClient({
   const navItems = [
     { href: `${base}/profile`, label: t('profile') },
     { href: `${base}/inventory`, label: t('inventory') },
+    { href: `${base}/payouts`, label: t('payoutHistory') },
   ]
 
   return (
