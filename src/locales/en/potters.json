@@ -8,5 +8,24 @@
   "spotlightTitle": "Potter Spotlights",
   "exploreAll": "Explore All Potters",
   "loading": "Loading…",
-  "empty": "No potters found."
+  "empty": "No potters found.",
+  "fetchError": "Failed to fetch potters",
+  "toolbar": {
+    "name": {
+      "label": "Potter name",
+      "placeholder": "e.g. Koji"
+    },
+    "style": {
+      "label": "Style / glaze",
+      "placeholder": "e.g. Namako"
+    },
+    "status": {
+      "label": "Studio status",
+      "all": "All studios",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "apply": "Search",
+    "clear": "Clear filters"
+  }
 }

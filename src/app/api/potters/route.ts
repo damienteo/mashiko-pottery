@@ -19,6 +19,7 @@ export async function GET(req: NextRequest) {
     const name = searchParams.get('name')
     const style = searchParams.get('style')
     const active = searchParams.get('active')
+    const includeProducts = searchParams.get('includeProducts') !== 'false'
 
     const result = await listPotters({
       page,
@@ -26,7 +27,7 @@ export async function GET(req: NextRequest) {
       name,
       style,
       active: active === 'true' ? true : active === 'false' ? false : null,
-      includeProducts: true,
+      includeProducts,
     })
 
     return NextResponse.json({
