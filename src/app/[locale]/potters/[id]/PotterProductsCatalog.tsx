@@ -4,6 +4,7 @@ import { useState, useTransition } from 'react'
 import { useTranslations } from 'next-intl'
 import ProductsToolbar from '@/components/products/ProductsToolbar'
 import ProductGrid from '@/components/products/ProductGrid'
+import IntentLink from '@/components/ui/IntentLink'
 import { PendingSurface } from '@/components/navigation/pendingUi'
 import { fetchProductListFromApi } from '@/lib/catalog/fetchProductList'
 import { emptyProductFilters } from '@/lib/catalog/productListQuery'
@@ -26,6 +27,7 @@ export default function PotterProductsCatalog({
   serverGrid: React.ReactNode
 }) {
   const tProduct = useTranslations('product')
+  const tPotter = useTranslations('potter')
   const tCommon = useTranslations('common')
   const tProducts = useTranslations('products')
   const [isPending, startTransition] = useTransition()
@@ -71,8 +73,18 @@ export default function PotterProductsCatalog({
   }
 
   return (
-    <section className="mt-12">
-      <h2 className="text-2xl font-semibold mb-6">{worksHeading}</h2>
+    <section className="mt-10">
+      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-6">
+        <h2 className="text-2xl sm:text-3xl font-serif font-semibold text-stone-900 dark:text-stone-100">
+          {worksHeading}
+        </h2>
+        <IntentLink
+          href={`/${locale}/potters`}
+          className="text-sm font-medium text-[#9A4D2A] dark:text-[#d47b52] hover:underline shrink-0"
+        >
+          {tPotter('allPottersLink')}
+        </IntentLink>
+      </div>
 
       <ProductsToolbar
         value={filtersLocal}
@@ -96,11 +108,11 @@ export default function PotterProductsCatalog({
       />
 
       {error ? (
-        <div className="p-8 text-red-600 dark:text-red-400">
+        <div className="mt-6 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50/60 dark:bg-red-950/30 p-8 text-red-700 dark:text-red-300">
           <p>{error}</p>
           <button
             type="button"
-            className="mt-2 rounded bg-gray-800 dark:bg-stone-100 text-white dark:text-stone-900 px-3 py-1"
+            className="mt-3 rounded-md bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 px-4 py-1.5 text-sm font-medium"
             onClick={() => runLoad(1, pagination.limit || 20, filtersLocal)}
           >
             {tProduct('list.retry')}
@@ -113,7 +125,9 @@ export default function PotterProductsCatalog({
           className="mt-6"
         >
           {data.products.length === 0 ? (
-            <p className="p-8">{tProduct('list.empty')}</p>
+            <p className="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-[#201d1a] p-10 text-center text-stone-600 dark:text-stone-400">
+              {tProduct('list.empty')}
+            </p>
           ) : usingServerGrid ? (
             serverGrid
           ) : (
