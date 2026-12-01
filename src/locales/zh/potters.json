@@ -3,5 +3,24 @@
   "spotlightTitle": "陶艺家聚焦",
   "exploreAll": "查看所有陶艺家",
   "loading": "加载中…",
-  "empty": "未找到陶艺家。"
+  "empty": "未找到陶艺家。",
+  "fetchError": "获取陶艺家失败",
+  "toolbar": {
+    "name": {
+      "label": "陶艺家姓名",
+      "placeholder": "例如：Koji"
+    },
+    "style": {
+      "label": "风格 / 釉色",
+      "placeholder": "例如：Namako"
+    },
+    "status": {
+      "label": "工作室状态",
+      "all": "全部工作室",
+      "active": "活跃",
+      "inactive": "暂停"
+    },
+    "apply": "搜索",
+    "clear": "清除筛选"
+  }
 }

@@ -4,6 +4,7 @@ import { routing } from '@/i18n/routing'
 import { catalogForStaticPage } from '@/lib/catalog/guard'
 import { emptyPotterList, getCachedPotterList } from '@/lib/catalog/potters'
 import PotterGrid from '@/components/potters/PotterGrid'
+import PottersCatalog from './PottersCatalog'
 import type { Locale } from '@/types/i18n'
 
 export const revalidate = 60
@@ -46,7 +47,7 @@ export default async function PottersPage({
 
   const query = {
     page: 1,
-    limit: 10,
+    limit: 9,
     includeProducts: false as const,
   }
   const initialData = await catalogForStaticPage(
@@ -63,7 +64,13 @@ export default async function PottersPage({
         {initialData.potters.length === 0 ? (
           <p className="text-center text-stone-500">{t('potters.empty')}</p>
         ) : (
-          <PotterGrid potters={initialData.potters} locale={typedLocale} />
+          <PottersCatalog
+            initialData={initialData}
+            locale={typedLocale}
+            serverGrid={
+              <PotterGrid potters={initialData.potters} locale={typedLocale} />
+            }
+          />
         )}
       </div>
     </section>

@@ -3,5 +3,24 @@
   "spotlightTitle": "陶芸家スポットライト",
   "exploreAll": "すべての陶芸家を見る",
   "loading": "読み込み中…",
-  "empty": "陶芸家が見つかりませんでした。"
+  "empty": "陶芸家が見つかりませんでした。",
+  "fetchError": "陶芸家の取得に失敗しました",
+  "toolbar": {
+    "name": {
+      "label": "作家名",
+      "placeholder": "例：Koji"
+    },
+    "style": {
+      "label": "作風・釉薬",
+      "placeholder": "例：Namako"
+    },
+    "status": {
+      "label": "工房の状態",
+      "all": "すべて",
+      "active": "活動中",
+      "inactive": "休止中"
+    },
+    "apply": "検索",
+    "clear": "クリア"
+  }
 }
