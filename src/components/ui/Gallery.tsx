@@ -108,12 +108,6 @@ const Gallery: React.FC<GalleryProps> = ({
     }
   }, [isTransitioning, currentIndex, clearSpinnerTimer])
 
-  useEffect(() => {
-    if (!isTransitioning && displayedIndex === 0) {
-      preloadNext(0)
-    }
-  }, [isTransitioning, displayedIndex, preloadNext])
-
   const selectImage = useCallback((idx: number) => {
     setCurrentIndex(idx)
   }, [])
