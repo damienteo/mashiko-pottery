@@ -30,9 +30,10 @@ A multi-locale, multi-role storefront and marketplace demo for handmade Mashiko 
 ## Features
 
 - **Multi-Role Storefront:**
-  - **Consumers:** Browse multilingual catalog & potter profiles, manage cart (guest `localStorage` or authenticated PostgreSQL sync), demo checkout flow, and profile management.
-  - **Admins:** Role-guarded `/admin` workspace and `/api/admin/*` endpoints for potters and products management.
-  - **Sellers (Potters):** Role-guarded `/seller` workspace for inventory, profile, and portfolio management.
+  - **Consumers:** Browse multilingual catalog & potter profiles (with sorting, studio filters, wishlist favorites, and collector reviews), manage cart (guest `localStorage` or authenticated PostgreSQL sync), demo checkout flow, order history (`/orders`), and profile management.
+  - **Admins:** Role-guarded `/admin` workspace and `/api/admin/*` endpoints for potters, products, orders, and payouts management.
+  - **Sellers (Potters):** Role-guarded `/seller` workspace for inventory, profile, portfolio, and payout history management.
+- **SEO & Performance:** On-Demand ISR for product detail pages with cross-locale `revalidateCatalog` invalidation, dynamic `sitemap.xml` across all products/potters/locales, and `Product` / `BreadcrumbList` JSON-LD structured data.
 - **Multi-Locale (`en`, `ja`, `zh`):** Default locale `ja`, localized metadata, per-namespace JSON dictionaries with automated parity tests, and locale-prefixed App Router routes.
 - **Authentication Options:** Supabase Auth supporting **Email + Password**, **Magic Link OTP**, password registration, password reset (`/reset-password`), and PKCE/OTP callback handling (`/api/auth/callback`).
 - **Security Hardening:**
@@ -55,7 +56,7 @@ A multi-locale, multi-role storefront and marketplace demo for handmade Mashiko 
 | Forms & Validation   | `react-hook-form`, `yup`, `@hookform/resolvers`                                                                |
 | Auth & Database      | Supabase Auth (`@supabase/ssr`, `@supabase/supabase-js`), PostgreSQL, Prisma 7 (`@prisma/adapter-pg`, `pg`)    |
 | Media & Rich Text    | Cloudinary, Lexical (`@lexical/react`), `isomorphic-dompurify`                                                 |
-| Testing & QA         | Jest, `ts-jest`, Testing Library, ESLint, Prettier, Husky, `lint-staged`                                       |
+| Testing & QA         | Jest, `ts-jest`, Testing Library, Playwright (E2E), ESLint, Prettier, Husky, `lint-staged`, GitHub Actions CI  |
 
 ---
 
@@ -149,7 +150,8 @@ Prisma schema and migrations live under `prisma/` (configured in `prisma.config.
 - `npm run lint` — Type-check (`tsc --noEmit`) and run ESLint (`eslint '*/**/*.{ts,tsx}' --quiet --fix`)
 - `npm run format:check` — Check repository formatting with Prettier
 - `npm run prettier-format` — Format TypeScript files with Prettier
-- `npm test` — Run the Jest test suite (`jest --config jest.config.cjs`)
+- `npm test` — Run the Jest unit test suite (`jest --config jest.config.cjs`)
+- `npm run test:e2e` — Run the Playwright E2E test suite (`playwright test`)
 - `npm run dev:migrate` / `npm run migrate:staging` / `npm run db:push` / `npm run db:studio` — Prisma migration and inspection commands
 
 ---
@@ -232,6 +234,8 @@ Prisma schema and migrations live under `prisma/` (configured in `prisma.config.
 ## Testing, Linting & Formatting
 
 - **Unit & Integration Tests:** Jest + `ts-jest` + Testing Library under `tests/`. Run with `npm test`.
+- **End-to-End Tests:** Playwright specs under `tests/e2e/` covering storefront flows, localization, forms, and auth guards. Run with `npm run test:e2e`.
+- **CI Pipeline:** `.github/workflows/ci.yml` runs `lint`, `format:check`, `test`, and `build` on pull requests and pushes to `main`.
 - **Linting & Type-Checking:** `npm run lint` (`tsc --noEmit` + ESLint).
 - **Formatting:** `npm run format:check` (Prettier). Pre-commit hooks are managed via Husky and `lint-staged`.
 
@@ -246,14 +250,23 @@ Prisma schema and migrations live under `prisma/` (configured in `prisma.config.
 
 With `@prisma/adapter-pg`, `sslmode=require` in `DATABASE_URL` is treated like full certificate verification. If production fails with a self-signed certificate in the chain (Prisma `P1011`), set **`DATABASE_CA_CERT`** on Vercel (Production and Preview) to the PEM from **Supabase → Project Settings → Database → SSL certificate** (paste the PEM as-is, or use `\n` for newlines in a single-line env value). You can then use a normal `DATABASE_URL` with `?sslmode=require` and remove temporary `uselibpqcompat=true` workarounds. Unset `DATABASE_CA_CERT` to roll back to the previous connection-string-only behaviour.
 
-### Vercel Preview Deployments
+### Vercel Preview & Production Deployments
 
-Production builds on `main` always run. Preview deployments for other branches or pull requests run only when the commit message includes `[preview]`.
+Both preview and production builds are gated in `vercel.json` (`ignoreCommand`) so frequent PRs and merges don't trigger unnecessary Vercel builds:
 
-To trigger a preview for a PR or branch push:
+- **Production (`main`):** Builds only when the commit/merge message includes `[deploy]`.
+- **Preview (other branches / PRs):** Builds only when the commit message includes `[preview]`.
+
+To trigger a production deploy on `main` after merging PRs:
+
+```bash
+git commit --allow-empty -m "chore: [deploy]"
+git push origin main
+```
+
+To trigger a preview build for a PR or branch push:
 
 ```bash
 git commit --allow-empty -m "chore: [preview]"
+git push
 ```
-
-Push that commit to the branch; Vercel will build the preview. Commits without `[preview]` skip the preview build.

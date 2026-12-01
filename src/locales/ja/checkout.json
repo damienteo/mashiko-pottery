@@ -76,5 +76,18 @@
     "items": "ご注文商品",
     "instructions": "お支払い手順",
     "demoNotice": "この注文はデモ決済ゲートウェイで処理されました。実際の請求や発送は行われません。"
+  },
+  "history": {
+    "link": "注文履歴",
+    "title": "ご注文履歴",
+    "subtitle": "ご注文の状況、配送先、追跡番号をご確認いただけます。",
+    "empty": "まだご注文はありません。",
+    "browseProducts": "作品を見る",
+    "orderNumber": "注文番号",
+    "trackingNumber": "追跡番号",
+    "trackingPending": "発送準備中",
+    "shippingAddress": "お届け先",
+    "viewOrders": "注文履歴を見る",
+    "fetchError": "注文履歴の読み込みに失敗しました。もう一度お試しください。"
   }
 }

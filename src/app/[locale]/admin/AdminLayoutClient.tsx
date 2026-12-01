@@ -32,6 +32,14 @@ export default function AdminLayoutClient({
       href: `/${locale}/admin/potters/create`,
       label: t('nav.potters.create'),
     },
+    {
+      href: `/${locale}/admin/orders`,
+      label: t('nav.orders.headline'),
+    },
+    {
+      href: `/${locale}/admin/payouts`,
+      label: t('nav.payouts.headline'),
+    },
   ]
 
   return (

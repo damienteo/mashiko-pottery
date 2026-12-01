@@ -36,6 +36,7 @@ describe('parseProductListSearchParams', () => {
       potterId: 3,
       q: 'donabe',
       locale: 'en',
+      sort: null,
     })
   })
 

@@ -3,6 +3,8 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
 import { catalogForStaticPage } from '@/lib/catalog/guard'
 import { emptyProductList, getCachedProductList } from '@/lib/catalog/products'
+import { emptyPotterList, getCachedPotterList } from '@/lib/catalog/potters'
+import { localizedText } from '@/lib/catalog/serialize'
 import ProductGrid from '@/components/products/ProductGrid'
 import ProductsCatalog from './ProductsCatalog'
 import type { Locale } from '@/types/i18n'
@@ -45,15 +47,28 @@ export default async function ProductsPage({
   const typedLocale = locale as Locale
 
   const query = { page: 1, limit: 10 }
-  const initialData = await catalogForStaticPage(
-    () => getCachedProductList(JSON.stringify(query)),
-    emptyProductList(query)
-  )
+  const potterQuery = { page: 1, limit: 50, includeProducts: false as const }
+  const [initialData, pottersData] = await Promise.all([
+    catalogForStaticPage(
+      () => getCachedProductList(JSON.stringify(query)),
+      emptyProductList(query)
+    ),
+    catalogForStaticPage(
+      () => getCachedPotterList(JSON.stringify(potterQuery)),
+      emptyPotterList(potterQuery)
+    ),
+  ])
+
+  const potterOptions = pottersData.potters.map((p) => ({
+    id: p.id,
+    name: localizedText(p.name, typedLocale) || `Studio #${p.id}`,
+  }))
 
   return (
     <ProductsCatalog
       initialData={initialData}
       locale={typedLocale}
+      potters={potterOptions}
       serverGrid={
         <ProductGrid
           products={initialData.products}

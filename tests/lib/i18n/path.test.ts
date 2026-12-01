@@ -9,6 +9,8 @@ describe('isSessionRequiredPath', () => {
     '/zh/seller/inventory',
     '/profile',
     '/ja/profile',
+    '/orders',
+    '/en/orders',
     '/login',
     '/en/login',
     '/register',
@@ -40,6 +42,8 @@ describe('isProtectedPath', () => {
     '/en/seller/profile',
     '/profile',
     '/zh/profile',
+    '/orders',
+    '/ja/orders',
   ])('redirects unauthenticated visitors from %s', (path) => {
     expect(isProtectedPath(path)).toBe(true)
   })

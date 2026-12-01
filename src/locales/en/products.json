@@ -45,6 +45,16 @@
       "label": "Potter ID",
       "placeholder": "e.g. 1"
     },
+    "potterSelect": {
+      "label": "Potter / Studio",
+      "all": "All studios"
+    },
+    "sort": {
+      "label": "Sort by",
+      "newest": "Newest",
+      "priceAsc": "Price: Low to High",
+      "priceDesc": "Price: High to Low"
+    },
     "pagination": {
       "pageSize": "Page size",
       "prev": "Prev",

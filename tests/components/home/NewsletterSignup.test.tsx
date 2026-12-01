@@ -2,7 +2,7 @@
  * @jest-environment jsdom
  */
 import '@testing-library/jest-dom'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import NewsletterSignup from '@/components/home/NewsletterSignup'
 
 const mockSuccess = jest.fn()
@@ -13,6 +13,7 @@ jest.mock('next-intl/server', () => ({
 }))
 
 jest.mock('next-intl', () => ({
+  useLocale: () => 'en',
   useTranslations: (ns?: string) => (key: string) =>
     ns ? `${ns}.${key}` : key,
 }))
@@ -40,8 +41,12 @@ describe('NewsletterSignup', () => {
     expect(button).toBeEnabled()
   })
 
-  it('validates email client-side and shows demo toast on valid submit without calling fetch', async () => {
-    const fetchMock = jest.fn()
+  it('validates email client-side and posts valid submit to /api/newsletter', async () => {
+    const fetchMock = jest.fn().mockResolvedValue({
+      ok: true,
+      status: 201,
+      json: async () => ({ ok: true, email: 'collector@example.com' }),
+    })
     global.fetch = fetchMock
 
     render(await NewsletterSignup())
@@ -57,13 +62,23 @@ describe('NewsletterSignup', () => {
     )
     expect(mockError).toHaveBeenCalledWith('newsletter.invalidEmail')
     expect(mockSuccess).not.toHaveBeenCalled()
+    expect(fetchMock).not.toHaveBeenCalled()
 
     fireEvent.change(input, { target: { value: 'collector@example.com' } })
     fireEvent.click(button)
 
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledWith('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: 'collector@example.com',
+          locale: 'en',
+        }),
+      })
+      expect(mockSuccess).toHaveBeenCalledWith('newsletter.demoSuccess')
+      expect(input).toHaveValue('')
+    })
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
-    expect(mockSuccess).toHaveBeenCalledWith('newsletter.demoSuccess')
-    expect(input).toHaveValue('')
-    expect(fetchMock).not.toHaveBeenCalled()
   })
 })
