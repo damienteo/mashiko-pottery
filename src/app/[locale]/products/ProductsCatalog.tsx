@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import ProductsToolbar from '@/components/products/ProductsToolbar'
 import ProductGrid from '@/components/products/ProductGrid'
+import PaginationBar from '@/components/ui/PaginationBar'
 import IntentLink from '@/components/ui/IntentLink'
 import { PendingSurface } from '@/components/navigation/pendingUi'
 import { fetchProductListFromApi } from '@/lib/catalog/fetchProductList'
@@ -207,6 +208,32 @@ export default function ProductsCatalog({
                   products={data.products}
                   locale={locale}
                   variant="compact"
+                />
+              )}
+              {data.products.length > 0 && (
+                <PaginationBar
+                  page={pagination.page}
+                  totalPages={pagination.totalPages}
+                  total={pagination.total}
+                  limit={pagination.limit}
+                  onChangePage={(pageNum) => {
+                    pushQuery(pageNum, pagination.limit, filters)
+                    window.scrollTo({ top: 0, behavior: 'smooth' })
+                  }}
+                  prevLabel={t('products.toolbar.pagination.prev')}
+                  nextLabel={t('products.toolbar.pagination.next')}
+                  showingLabel={
+                    typeof pagination.total === 'number' && pagination.total > 0
+                      ? t('products.toolbar.pagination.showing', {
+                          start: (pagination.page - 1) * pagination.limit + 1,
+                          end: Math.min(
+                            pagination.page * pagination.limit,
+                            pagination.total
+                          ),
+                          total: pagination.total,
+                        })
+                      : undefined
+                  }
                 />
               )}
             </PendingSurface>
