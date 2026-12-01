@@ -42,6 +42,23 @@
   "careHandWash": "Hand wash gently with mild soap; avoid abrasive scrubbers.",
   "careThermal": "Avoid sudden temperature changes (freezer to oven or boiling water).",
   "careGlaze": "Subtle variations in glaze and texture are natural hallmarks of handmade stoneware.",
+  "favorites": {
+    "save": "Save to Wishlist",
+    "saved": "Saved",
+    "loginRequired": "Sign in to save pieces to your wishlist."
+  },
+  "reviews": {
+    "title": "Collector Reviews",
+    "empty": "No reviews yet. Be the first to share your thoughts on this piece.",
+    "ratingLabel": "Rating",
+    "commentLabel": "Review",
+    "commentPlaceholder": "Share your experience with the glaze, weight, and craftsmanship...",
+    "submit": "Submit Review",
+    "submitting": "Submitting...",
+    "submitted": "Thank you for your review.",
+    "loginPrompt": "Sign in to leave a review.",
+    "error": "Failed to submit review. Please try again."
+  },
   "create": {
     "headline": "Create New Product",
     "submit": "Create Product",

@@ -1,4 +1,8 @@
-import type { Pagination, ProductFilters } from '@/types/common'
+import type {
+  Pagination,
+  ProductFilters,
+  ProductSortOption,
+} from '@/types/common'
 import type { Locale } from '@/types/i18n'
 import type { Product } from '@/types/product'
 
@@ -18,6 +22,7 @@ export const emptyProductFilters = (): ProductFilters => ({
   priceMin: null,
   priceMax: null,
   potterId: null,
+  sort: null,
 })
 
 type SearchParamsLike = {
@@ -41,6 +46,13 @@ function num(value: string | null): number | undefined {
 function bool(value: string | null): boolean | undefined {
   if (value == null) return undefined
   return value === 'true' || value === '1'
+}
+
+function parseSort(value: string | null): ProductSortOption | null {
+  if (value === 'price_asc' || value === 'price_desc' || value === 'newest') {
+    return value
+  }
+  return null
 }
 
 export function parseProductListSearchParams(
@@ -69,6 +81,7 @@ export function parseProductListSearchParams(
       potterId: potterIdParam ?? null,
       q: searchParams.get('q') || searchParams.get('search') || null,
       locale: urlLocale,
+      sort: parseSort(searchParams.get('sort')),
     },
   }
 }
@@ -93,6 +106,7 @@ export function toProductListQueryString(args: {
   if (typeof f.priceMin === 'number') params.set('priceMin', String(f.priceMin))
   if (typeof f.priceMax === 'number') params.set('priceMax', String(f.priceMax))
   if (typeof f.potterId === 'number') params.set('potterId', String(f.potterId))
+  if (f.sort && f.sort !== 'newest') params.set('sort', f.sort)
   if (f.locale) params.set('locale', f.locale)
   return params.toString()
 }

@@ -18,6 +18,7 @@ import { documentTitle, trimAtBoundary } from '@/lib/catalog/trimAtBoundary'
 import { pickRelatedProducts } from '@/lib/catalog/relatedProducts'
 import ProductDetails from '@/components/products/ProductDetails'
 import ViewItemBeacon from '@/components/analytics/ViewItemBeacon'
+import JsonLd from '@/components/seo/JsonLd'
 import type { Locale } from '@/types/i18n'
 
 export const revalidate = 60
@@ -131,8 +132,73 @@ export default async function ProductPage({
     product.id
   )
 
+  const baseUrl = (
+    process.env.NEXT_PUBLIC_BASE_URL || 'https://mashiko-pottery.com'
+  ).replace(/\/+$/, '')
+  const productUrl = `${baseUrl}/${typedLocale}/products/${product.id}`
+  const productName = localizedText(product.title, typedLocale)
+  const productDescription = trimAtBoundary(
+    localizedText(product.description, typedLocale)
+  )
+  const potterName = potter
+    ? localizedText(potter.name, typedLocale)
+    : 'Mashiko Pottery'
+  const productImages = [product.mainImage, ...(product.photos ?? [])].filter(
+    (url): url is string => Boolean(url)
+  )
+
+  const productJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: productName,
+    description: productDescription,
+    image: productImages,
+    sku: `MP-${product.id}`,
+    brand: {
+      '@type': 'Brand',
+      name: potterName,
+    },
+    offers: {
+      '@type': 'Offer',
+      url: productUrl,
+      priceCurrency: 'JPY',
+      price: product.price,
+      availability:
+        typeof product.stock === 'number' && product.stock > 0
+          ? 'https://schema.org/InStock'
+          : 'https://schema.org/OutOfStock',
+    },
+  }
+
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: `${baseUrl}/${typedLocale}`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Products',
+        item: `${baseUrl}/${typedLocale}/products`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: productName,
+        item: productUrl,
+      },
+    ],
+  }
+
   return (
     <>
+      <JsonLd data={productJsonLd} />
+      <JsonLd data={breadcrumbJsonLd} />
       <ViewItemBeacon
         id={product.id}
         title={product.title[typedLocale]}

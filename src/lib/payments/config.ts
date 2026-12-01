@@ -7,21 +7,32 @@ export const SHIPPING_RATES_YEN: Record<ShippingMethodId, number> = {
   express: 1800,
 }
 
+export type ShippingRegionId = 'domestic' | 'asia' | 'international'
+
+export const SHIPPING_REGION_SURCHARGE_YEN: Record<ShippingRegionId, number> = {
+  domestic: 0,
+  asia: 1800,
+  international: 3200,
+}
+
 export function getPaymentMode(): PaymentMode {
   return process.env.PAYMENT_MODE === 'live' ? 'live' : 'demo'
 }
 
 export function calculateShippingFee(
   subtotalYen: number,
-  method: ShippingMethodId
+  method: ShippingMethodId,
+  region: ShippingRegionId = 'domestic'
 ): number {
+  const surcharge = SHIPPING_REGION_SURCHARGE_YEN[region] ?? 0
   if (
+    region === 'domestic' &&
     method === 'standard' &&
     subtotalYen >= FREE_STANDARD_SHIPPING_THRESHOLD_YEN
   ) {
     return 0
   }
-  return SHIPPING_RATES_YEN[method]
+  return SHIPPING_RATES_YEN[method] + surcharge
 }
 
 export const SUPPORTED_PAYMENT_METHODS: readonly PaymentMethodId[] = [

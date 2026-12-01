@@ -2,18 +2,24 @@
 
 import { useEffect, useMemo } from 'react'
 import { useForm } from 'react-hook-form'
-import type { ProductFilters } from '@/types/common'
+import type { ProductFilters, ProductSortOption } from '@/types/common'
 import { useTranslations } from 'next-intl'
 import {
   PRODUCT_CATEGORIES,
   productCategoryLabel,
 } from '@/constants/productCategories'
 
+export interface PotterFilterOption {
+  id: number
+  name: string
+}
+
 export type ProductsToolbarProps = {
   value: ProductFilters
   onSearch: (next: ProductFilters) => void
   categories?: string[]
   styles?: string[]
+  potters?: PotterFilterOption[]
   showPotterId?: boolean
   showStyle?: boolean
   showActive?: boolean
@@ -32,6 +38,7 @@ type FormValues = {
   priceMin: number | null
   priceMax: number | null
   potterId?: number | null
+  sort: ProductSortOption | ''
 }
 
 export default function ProductsToolbar({
@@ -39,6 +46,7 @@ export default function ProductsToolbar({
   onSearch,
   categories = [...PRODUCT_CATEGORIES],
   styles = [],
+  potters = [],
   showPotterId = false,
   showStyle = true,
   showActive = true,
@@ -70,7 +78,7 @@ export default function ProductsToolbar({
         typeof value.priceMax === 'number' && !Number.isNaN(value.priceMax)
           ? value.priceMax
           : null,
-      ...(showPotterId
+      ...(showPotterId || potters.length > 0
         ? {
             potterId:
               typeof value.potterId === 'number' &&
@@ -79,6 +87,7 @@ export default function ProductsToolbar({
                 : null,
           }
         : {}),
+      sort: value.sort ?? 'newest',
     }),
     [
       value.q,
@@ -88,7 +97,9 @@ export default function ProductsToolbar({
       value.priceMin,
       value.priceMax,
       value.potterId,
+      value.sort,
       showPotterId,
+      potters.length,
     ]
   )
 
@@ -118,7 +129,10 @@ export default function ProductsToolbar({
       priceMin: data.priceMin ?? null,
       priceMax:
         data.priceMax === null || data.priceMax === 0 ? null : data.priceMax,
-      ...(showPotterId ? { potterId: data.potterId ?? null } : {}),
+      ...(showPotterId || potters.length > 0
+        ? { potterId: data.potterId ?? null }
+        : {}),
+      sort: data.sort && data.sort !== 'newest' ? data.sort : null,
     }
     onSearch(next)
   })
@@ -131,7 +145,8 @@ export default function ProductsToolbar({
       active: '',
       priceMin: null,
       priceMax: null,
-      ...(showPotterId ? { potterId: null } : {}),
+      ...(showPotterId || potters.length > 0 ? { potterId: null } : {}),
+      sort: 'newest',
     })
     onSearch({
       q: null,
@@ -140,7 +155,8 @@ export default function ProductsToolbar({
       active: null,
       priceMin: null,
       priceMax: null,
-      ...(showPotterId ? { potterId: null } : {}),
+      ...(showPotterId || potters.length > 0 ? { potterId: null } : {}),
+      sort: null,
     })
   }
 
@@ -218,27 +234,61 @@ export default function ProductsToolbar({
             />
           </div>
 
-          {/* Category */}
+          {/* Sort */}
           <div>
             <label
               className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1"
-              htmlFor="pfb-category"
+              htmlFor="pfb-sort"
             >
-              {t('category.label')}
+              {t('sort.label')}
             </label>
             <select
-              id="pfb-category"
-              {...register('category')}
+              id="pfb-sort"
+              {...register('sort')}
+              onChange={(e) => {
+                const nextSort = e.target.value as ProductSortOption
+                onSearch({
+                  ...value,
+                  sort: nextSort === 'newest' ? null : nextSort,
+                })
+              }}
               className="w-full rounded-md border border-stone-300 dark:border-stone-700 px-3 py-2 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
             >
-              <option value="">{t('category.all')}</option>
-              {categories.map((c) => (
-                <option key={c} value={c}>
-                  {categoryLabel(c)}
-                </option>
-              ))}
+              <option value="newest">{t('sort.newest')}</option>
+              <option value="price_asc">{t('sort.priceAsc')}</option>
+              <option value="price_desc">{t('sort.priceDesc')}</option>
             </select>
           </div>
+
+          {potters.length > 0 && !showPotterId ? (
+            <div>
+              <label
+                className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1"
+                htmlFor="pfb-potter-select"
+              >
+                {t('potterSelect.label')}
+              </label>
+              <select
+                id="pfb-potter-select"
+                value={value.potterId ?? ''}
+                onChange={(e) => {
+                  const nextId = e.target.value ? Number(e.target.value) : null
+                  onSearch({
+                    ...value,
+                    potterId: nextId,
+                  })
+                }}
+                className="w-full rounded-md border border-stone-300 dark:border-stone-700 px-3 py-2 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
+              >
+                <option value="">{t('potterSelect.all')}</option>
+                {potters.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          ) : null}
 
           {showStyle ? (
             <div>

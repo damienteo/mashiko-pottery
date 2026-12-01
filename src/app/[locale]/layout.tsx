@@ -56,9 +56,21 @@ export async function generateMetadata({
     locale,
     namespace: 'meta.home',
   })
+  const baseUrl = (
+    process.env.NEXT_PUBLIC_BASE_URL || 'https://mashiko-pottery.com'
+  ).replace(/\/+$/, '')
+  const languages = Object.fromEntries(
+    routing.locales.map((loc) => [loc, `${baseUrl}/${loc}`])
+  )
+
   return {
+    metadataBase: new URL(baseUrl),
     title: t('title'),
     description: t('description'),
+    alternates: {
+      canonical: `${baseUrl}/${locale}`,
+      languages,
+    },
     openGraph: {
       title: t('title'),
       description: t('description'),

@@ -45,6 +45,16 @@
       "label": "陶艺家ID",
       "placeholder": "例如：1"
     },
+    "potterSelect": {
+      "label": "陶艺家 / 窑口",
+      "all": "全部窑口"
+    },
+    "sort": {
+      "label": "排序方式",
+      "newest": "最新上架",
+      "priceAsc": "价格从低到高",
+      "priceDesc": "价格从高到低"
+    },
     "pagination": {
       "pageSize": "每页数量",
       "prev": "上一页",
