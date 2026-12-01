@@ -3,6 +3,7 @@ import { prisma } from '@/lib/prisma'
 import { requireAuthUser } from '@/lib/auth/apiAuth'
 import { handleApiError, parseJsonBody } from '@/lib/api/apiRoute'
 import { jsonErrorResponse } from '@/lib/errors/jsonErrorResponse'
+import { revalidateCatalog } from '@/lib/catalog/revalidate'
 
 export async function GET(req: NextRequest) {
   try {
@@ -82,6 +83,8 @@ export async function POST(req: NextRequest) {
         reviewer: { select: { firstName: true, lastName: true } },
       },
     })
+
+    revalidateCatalog({ productId })
 
     return NextResponse.json(
       {

@@ -8,7 +8,7 @@ import { useToast } from '@/components/ui/Toast'
 import { useAppSelector } from '@/store/hooks'
 import { selectCurrentUser } from '@/store/user/authSlice'
 
-interface ReviewItem {
+export interface ReviewItem {
   id: number
   rating: number
   comment: string
@@ -16,19 +16,30 @@ interface ReviewItem {
   createdAt: string
 }
 
-export default function ProductReviews({ productId }: { productId: number }) {
+interface ProductReviewsProps {
+  productId: number
+  initialReviews?: ReviewItem[]
+  initialAverageRating?: number
+}
+
+export default function ProductReviews({
+  productId,
+  initialReviews,
+  initialAverageRating = 0,
+}: ProductReviewsProps) {
   const t = useTranslations('product.reviews')
   const locale = useLocale()
   const user = useAppSelector(selectCurrentUser)
   const { success, error: toastError } = useToast()
 
-  const [reviews, setReviews] = useState<ReviewItem[]>([])
-  const [averageRating, setAverageRating] = useState(0)
+  const [reviews, setReviews] = useState<ReviewItem[]>(initialReviews ?? [])
+  const [averageRating, setAverageRating] = useState(initialAverageRating)
   const [rating, setRating] = useState(5)
   const [comment, setComment] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   useEffect(() => {
+    if (initialReviews !== undefined) return
     let active = true
     fetch(`/api/reviews?productId=${productId}`, { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
@@ -44,7 +55,7 @@ export default function ProductReviews({ productId }: { productId: number }) {
     return () => {
       active = false
     }
-  }, [productId])
+  }, [productId, initialReviews])
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()

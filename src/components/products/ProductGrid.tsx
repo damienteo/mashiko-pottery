@@ -17,12 +17,14 @@ export default function ProductGrid({
 }) {
   return (
     <div className={className}>
-      {products.map((product) => (
+      {products.map((product, index) => (
         <ProductCard
           key={product.id}
           product={product}
           locale={locale}
           variant={variant}
+          priority={index < 4}
+          fetchPriority={index === 0 ? 'high' : undefined}
         />
       ))}
     </div>

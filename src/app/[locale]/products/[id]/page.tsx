@@ -13,6 +13,7 @@ import {
   getCachedProductList,
 } from '@/lib/catalog/products'
 import { getCachedPotterById } from '@/lib/catalog/potters'
+import { getCachedProductReviews } from '@/lib/catalog/reviews'
 import { localizedText } from '@/lib/catalog/serialize'
 import { documentTitle, trimAtBoundary } from '@/lib/catalog/trimAtBoundary'
 import { pickRelatedProducts } from '@/lib/catalog/relatedProducts'
@@ -94,7 +95,7 @@ export default async function ProductPage({
       () => getCachedProductById(idNum),
       null
     )
-  const [potter, related] =
+  const [potter, related, reviewsSummary] =
     product?.potterId != null
       ? await Promise.all([
           catalogForStaticPage(
@@ -116,8 +117,13 @@ export default async function ProductPage({
               limit: 9,
             })
           ),
+          catalogForStaticPage(() => getCachedProductReviews(idNum), {
+            reviews: [],
+            count: 0,
+            averageRating: 0,
+          }),
         ])
-      : [null, null]
+      : [null, null, { reviews: [], count: 0, averageRating: 0 }]
 
   if (!product) {
     if (productBuildFallback) {
@@ -210,6 +216,8 @@ export default async function ProductPage({
         locale={typedLocale}
         potter={potter}
         relatedProducts={relatedProducts}
+        initialReviews={reviewsSummary.reviews}
+        initialAverageRating={reviewsSummary.averageRating}
       />
     </>
   )

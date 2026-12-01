@@ -6,8 +6,20 @@ import { fetchSupabaseUser, selectCurrentUser } from '@/store/user/authSlice'
 import { fetchUserProfile } from '@/store/user/userSlice'
 import { fetchCart, mergeCart } from '@/store/cartSlice'
 import { loadCartFromStorage } from '@/store/localStorage'
-import { localeFromPathname } from '@/lib/i18n/path'
+import { isSessionRequiredPath, localeFromPathname } from '@/lib/i18n/path'
 import type { CartItem } from '@/types/cart'
+
+function hasSupabaseAuthCookie(): boolean {
+  if (typeof document === 'undefined') return false
+  return /(?:^|;\s*)sb-[^=]+=/.test(document.cookie)
+}
+
+function shouldHydrateSession(): boolean {
+  if (typeof window === 'undefined') return false
+  return (
+    hasSupabaseAuthCookie() || isSessionRequiredPath(window.location.pathname)
+  )
+}
 
 export default function AuthLoader() {
   const dispatch = useAppDispatch()
@@ -16,7 +28,7 @@ export default function AuthLoader() {
   const syncedUserIdRef = useRef<string | null>(null)
 
   useEffect(() => {
-    if (!user && !tried.current) {
+    if (!user && !tried.current && shouldHydrateSession()) {
       dispatch(fetchSupabaseUser()).then(() => {
         tried.current = true
       })
@@ -50,6 +62,7 @@ export default function AuthLoader() {
   // Subscribe to auth state changes
   // This will ensure the user state across tabs is updated on login/logout
   useEffect(() => {
+    if (!shouldHydrateSession()) return
     let active = true
     let unsubscribe: (() => void) | undefined
     void import('@/lib/supabase/client').then(({ supabase }) => {

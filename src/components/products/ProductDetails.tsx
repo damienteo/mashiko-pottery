@@ -14,7 +14,9 @@ import { productCategoryLabel } from '@/constants/productCategories'
 import AddToCartControls from '@/components/products/AddToCartControls'
 import CareAccordion from '@/components/products/CareAccordion'
 import FavoriteButton from '@/components/products/FavoriteButton'
-import ProductReviews from '@/components/products/ProductReviews'
+import ProductReviews, {
+  type ReviewItem,
+} from '@/components/products/ProductReviews'
 
 const formatNum = (n: number, locale: Locale) =>
   new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(n)
@@ -28,6 +30,8 @@ interface ProductDetailsProps {
   imagePriority?: boolean
   potter?: Potter | null
   relatedProducts?: Product[]
+  initialReviews?: ReviewItem[]
+  initialAverageRating?: number
 }
 
 export default async function ProductDetails({
@@ -36,6 +40,8 @@ export default async function ProductDetails({
   imagePriority = true,
   potter,
   relatedProducts,
+  initialReviews,
+  initialAverageRating,
 }: ProductDetailsProps) {
   const t = await getTranslations('product')
   const tCategory = await getTranslations('products.categories')
@@ -445,7 +451,11 @@ export default async function ProductDetails({
           )}
         </div>
       )}
-      <ProductReviews productId={product.id} />
+      <ProductReviews
+        productId={product.id}
+        initialReviews={initialReviews}
+        initialAverageRating={initialAverageRating}
+      />
     </>
   )
 }

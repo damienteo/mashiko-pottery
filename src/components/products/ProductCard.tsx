@@ -16,6 +16,8 @@ export interface ProductCardProps {
   locale: Locale
   href?: string
   variant?: ProductCardVariant
+  priority?: boolean
+  fetchPriority?: 'high' | 'low' | 'auto'
 }
 
 export default function ProductCard({
@@ -23,6 +25,8 @@ export default function ProductCard({
   locale,
   href,
   variant = 'default',
+  priority = false,
+  fetchPriority,
 }: ProductCardProps) {
   const t = useTranslations('product')
 
@@ -57,7 +61,8 @@ export default function ProductCard({
               fill
               className="object-cover transition-transform duration-300 group-hover:scale-[1.05]"
               sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 100vw"
-              priority={false}
+              priority={priority}
+              fetchPriority={fetchPriority}
             />
           ) : (
             <div

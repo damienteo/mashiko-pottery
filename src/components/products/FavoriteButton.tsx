@@ -4,17 +4,24 @@ import { useEffect, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import { useToast } from '@/components/ui/Toast'
+import { useAppSelector } from '@/store/hooks'
+import { selectCurrentUser } from '@/store/user/authSlice'
 
 export default function FavoriteButton({ productId }: { productId: number }) {
   const t = useTranslations('product.favorites')
   const locale = useLocale()
   const router = useRouter()
   const { error: toastError } = useToast()
+  const user = useAppSelector(selectCurrentUser)
 
   const [favorited, setFavorited] = useState(false)
   const [isToggling, setIsToggling] = useState(false)
 
   useEffect(() => {
+    if (!user) {
+      setFavorited(false)
+      return
+    }
     let active = true
     fetch(`/api/favorites?productId=${productId}`, { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
@@ -27,7 +34,7 @@ export default function FavoriteButton({ productId }: { productId: number }) {
     return () => {
       active = false
     }
-  }, [productId])
+  }, [productId, user])
 
   const handleToggle = async () => {
     if (isToggling) return

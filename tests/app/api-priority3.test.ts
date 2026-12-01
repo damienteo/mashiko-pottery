@@ -28,6 +28,10 @@ jest.mock('@/lib/prisma', () => ({
   },
 }))
 
+jest.mock('@/lib/catalog/revalidate', () => ({
+  revalidateCatalog: jest.fn(),
+}))
+
 jest.mock('@/lib/supabase/server', () => ({
   createClient: async () => ({
     auth: {
