@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit'
-import type { RootState } from '../store'
+type RootState = { payoutsList: PayoutsListState }
 import type { PayoutStatus } from '@/constants/payoutStatus'
 import type { PayoutSummary } from '@/types/payout'
 

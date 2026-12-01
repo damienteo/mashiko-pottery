@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
+import { buildLocaleAlternates } from '@/lib/seo/alternates'
 import { catalogForStaticPage } from '@/lib/catalog/guard'
 import { emptyPotterList, getCachedPotterList } from '@/lib/catalog/potters'
 import PotterGrid from '@/components/potters/PotterGrid'
@@ -29,6 +30,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    alternates: buildLocaleAlternates(locale, '/potters'),
     openGraph: {
       title,
       description,

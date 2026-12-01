@@ -2,7 +2,8 @@
 
 import { useEffect } from 'react'
 import { useParams, useRouter } from 'next/navigation'
-import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import { useSelector } from 'react-redux'
+import { useAppDispatch } from '@/store/hooks'
 import {
   fetchSellerPayoutDetails,
   selectSellerPayoutDetails,
@@ -21,10 +22,10 @@ export default function SellerPayoutDetailsClient() {
   const router = useRouter()
   const t = useTranslations('seller.payouts')
 
-  const payout = useAppSelector(selectSellerPayoutDetails)
-  const isLoading = useAppSelector(selectSellerPayoutDetailsLoading)
-  const error = useAppSelector(selectSellerPayoutDetailsError)
-  const isSuccess = useAppSelector(selectSellerPayoutDetailsSuccess)
+  const payout = useSelector(selectSellerPayoutDetails)
+  const isLoading = useSelector(selectSellerPayoutDetailsLoading)
+  const error = useSelector(selectSellerPayoutDetailsError)
+  const isSuccess = useSelector(selectSellerPayoutDetailsSuccess)
 
   useEffect(() => {
     if (id) {

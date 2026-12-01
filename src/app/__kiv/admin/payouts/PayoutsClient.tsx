@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
-import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import { useSelector } from 'react-redux'
+import { useAppDispatch } from '@/store/hooks'
 import {
   fetchPayoutsList,
   updatePayoutStatus,
@@ -19,9 +20,9 @@ export default function PayoutsClient() {
   const t = useTranslations('admin.pages.payouts')
   const locale = useLocale()
   const dispatch = useAppDispatch()
-  const payouts = useAppSelector(selectAllPayouts)
-  const isLoading = useAppSelector(selectPayoutsListIsLoading)
-  const error = useAppSelector(selectPayoutsListError)
+  const payouts = useSelector(selectAllPayouts)
+  const isLoading = useSelector(selectPayoutsListIsLoading)
+  const error = useSelector(selectPayoutsListError)
   const [editingId, setEditingId] = useState<string | null>(null)
   const [editStatus, setEditStatus] = useState<PayoutStatus>('Processing')
 

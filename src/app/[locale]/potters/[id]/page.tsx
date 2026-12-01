@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
+import { buildLocaleAlternates } from '@/lib/seo/alternates'
 import { notFound } from 'next/navigation'
 import {
   catalogForStaticPage,
@@ -81,6 +82,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    alternates: buildLocaleAlternates(locale, `/potters/${potter.id}`),
     openGraph: {
       title,
       description,
