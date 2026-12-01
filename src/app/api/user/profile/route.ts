@@ -16,7 +16,12 @@ export async function GET() {
       return jsonErrorResponse('User not found', 404)
     }
 
-    return NextResponse.json(profile, { status: 200 })
+    return NextResponse.json(profile, {
+      status: 200,
+      headers: {
+        'Cache-Control': 'private, no-store',
+      },
+    })
   } catch (err) {
     return handleApiError(err, 'Failed to fetch user', 'Error fetching user:')
   }
