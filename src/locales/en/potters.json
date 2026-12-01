@@ -1,5 +1,10 @@
 {
+  "eyebrow": "Mashiko Artisan Studios",
   "title": "Potters",
+  "subtitle": "Independent ceramicists keeping Mashiko's clay and kiln traditions alive.",
+  "totalStudios": "{count} studios",
+  "viewStudio": "View studio →",
+  "browseProducts": "Browse all pieces →",
   "spotlightTitle": "Potter Spotlights",
   "exploreAll": "Explore All Potters",
   "loading": "Loading…",
