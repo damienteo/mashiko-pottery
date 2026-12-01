@@ -4,6 +4,7 @@ import { routing } from '@/i18n/routing'
 import { catalogForStaticPage } from '@/lib/catalog/guard'
 import { emptyPotterList, getCachedPotterList } from '@/lib/catalog/potters'
 import PotterGrid from '@/components/potters/PotterGrid'
+import PottersCatalog from './PottersCatalog'
 import IntentLink from '@/components/ui/IntentLink'
 import type { Locale } from '@/types/i18n'
 
@@ -47,7 +48,7 @@ export default async function PottersPage({
 
   const query = {
     page: 1,
-    limit: 10,
+    limit: 9,
     includeProducts: false as const,
   }
   const initialData = await catalogForStaticPage(
@@ -108,7 +109,13 @@ export default async function PottersPage({
             </IntentLink>
           </div>
         ) : (
-          <PotterGrid potters={initialData.potters} locale={typedLocale} />
+          <PottersCatalog
+            initialData={initialData}
+            locale={typedLocale}
+            serverGrid={
+              <PotterGrid potters={initialData.potters} locale={typedLocale} />
+            }
+          />
         )}
       </div>
     </section>

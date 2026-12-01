@@ -59,7 +59,8 @@
       "pageSize": "Page size",
       "prev": "Prev",
       "next": "Next",
-      "pageOf": "Page {page} of {totalPages}"
+      "pageOf": "Page {page} of {totalPages}",
+      "showing": "Showing {start}–{end} of {total}"
     }
   }
 }

@@ -1,20 +1,21 @@
+'use client'
+
 import IntentLink from '@/components/ui/IntentLink'
 import SmartImage from '@/components/ui/SmartImage'
-import { getTranslations } from 'next-intl/server'
+import { useTranslations } from 'next-intl'
 import { localizedText } from '@/lib/catalog/serialize'
 import type { Potter } from '@/types/potter'
 import type { Locale } from '@/types/i18n'
 
-export default async function PotterGrid({
+export default function PotterGrid({
   potters,
   locale,
 }: {
   potters: Potter[]
   locale: Locale
 }) {
-  const t = await getTranslations('potter')
-  const tPotters = await getTranslations('potters')
-
+  const t = useTranslations('potter')
+  const tPotters = useTranslations('potters')
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
       {potters.map((potter, index) => {

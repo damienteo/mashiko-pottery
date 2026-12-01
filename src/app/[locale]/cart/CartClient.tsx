@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
@@ -23,7 +23,13 @@ import Button from '@/components/ui/Button'
 import SmartImage from '@/components/ui/SmartImage'
 import { useToast } from '@/components/ui/Toast'
 import { formatYen } from '@/utils/format'
-import { logPurchase } from '@/lib/analytics'
+import {
+  logAddPaymentInfo,
+  logBeginCheckout,
+  logPurchase,
+  logRemoveFromCart,
+  logViewCart,
+} from '@/lib/analytics'
 import CheckoutForm, {
   type CheckoutSubmitPayload,
 } from '@/components/cart/CheckoutForm'
@@ -70,9 +76,26 @@ export default function CartClient() {
     null
   )
 
+  const hasTrackedCartView = useRef(false)
+
   useEffect(() => {
     setHasMounted(true)
   }, [])
+
+  useEffect(() => {
+    if (!hasMounted || isLoading || items.length === 0) return
+    if (hasTrackedCartView.current) return
+    hasTrackedCartView.current = true
+    logViewCart(
+      items.map((item) => ({
+        id: item.id,
+        title: item.title,
+        price: item.price,
+        quantity: item.quantity,
+      })),
+      cartTotal
+    )
+  }, [hasMounted, isLoading, items, cartTotal])
 
   useEffect(() => {
     document.title = `${t('cart.title')} (${cartCount}) – Mashiko Pottery`
@@ -91,6 +114,16 @@ export default function CartClient() {
   const handlePurchase = async (payload: CheckoutSubmitPayload) => {
     if (isSubmitting || items.length === 0) return
     setIsSubmitting(true)
+    logAddPaymentInfo(
+      items.map((item) => ({
+        id: item.id,
+        title: item.title,
+        price: item.price,
+        quantity: item.quantity,
+      })),
+      cartTotal,
+      payload.paymentMethod
+    )
     try {
       const res = await fetch(
         `/api/orders?locale=${encodeURIComponent(locale)}`,
@@ -112,13 +145,13 @@ export default function CartClient() {
       if (!res.ok) throw new Error('Purchase failed')
       const order: ConfirmedOrder = await res.json()
 
-      const numericId =
-        Number(String(order.id).replace(/\D/g, '')) || Date.now()
       logPurchase({
-        id: numericId,
+        id: order.orderNumber ?? order.id,
         total: order.totalAmount ?? cartTotal,
+        shipping: order.shippingFee,
         items: items.map((item) => ({
           id: item.id,
+          title: item.title,
           quantity: item.quantity,
           price: item.price,
         })),
@@ -391,7 +424,17 @@ export default function CartClient() {
 
                       <button
                         type="button"
-                        onClick={() => dispatch(removeFromCart(item.id))}
+                        onClick={() => {
+                          logRemoveFromCart(
+                            {
+                              id: item.id,
+                              title: item.title,
+                              price: item.price,
+                            },
+                            item.quantity
+                          )
+                          dispatch(removeFromCart(item.id))
+                        }}
                         className="text-xs font-medium text-stone-500 dark:text-stone-400 hover:text-red-700 dark:hover:text-red-400 hover:underline cursor-pointer"
                       >
                         {t('cart.remove')}
@@ -428,7 +471,18 @@ export default function CartClient() {
                 <Button
                   variant="primary"
                   className="w-full"
-                  onClick={() => setIsCheckingOut(true)}
+                  onClick={() => {
+                    logBeginCheckout(
+                      items.map((item) => ({
+                        id: item.id,
+                        title: item.title,
+                        price: item.price,
+                        quantity: item.quantity,
+                      })),
+                      cartTotal
+                    )
+                    setIsCheckingOut(true)
+                  }}
                 >
                   {t('checkout.button')}
                 </Button>

@@ -7,6 +7,7 @@ import IntentLink from '@/components/ui/IntentLink'
 import type { Product } from '@/types/product'
 import type { Locale } from '@/types/i18n'
 import { formatYen } from '@/utils/format'
+import { logSelectItem } from '@/lib/analytics'
 
 export type ProductCardVariant = 'default' | 'compact'
 
@@ -39,6 +40,14 @@ export default function ProductCard({
         href={productHref}
         className="block"
         aria-label={title || 'Product'}
+        onClick={() =>
+          logSelectItem('catalog', {
+            id: product.id,
+            title,
+            price: product.price,
+            category: product.category,
+          })
+        }
       >
         <div className="relative w-full aspect-square overflow-hidden rounded-lg bg-stone-100 dark:bg-stone-800 border border-stone-200/80 dark:border-stone-800">
           {imageSrc ? (

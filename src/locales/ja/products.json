@@ -59,7 +59,8 @@
       "pageSize": "表示数",
       "prev": "前へ",
       "next": "次へ",
-      "pageOf": "{totalPages}ページ中 {page}ページ目"
+      "pageOf": "{totalPages}ページ中 {page}ページ目",
+      "showing": "{total}件中 {start}–{end}件を表示"
     }
   }
 }

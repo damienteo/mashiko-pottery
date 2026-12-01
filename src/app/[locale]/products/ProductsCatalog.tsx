@@ -1,12 +1,14 @@
 'use client'
 
-import { useCallback, useEffect, useState, useTransition } from 'react'
+import { useCallback, useEffect, useRef, useState, useTransition } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
+import { logSearch, logViewItemList } from '@/lib/analytics'
 import ProductsToolbar, {
   type PotterFilterOption,
 } from '@/components/products/ProductsToolbar'
 import ProductGrid from '@/components/products/ProductGrid'
+import PaginationBar from '@/components/ui/PaginationBar'
 import IntentLink from '@/components/ui/IntentLink'
 import { PendingSurface } from '@/components/navigation/pendingUi'
 import { fetchProductListFromApi } from '@/lib/catalog/fetchProductList'
@@ -38,6 +40,23 @@ export default function ProductsCatalog({
   const [isPending, startTransition] = useTransition()
   const [data, setData] = useState<ProductListResult>(initialData)
   const [error, setError] = useState<string | null>(null)
+  const lastTrackedListKey = useRef<string>('')
+
+  useEffect(() => {
+    if (data.products.length === 0) return
+    const listKey = `${data.pagination.page}:${data.products.map((p) => p.id).join(',')}`
+    if (lastTrackedListKey.current === listKey) return
+    lastTrackedListKey.current = listKey
+    logViewItemList(
+      'products_catalog',
+      data.products.map((p) => ({
+        id: p.id,
+        title: p.title[locale],
+        price: p.price,
+        category: p.category,
+      }))
+    )
+  }, [data.products, data.pagination.page, locale])
 
   const load = useCallback(
     async (page: number, limit: number, filters: Partial<ProductFilters>) => {
@@ -153,6 +172,9 @@ export default function ProductsCatalog({
         <ProductsToolbar
           value={filters}
           onSearch={(next) => {
+            if (next.q && next.q !== filters.q) {
+              logSearch(next.q)
+            }
             pushQuery(1, pagination.limit, next)
           }}
           categories={[...PRODUCT_CATEGORIES]}
@@ -212,6 +234,32 @@ export default function ProductsCatalog({
                   products={data.products}
                   locale={locale}
                   variant="compact"
+                />
+              )}
+              {data.products.length > 0 && (
+                <PaginationBar
+                  page={pagination.page}
+                  totalPages={pagination.totalPages}
+                  total={pagination.total}
+                  limit={pagination.limit}
+                  onChangePage={(pageNum) => {
+                    pushQuery(pageNum, pagination.limit, filters)
+                    window.scrollTo({ top: 0, behavior: 'smooth' })
+                  }}
+                  prevLabel={t('products.toolbar.pagination.prev')}
+                  nextLabel={t('products.toolbar.pagination.next')}
+                  showingLabel={
+                    typeof pagination.total === 'number' && pagination.total > 0
+                      ? t('products.toolbar.pagination.showing', {
+                          start: (pagination.page - 1) * pagination.limit + 1,
+                          end: Math.min(
+                            pagination.page * pagination.limit,
+                            pagination.total
+                          ),
+                          total: pagination.total,
+                        })
+                      : undefined
+                  }
                 />
               )}
             </PendingSurface>

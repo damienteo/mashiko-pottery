@@ -203,6 +203,7 @@ export default async function ProductPage({
         id={product.id}
         title={product.title[typedLocale]}
         price={product.price}
+        category={product.category}
       />
       <ProductDetails
         product={product}
