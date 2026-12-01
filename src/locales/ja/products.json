@@ -1,5 +1,8 @@
 {
+  "eyebrow": "益子焼コレクション",
   "title": "商品",
+  "subtitle": "栃木県益子町の独立した窯元が焼き上げた、手仕事の一点ものコレクション。",
+  "totalPieces": "全{count}点",
   "empty": "商品が見つかりません。",
   "fetchError": "商品の取得に失敗しました",
   "categories": {
