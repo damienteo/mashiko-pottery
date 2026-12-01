@@ -11,6 +11,8 @@ describe('public products catalog', () => {
     expect(catalog).toMatch(/variant="compact"/)
     expect(catalog).toMatch(/showStyle=\{false\}/)
     expect(catalog).toMatch(/showActive=\{false\}/)
+    expect(catalog).toMatch(/products\.eyebrow/)
+    expect(catalog).toMatch(/products\.totalPieces/)
     expect(page).toMatch(/variant="compact"/)
     expect(page).toMatch(/namespace: 'meta.products'/)
     expect(page).toMatch(/openGraph:/)

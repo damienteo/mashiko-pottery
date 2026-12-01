@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import ProductsToolbar from '@/components/products/ProductsToolbar'
 import ProductGrid from '@/components/products/ProductGrid'
+import IntentLink from '@/components/ui/IntentLink'
 import { PendingSurface } from '@/components/navigation/pendingUi'
 import { fetchProductListFromApi } from '@/lib/catalog/fetchProductList'
 import {
@@ -108,11 +109,42 @@ export default function ProductsCatalog({
   const showServerGrid = data === initialData
 
   return (
-    <section className="py-12 bg-[#faf7f2] dark:bg-[#161412]">
+    <section className="py-10 sm:py-12 bg-[#faf7f2] dark:bg-[#161412]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="text-3xl sm:text-4xl font-serif font-semibold text-center text-stone-900 dark:text-stone-100 mb-8">
-          {t('products.title')}
-        </h1>
+        <nav
+          aria-label={t('product.breadcrumb')}
+          className="mb-5 text-xs sm:text-sm text-stone-500 dark:text-stone-400 flex items-center gap-1.5"
+        >
+          <IntentLink
+            href={`/${locale}`}
+            className="hover:text-stone-800 dark:hover:text-stone-200 transition-colors"
+          >
+            {t('product.home')}
+          </IntentLink>
+          <span aria-hidden="true">/</span>
+          <span className="text-stone-900 dark:text-stone-100 font-medium">
+            {t('products.title')}
+          </span>
+        </nav>
+
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8 pb-6 border-b border-stone-200 dark:border-stone-800">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9A4D2A] dark:text-[#d47b52] mb-2">
+              {t('products.eyebrow')}
+            </p>
+            <h1 className="text-3xl sm:text-4xl font-serif font-semibold text-stone-900 dark:text-stone-100 leading-tight">
+              {t('products.title')}
+            </h1>
+            <p className="mt-2 text-sm sm:text-base text-stone-600 dark:text-stone-400">
+              {t('products.subtitle')}
+            </p>
+          </div>
+          {typeof pagination.total === 'number' && (
+            <span className="inline-flex items-center self-start sm:self-auto rounded-full bg-white dark:bg-[#1b1815] border border-stone-200 dark:border-stone-800 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-300 tabular-nums shrink-0">
+              {t('products.totalPieces', { count: pagination.total })}
+            </span>
+          )}
+        </div>
 
         <ProductsToolbar
           value={filters}
@@ -136,18 +168,38 @@ export default function ProductsCatalog({
 
         <div className="mt-8">
           {error ? (
-            <p className="text-center text-red-600 dark:text-red-400">
-              {error}
-            </p>
+            <div className="rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50/60 dark:bg-red-950/30 p-8 text-center text-red-700 dark:text-red-300">
+              <p>{error}</p>
+              <button
+                type="button"
+                className="mt-4 rounded-md bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 px-4 py-2 text-sm font-medium"
+                onClick={() =>
+                  pushQuery(pagination.page || 1, pagination.limit, filters)
+                }
+              >
+                {t('product.list.retry')}
+              </button>
+            </div>
           ) : (
             <PendingSurface
               isPending={isPending}
               loadingLabel={t('common.loading')}
             >
               {data.products.length === 0 ? (
-                <p className="text-center text-gray-500 dark:text-stone-400">
-                  {t('products.empty')}
-                </p>
+                <div className="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#1b1815] p-12 text-center">
+                  <p className="text-stone-600 dark:text-stone-400">
+                    {t('products.empty')}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      pushQuery(1, pagination.limit, emptyProductFilters())
+                    }
+                    className="mt-4 rounded-md border border-stone-300 dark:border-stone-700 px-4 py-2 text-sm font-medium text-stone-800 dark:text-stone-200 hover:border-stone-900 dark:hover:border-stone-400 transition-colors"
+                  >
+                    {t('products.toolbar.clear')}
+                  </button>
+                </div>
               ) : showServerGrid ? (
                 serverGrid
               ) : (
