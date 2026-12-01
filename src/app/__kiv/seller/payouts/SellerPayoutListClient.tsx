@@ -3,7 +3,8 @@
 
 import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import { useSelector } from 'react-redux'
+import { useAppDispatch } from '@/store/hooks'
 import {
   fetchSellerPayoutList,
   selectSellerPayoutList,
@@ -16,9 +17,9 @@ import EditablePayoutRow from './EditablePayoutRow'
 export default function SellerPayoutListClient() {
   const t = useTranslations('seller.payouts')
   const dispatch = useAppDispatch()
-  const payouts = useAppSelector(selectSellerPayoutList)
-  const isLoading = useAppSelector(selectSellerPayoutListLoading)
-  const error = useAppSelector(selectSellerPayoutListError)
+  const payouts = useSelector(selectSellerPayoutList)
+  const isLoading = useSelector(selectSellerPayoutListLoading)
+  const error = useSelector(selectSellerPayoutListError)
 
   // Editing state
   const [editingId, setEditingId] = useState<string | null>(null)

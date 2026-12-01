@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit'
-import type { RootState } from './store'
+type RootState = { settings: SettingsState }
 
 export interface Settings {
   theme: 'light' | 'dark'

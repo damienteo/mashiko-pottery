@@ -3,7 +3,8 @@
 import { useParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
-import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import { useSelector } from 'react-redux'
+import { useAppDispatch } from '@/store/hooks'
 import {
   fetchOrderDetails,
   selectOrderDetails,
@@ -23,10 +24,10 @@ export default function AdminOrderDetailPage() {
   const t = useTranslations('admin.pages.orders')
   const dispatch = useAppDispatch()
 
-  const order = useAppSelector(selectOrderDetails)
-  const isLoading = useAppSelector(selectOrderDetailsIsLoading)
-  const error = useAppSelector(selectOrderDetailsError)
-  const isSuccess = useAppSelector(selectOrderDetailsSuccess)
+  const order = useSelector(selectOrderDetails)
+  const isLoading = useSelector(selectOrderDetailsIsLoading)
+  const error = useSelector(selectOrderDetailsError)
+  const isSuccess = useSelector(selectOrderDetailsSuccess)
 
   const [editing, setEditing] = useState(false)
   const [status, setStatus] = useState<OrderStatus>('Processing')

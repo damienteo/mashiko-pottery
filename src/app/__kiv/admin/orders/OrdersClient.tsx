@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
 import Link from 'next/link'
-import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import { useSelector } from 'react-redux'
+import { useAppDispatch } from '@/store/hooks'
 import {
   fetchOrdersList,
   selectAllOrders,
@@ -20,9 +21,9 @@ export default function OrdersClient() {
   const t = useTranslations('admin.pages.orders')
   const locale = useLocale()
   const dispatch = useAppDispatch()
-  const orders = useAppSelector(selectAllOrders)
-  const isLoading = useAppSelector(selectOrdersListIsLoading)
-  const error = useAppSelector(selectOrdersListError)
+  const orders = useSelector(selectAllOrders)
+  const isLoading = useSelector(selectOrdersListIsLoading)
+  const error = useSelector(selectOrdersListError)
   // Inline edit state
   const [editingId, setEditingId] = useState<string | null>(null)
   const [editStatus, setEditStatus] = useState<OrderStatus>('Processing')

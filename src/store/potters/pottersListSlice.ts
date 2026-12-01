@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
-import type { RootState } from '../store'
+type RootState = { pottersList: PottersListState }
 import type { Potter } from '@/types/potter'
 
 import { fetchPottersList } from '../thunks/fetchPottersList'

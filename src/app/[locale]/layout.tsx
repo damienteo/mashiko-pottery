@@ -7,6 +7,7 @@ import {
 } from 'next-intl/server'
 import { NextIntlClientProvider, hasLocale } from 'next-intl'
 import { routing } from '@/i18n/routing'
+import { buildLocaleAlternates, getBaseUrl } from '@/lib/seo/alternates'
 import { notFound } from 'next/navigation'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import dynamic from 'next/dynamic'
@@ -56,21 +57,13 @@ export async function generateMetadata({
     locale,
     namespace: 'meta.home',
   })
-  const baseUrl = (
-    process.env.NEXT_PUBLIC_BASE_URL || 'https://mashiko-pottery.com'
-  ).replace(/\/+$/, '')
-  const languages = Object.fromEntries(
-    routing.locales.map((loc) => [loc, `${baseUrl}/${loc}`])
-  )
+  const baseUrl = getBaseUrl()
 
   return {
     metadataBase: new URL(baseUrl),
     title: t('title'),
     description: t('description'),
-    alternates: {
-      canonical: `${baseUrl}/${locale}`,
-      languages,
-    },
+    alternates: buildLocaleAlternates(locale),
     openGraph: {
       title: t('title'),
       description: t('description'),

@@ -1,6 +1,6 @@
 import type { Potter } from '@/types/potter'
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit'
-import type { RootState } from '../store'
+type RootState = { potterDetails: PotterDetailsState }
 
 // Async thunk: fetch a single potter by ID
 export const fetchPotterDetails = createAsyncThunk<Potter, string>(
