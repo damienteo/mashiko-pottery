@@ -169,11 +169,18 @@ export default async function PotterPage({
           />
         </div>
         <div className="flex flex-col justify-center">
-          {isNonEmptyText(styleText) ? (
-            <span className="inline-block self-start rounded-full bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1 text-xs font-medium text-stone-700 dark:text-stone-300 mb-3">
-              {styleText.trim()}
-            </span>
-          ) : null}
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            {isNonEmptyText(styleText) ? (
+              <span className="inline-block rounded-full bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1 text-xs font-medium text-stone-700 dark:text-stone-300">
+                {styleText.trim()}
+              </span>
+            ) : null}
+            {potter.active === false ? (
+              <span className="inline-block rounded-full bg-amber-100/80 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/60 px-3 py-1 text-xs font-medium text-amber-900 dark:text-amber-300">
+                {t('inactiveStudio')}
+              </span>
+            ) : null}
+          </div>
           <h1 className="text-3xl sm:text-4xl font-serif font-semibold text-stone-900 dark:text-stone-100 mb-4">
             {potter.name[typedLocale]}
           </h1>

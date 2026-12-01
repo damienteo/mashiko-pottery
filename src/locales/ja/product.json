@@ -3,6 +3,8 @@
   "unitG": "g",
   "dimensions": "寸法",
   "weight": "重さ",
+  "leadTime": "発送目安",
+  "leadTimeValue": "{days}営業日以内に発送",
   "category": "カテゴリー",
   "tags": "タグ",
   "aboutPotter": "陶芸家について",

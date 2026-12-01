@@ -59,8 +59,12 @@ export default async function ProductDetails({
     typeof product.weight === 'number'
       ? `${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(product.weight)} ${t('unitG')}`
       : null
+  const leadTimeStr =
+    typeof product.leadTimeDays === 'number' && product.leadTimeDays > 0
+      ? t('leadTimeValue', { days: product.leadTimeDays })
+      : null
 
-  const hasSpecs = Boolean(dimensionsStr || weightStr)
+  const hasSpecs = Boolean(dimensionsStr || weightStr || leadTimeStr)
   const hasMetadata = Boolean(
     product.category || (product.tags && product.tags.length > 0)
   )
@@ -225,7 +229,6 @@ export default async function ProductDetails({
           <p className="mb-6 text-stone-700 dark:text-stone-300 text-sm sm:text-base text-left leading-relaxed">
             {product.description[locale]}
           </p>
-
           {(hasSpecs || hasMetadata) && (
             <div className="border-t border-stone-200 dark:border-stone-800 pt-5 mb-2">
               <p className="text-xs font-semibold uppercase tracking-widest text-stone-500 dark:text-stone-400 mb-2">
@@ -255,6 +258,16 @@ export default async function ProductDetails({
                         </dt>
                         <dd className="font-medium tabular-nums text-right">
                           {weightStr}
+                        </dd>
+                      </div>
+                    )}
+                    {leadTimeStr && (
+                      <div className="py-2.5 flex justify-between gap-4">
+                        <dt className="text-stone-500 dark:text-stone-400">
+                          {t('leadTime')}
+                        </dt>
+                        <dd className="font-medium text-right">
+                          {leadTimeStr}
                         </dd>
                       </div>
                     )}

@@ -6,6 +6,7 @@ import type { Potter } from '@/types/potter'
 import { isProductionBuild, withCatalogGuard } from './guard'
 import { whereJsonLocaleContains } from './jsonLocale'
 import { serializePotter, serializeProduct } from './serialize'
+import { selectFeaturedPotters } from './featuredSelection'
 
 export type PotterListQuery = {
   page?: number
@@ -74,7 +75,14 @@ export async function listPotters(
       skip,
       take: limit,
       orderBy: { createdAt: 'desc' },
-      include: query.includeProducts === false ? undefined : { products: true },
+      include: {
+        ...(query.includeProducts === false ? {} : { products: true }),
+        _count: {
+          select: {
+            products: { where: { isDraft: false, stock: { gt: 0 } } },
+          },
+        },
+      },
     }),
     prisma.potter.count({ where: whereClause }),
   ])
@@ -82,11 +90,14 @@ export async function listPotters(
   return {
     potters: rows.map((row) => {
       const potter = serializePotter(row)
+      const count = (row as { _count?: { products?: number } })._count?.products
+      const base =
+        typeof count === 'number' ? { ...potter, inStockCount: count } : potter
       const productRows = (row as { products?: Record<string, unknown>[] })
         .products
-      if (!productRows) return potter
+      if (!productRows) return base
       return {
-        ...potter,
+        ...base,
         products: productRows.map((product) => serializeProduct(product)),
       } as Potter
     }),
@@ -148,5 +159,37 @@ export const getCachedPotterList = unstable_cache(
 export const getCachedPotterById = unstable_cache(
   async (id: number) => getPotterById(id),
   ['public-potter-by-id'],
+  { revalidate: 60 }
+)
+
+export async function listFeaturedPotters(limit = 3): Promise<Potter[]> {
+  const rows = await prisma.potter.findMany({
+    where: {
+      active: true,
+      isDraft: false,
+      products: { some: { isDraft: false, stock: { gt: 0 } } },
+    },
+    include: {
+      _count: {
+        select: {
+          products: { where: { isDraft: false, stock: { gt: 0 } } },
+        },
+      },
+    },
+    orderBy: { createdAt: 'desc' },
+    take: 15,
+  })
+  return selectFeaturedPotters(
+    rows.map((row) => ({
+      ...serializePotter(row),
+      inStockCount: row._count.products,
+    })),
+    limit
+  )
+}
+
+export const getCachedFeaturedPotters = unstable_cache(
+  async (limit = 3) => listFeaturedPotters(limit),
+  ['public-featured-potters'],
   { revalidate: 60 }
 )

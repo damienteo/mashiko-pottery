@@ -8,6 +8,8 @@
   },
   "style": "Style",
   "active": "Active",
+  "availableWorks": "{count} works available",
+  "inactiveStudio": "Studio currently inactive",
   "yes": "Yes",
   "no": "No",
   "createdAt": "Created At",

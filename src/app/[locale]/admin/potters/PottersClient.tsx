@@ -110,16 +110,16 @@ export default function PottersClient() {
   }
 
   return (
-    <div className="p-4 sm:p-8 space-y-6 max-w-7xl mx-auto bg-gray-50 dark:bg-[#201d1a] border-l-4 border-yellow-500">
-      <h1 className="text-2xl font-bold text-yellow-700 dark:text-yellow-400 flex items-center space-x-2">
+    <div className="p-5 sm:p-8 space-y-6 max-w-7xl mx-auto rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#201d1a] shadow-xs">
+      <h1 className="text-2xl font-serif font-semibold text-stone-900 dark:text-stone-100 flex items-center gap-2.5">
         <span>{t('title')}</span>
-        <span className="inline-block px-2 py-0.5 text-xs font-semibold bg-yellow-200 dark:bg-yellow-900/60 text-yellow-800 dark:text-yellow-200 rounded">
+        <span className="inline-block px-2.5 py-0.5 text-xs font-medium rounded-full bg-amber-100/80 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/60 text-amber-900 dark:text-amber-300">
           Admin
         </span>
       </h1>
-      <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-gray-200 dark:divide-stone-800">
-          <thead className="bg-gray-50 dark:bg-[#1a1714]">
+      <div className="overflow-x-auto rounded-lg border border-stone-200 dark:border-stone-800">
+        <table className="min-w-full divide-y divide-stone-200 dark:divide-stone-800">
+          <thead className="bg-stone-50 dark:bg-[#1a1714]">
             <tr>
               <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-stone-400 uppercase">
                 {t('image')}
