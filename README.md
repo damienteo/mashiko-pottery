@@ -112,6 +112,9 @@ STRIPE_SECRET_KEY=
 STRIPE_WEBHOOK_SECRET=
 PAYPAL_CLIENT_ID=
 PAYPAL_SECRET=
+
+# Optional Analytics (GA4 Measurement ID)
+NEXT_PUBLIC_GA_ID=
 ```
 
 > `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are intentionally public client keys; table access from browser clients is enforced by Supabase PostgreSQL Row Level Security.
