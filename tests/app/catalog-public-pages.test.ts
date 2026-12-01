@@ -33,6 +33,7 @@ describe('potter works catalog', () => {
     expect(catalog).toMatch(/showStyle=\{false\}/)
     expect(catalog).toMatch(/showActive=\{false\}/)
     expect(catalog).toMatch(/worksBy/)
+    expect(catalog).toMatch(/allPottersLink/)
     expect(catalog).toMatch(/tProduct\('list.retry'\)/)
     expect(catalog).not.toMatch(/>Retry</)
     expect(page).toMatch(/variant="compact"/)
@@ -41,6 +42,8 @@ describe('potter works catalog', () => {
     expect(page).toMatch(/localizedText\(potter\.style/)
     expect(page).toMatch(/potter\.active === false/)
     expect(page).toMatch(/inactiveStudio/)
+    expect(page).toMatch(/studioEyebrow/)
+    expect(page).toMatch(/locationLabel/)
   })
 })
 
