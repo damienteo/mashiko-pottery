@@ -10,29 +10,29 @@ datasource db {
 // id must match UUID provided by Supabase
 // Password is handled by Supabase Auth, so we don't store it in Prisma.
 model User {
-  id           String         @id @default(dbgenerated()) @db.Uuid
-  email        String         @unique
-  role         Role           @default(CUSTOMER)
-  createdAt    DateTime       @default(now())
+  id            String    @id @default(dbgenerated()) @db.Uuid
+  email         String    @unique
+  role          Role      @default(CUSTOMER)
+  createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
   lastLoginAt   DateTime?
   isActive      Boolean   @default(true)
   emailVerified Boolean   @default(false)
 
   // Additional registration fields
-  firstName      String
-  lastName       String
-  firstNameKana  String
-  lastNameKana   String
-  phone          String
-  gender         String   @default("none")
-  birthYear      Int
-  birthMonth     Int
-  birthDay       Int
-  zip            String
-  pref           String
-  city           String
-  street         String
+  firstName     String
+  lastName      String
+  firstNameKana String
+  lastNameKana  String
+  phone         String
+  gender        String @default("none")
+  birthYear     Int
+  birthMonth    Int
+  birthDay      Int
+  zip           String
+  pref          String
+  city          String
+  street        String
 
   Address      Address[]
   AuditLog     AuditLog[]
@@ -50,7 +50,7 @@ model User {
 
 model Potter {
   id        Int       @id @default(autoincrement())
-  userId    String?      @unique @db.Uuid
+  userId    String?   @unique @db.Uuid
   name      Json?
   bio       Json?
   style     Json?
@@ -63,34 +63,39 @@ model Potter {
   user      User?     @relation(fields: [userId], references: [id])
   products  Product[]
   isDraft   Boolean   @default(false)
+
+  @@index([active, isDraft, createdAt(sort: Desc)])
 }
 
 model Product {
-  id          Int         @id @default(autoincrement())
-  potterId    Int
-  title       Json?
-  description Json?
-  price       Float?
-  stock       Int?
-  weight      Float?  
-  lengthCm      Float?
-  widthCm       Float?
-  heightCm      Float?
-  leadTimeDays  Int?
-  photos      String[]
-  mainImage   String?
-  tags          String[]   @default([])
-  category    String?
-  createdAt   DateTime    @default(now())
-  updatedAt   DateTime    @updatedAt
-  CartItem    CartItem[]
-  Favorite    Favorite[]
-  orderItems  OrderItem[]
-  potter      Potter      @relation(fields: [potterId], references: [id])
-  Review      Review[]
-  isDraft     Boolean    @default(false)
+  id           Int         @id @default(autoincrement())
+  potterId     Int
+  title        Json?
+  description  Json?
+  price        Float?
+  stock        Int?
+  weight       Float?
+  lengthCm     Float?
+  widthCm      Float?
+  heightCm     Float?
+  leadTimeDays Int?
+  photos       String[]
+  mainImage    String?
+  tags         String[]    @default([])
+  category     String?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  CartItem     CartItem[]
+  Favorite     Favorite[]
+  orderItems   OrderItem[]
+  potter       Potter      @relation(fields: [potterId], references: [id])
+  Review       Review[]
+  isDraft      Boolean     @default(false)
 
   @@index([potterId])
+  @@index([isDraft, createdAt(sort: Desc)])
+  @@index([isDraft, category, createdAt(sort: Desc)])
+  @@index([isDraft, price])
 }
 
 model Order {
@@ -157,12 +162,12 @@ model CartItem {
 }
 
 model UserSettings {
-  id            Int     @id @default(autoincrement())
-  userId        String     @unique @db.Uuid
-  preferredLang String  @default("en")
-  receiveEmails Boolean @default(true)
-  receiveSMS    Boolean @default(false)
-  user          User    @relation(fields: [userId], references: [id])
+  id             Int     @id @default(autoincrement())
+  userId         String  @unique @db.Uuid
+  preferredLang  String  @default("en")
+  receiveEmails  Boolean @default(true)
+  receiveSMS     Boolean @default(false)
+  user           User    @relation(fields: [userId], references: [id])
   timezone       String?
   referralCode   String?
   onboardingStep Int     @default(0)
@@ -231,7 +236,7 @@ model Session {
 
 model AuditLog {
   id        Int      @id @default(autoincrement())
-  actorId   String?   @db.Uuid
+  actorId   String?  @db.Uuid
   action    String
   metadata  Json
   createdAt DateTime @default(now())
@@ -285,11 +290,12 @@ model Review {
 
   @@index([productId])
   @@index([reviewerId])
+  @@index([productId, isDraft, createdAt(sort: Desc)])
 }
 
 model Inquiry {
   id        Int      @id @default(autoincrement())
-  userId    String?   @db.Uuid
+  userId    String?  @db.Uuid
   email     String
   subject   String
   message   String
@@ -304,7 +310,7 @@ model Inquiry {
 
 model Address {
   id        Int      @id @default(autoincrement())
-  userId    String    @db.Uuid
+  userId    String   @db.Uuid
   label     String
   line1     String
   line2     String?
@@ -335,7 +341,7 @@ model RefundTransaction {
 
 model Favorite {
   id        Int      @id @default(autoincrement())
-  userId    String    @db.Uuid
+  userId    String   @db.Uuid
   productId Int
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -344,6 +350,7 @@ model Favorite {
 
   @@index([productId])
   @@index([userId])
+  @@index([userId, productId])
 }
 
 enum PayoutStatus {

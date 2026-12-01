@@ -19,6 +19,20 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async headers() {
+    const immutable = [
+      {
+        key: 'Cache-Control',
+        value: 'public, max-age=31536000, immutable',
+      },
+    ]
+    return [
+      { source: '/icons/:path*', headers: immutable },
+      { source: '/home/:path*', headers: immutable },
+      { source: '/images/:path*', headers: immutable },
+      { source: '/pottery/:path*', headers: immutable },
+    ]
+  },
 }
 
 // ✅ Log APP_ENV during build

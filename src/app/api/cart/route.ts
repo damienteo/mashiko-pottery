@@ -53,7 +53,12 @@ export async function GET(req: NextRequest) {
     const user = await requireAuthUser()
     const locale = parseCartLocale(req.nextUrl.searchParams.get('locale'))
     const items = await fetchSerializedCart(user.id, locale)
-    return NextResponse.json(items, { status: 200 })
+    return NextResponse.json(items, {
+      status: 200,
+      headers: {
+        'Cache-Control': 'private, no-store',
+      },
+    })
   } catch (err) {
     return handleApiError(err, 'Failed to fetch cart', 'Error fetching cart:')
   }
@@ -105,7 +110,12 @@ export async function POST(req: NextRequest) {
     }
 
     const items = await fetchSerializedCart(user.id, locale)
-    return NextResponse.json(items, { status: 200 })
+    return NextResponse.json(items, {
+      status: 200,
+      headers: {
+        'Cache-Control': 'private, no-store',
+      },
+    })
   } catch (err) {
     return handleApiError(err, 'Failed to update cart', 'Error adding to cart:')
   }
@@ -166,7 +176,12 @@ export async function PATCH(req: NextRequest) {
     }
 
     const items = await fetchSerializedCart(user.id, locale)
-    return NextResponse.json(items, { status: 200 })
+    return NextResponse.json(items, {
+      status: 200,
+      headers: {
+        'Cache-Control': 'private, no-store',
+      },
+    })
   } catch (err) {
     return handleApiError(
       err,
@@ -188,7 +203,12 @@ export async function DELETE(req: NextRequest) {
         where: { userId: user.id, productId },
       })
       const items = await fetchSerializedCart(user.id, locale)
-      return NextResponse.json(items, { status: 200 })
+      return NextResponse.json(items, {
+        status: 200,
+        headers: {
+          'Cache-Control': 'private, no-store',
+        },
+      })
     }
 
     await prisma.cartItem.deleteMany({
