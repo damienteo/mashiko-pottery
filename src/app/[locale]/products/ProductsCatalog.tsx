@@ -4,7 +4,9 @@ import { useCallback, useEffect, useRef, useState, useTransition } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { logSearch, logViewItemList } from '@/lib/analytics'
-import ProductsToolbar from '@/components/products/ProductsToolbar'
+import ProductsToolbar, {
+  type PotterFilterOption,
+} from '@/components/products/ProductsToolbar'
 import ProductGrid from '@/components/products/ProductGrid'
 import PaginationBar from '@/components/ui/PaginationBar'
 import IntentLink from '@/components/ui/IntentLink'
@@ -24,10 +26,12 @@ export default function ProductsCatalog({
   initialData,
   locale,
   serverGrid,
+  potters = [],
 }: {
   initialData: ProductListResult
   locale: Locale
   serverGrid: React.ReactNode
+  potters?: PotterFilterOption[]
 }) {
   const t = useTranslations()
   const fetchError = t('products.fetchError')
@@ -174,6 +178,7 @@ export default function ProductsCatalog({
             pushQuery(1, pagination.limit, next)
           }}
           categories={[...PRODUCT_CATEGORIES]}
+          potters={potters}
           showPotterId={false}
           showStyle={false}
           showActive={false}

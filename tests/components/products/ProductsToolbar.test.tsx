@@ -105,8 +105,9 @@ describe('ProductsToolbar', () => {
 
     expect(screen.queryByLabelText('style.label')).not.toBeInTheDocument()
     expect(screen.queryByLabelText('active.label')).not.toBeInTheDocument()
-    expect(screen.getByLabelText('category.label')).toBeInTheDocument()
-    expect(screen.getByRole('option', { name: 'vase' })).toHaveValue('vase')
+    expect(screen.queryByLabelText('category.label')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'vase' })).toBeInTheDocument()
+    expect(screen.getByLabelText('sort.label')).toBeInTheDocument()
   })
 
   it('keeps style and active controls when shown (admin)', () => {

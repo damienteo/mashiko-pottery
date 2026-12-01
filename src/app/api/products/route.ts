@@ -51,6 +51,13 @@ export async function GET(req: NextRequest) {
 
     const potterIdRaw = searchParams.get('potterId') || ''
     const potterId = parseInt(potterIdRaw, 10)
+    const sortParam = searchParams.get('sort')
+    const sort =
+      sortParam === 'price_asc' ||
+      sortParam === 'price_desc' ||
+      sortParam === 'newest'
+        ? sortParam
+        : null
 
     const result = await listProducts({
       page,
@@ -63,6 +70,7 @@ export async function GET(req: NextRequest) {
       priceMin: Number.isNaN(priceMin) ? null : priceMin,
       priceMax: Number.isNaN(priceMax) ? null : priceMax,
       potterId: Number.isNaN(potterId) ? null : potterId,
+      sort,
     })
 
     return NextResponse.json({
@@ -76,6 +84,7 @@ export async function GET(req: NextRequest) {
         priceMin: Number.isNaN(priceMin) ? null : priceMin,
         priceMax: Number.isNaN(priceMax) ? null : priceMax,
         potterId: Number.isNaN(potterId) ? null : potterId,
+        sort,
       },
       pagination: result.pagination,
     })

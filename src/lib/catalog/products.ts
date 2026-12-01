@@ -1,7 +1,11 @@
 import { unstable_cache } from 'next/cache'
 import { Prisma } from '@/generated/prisma/client'
 import { prisma } from '@/lib/prisma'
-import type { Pagination, ProductFilters } from '@/types/common'
+import type {
+  Pagination,
+  ProductFilters,
+  ProductSortOption,
+} from '@/types/common'
 import type { Product } from '@/types/product'
 import { isProductionBuild, withCatalogGuard } from './guard'
 import { whereJsonLocaleContains } from './jsonLocale'
@@ -19,6 +23,7 @@ export type ProductListQuery = {
   priceMin?: number | null
   priceMax?: number | null
   potterId?: number | null
+  sort?: ProductSortOption | null
 }
 
 export type ProductListResult = {
@@ -136,6 +141,7 @@ export function emptyProductList(query: ProductListQuery): ProductListResult {
       priceMin: query.priceMin ?? null,
       priceMax: query.priceMax ?? null,
       potterId: query.potterId ?? null,
+      sort: query.sort ?? null,
     },
     pagination: {
       page,
@@ -154,12 +160,19 @@ export async function listProducts(
   const skip = (page - 1) * limit
   const whereClause = buildWhere(query)
 
+  const orderBy: Prisma.ProductOrderByWithRelationInput =
+    query.sort === 'price_asc'
+      ? { price: 'asc' }
+      : query.sort === 'price_desc'
+        ? { price: 'desc' }
+        : { createdAt: 'desc' }
+
   const [rows, total] = await Promise.all([
     prisma.product.findMany({
       skip,
       take: limit,
       where: whereClause,
-      orderBy: { createdAt: 'desc' },
+      orderBy,
     }),
     prisma.product.count({ where: whereClause }),
   ])
@@ -185,6 +198,7 @@ export async function listProducts(
         typeof query.potterId === 'number' && !Number.isNaN(query.potterId)
           ? query.potterId
           : null,
+      sort: query.sort ?? null,
     },
     pagination: {
       page,

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
+import SmartImage from '@/components/ui/SmartImage'
 
 interface ValueItem {
   title: string
@@ -47,9 +48,30 @@ export default async function AboutPage({
         <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-stone-100 mb-4">
           {t('title')}
         </h1>
-        <p className="text-lg text-gray-600 dark:text-stone-400 leading-relaxed mb-12">
+        <p className="text-lg text-gray-600 dark:text-stone-400 leading-relaxed mb-10">
           {t('subtitle')}
         </p>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-12">
+          <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-800">
+            <SmartImage
+              src="/home/hero-banner.webp"
+              alt={t('title')}
+              fill
+              className="object-cover"
+              sizes="(min-width: 640px) 50vw, 100vw"
+            />
+          </div>
+          <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-800">
+            <SmartImage
+              src="/pottery/vase1.png"
+              alt={t('storyTitle')}
+              fill
+              className="object-cover"
+              sizes="(min-width: 640px) 50vw, 100vw"
+            />
+          </div>
+        </div>
 
         <div className="border-t border-gray-200 dark:border-stone-800 pt-10 mb-12">
           <h2 className="text-2xl font-bold text-gray-900 dark:text-stone-100 mb-4">

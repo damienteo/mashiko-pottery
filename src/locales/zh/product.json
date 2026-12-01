@@ -42,6 +42,23 @@
   "careHandWash": "请使用温和洗洁精手洗，避免使用研磨刷。",
   "careThermal": "请避免剧烈温差（如从冷冻直接放入烤箱或注入沸水）。",
   "careGlaze": "釉色与肌理的细微差异是手工炻器的自然印记。",
+  "favorites": {
+    "save": "加入心愿单",
+    "saved": "已收藏",
+    "loginRequired": "登录后即可将作品加入心愿单。"
+  },
+  "reviews": {
+    "title": "藏家评价",
+    "empty": "暂无评价，欢迎分享您对这件作品的感受。",
+    "ratingLabel": "评分",
+    "commentLabel": "评价内容",
+    "commentPlaceholder": "分享釉色、手感与工艺体验...",
+    "submit": "提交评价",
+    "submitting": "提交中...",
+    "submitted": "感谢您的评价！",
+    "loginPrompt": "登录后即可发表评价。",
+    "error": "提交评价失败，请重试。"
+  },
   "create": {
     "headline": "创建新商品",
     "submit": "创建商品",

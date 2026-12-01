@@ -13,6 +13,8 @@ import { isNonEmptyText } from '@/lib/catalog/trimAtBoundary'
 import { productCategoryLabel } from '@/constants/productCategories'
 import AddToCartControls from '@/components/products/AddToCartControls'
 import CareAccordion from '@/components/products/CareAccordion'
+import FavoriteButton from '@/components/products/FavoriteButton'
+import ProductReviews from '@/components/products/ProductReviews'
 
 const formatNum = (n: number, locale: Locale) =>
   new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(n)
@@ -173,13 +175,16 @@ export default async function ProductDetails({
             ) : null}
           </div>
 
-          <AddToCartControls
-            productId={product.id}
-            title={title}
-            price={product.price}
-            image={images[0] ?? ''}
-            stock={product.stock}
-          />
+          <div className="mb-4 flex flex-wrap items-center gap-3">
+            <AddToCartControls
+              productId={product.id}
+              title={title}
+              price={product.price}
+              image={images[0] ?? ''}
+              stock={product.stock}
+            />
+            <FavoriteButton productId={product.id} />
+          </div>
 
           {/* Buyer Assurance Box */}
           <div className="mb-6 rounded-lg border border-stone-200 dark:border-stone-800 bg-stone-50/80 dark:bg-[#201d1a] p-4 space-y-2.5 text-xs text-stone-700 dark:text-stone-300">
@@ -440,6 +445,7 @@ export default async function ProductDetails({
           )}
         </div>
       )}
+      <ProductReviews productId={product.id} />
     </>
   )
 }

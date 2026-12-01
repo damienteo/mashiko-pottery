@@ -45,6 +45,16 @@
       "label": "作家ID",
       "placeholder": "例：1"
     },
+    "potterSelect": {
+      "label": "窯元・陶芸家",
+      "all": "すべての窯元"
+    },
+    "sort": {
+      "label": "並び替え",
+      "newest": "新着順",
+      "priceAsc": "価格が安い順",
+      "priceDesc": "価格が高い順"
+    },
     "pagination": {
       "pageSize": "表示数",
       "prev": "前へ",
