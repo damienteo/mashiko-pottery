@@ -1,8 +1,9 @@
 'use client'
 
-import { useCallback, useEffect, useState, useTransition } from 'react'
+import { useCallback, useEffect, useRef, useState, useTransition } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
+import { logSearch, logViewItemList } from '@/lib/analytics'
 import ProductsToolbar from '@/components/products/ProductsToolbar'
 import ProductGrid from '@/components/products/ProductGrid'
 import IntentLink from '@/components/ui/IntentLink'
@@ -34,6 +35,23 @@ export default function ProductsCatalog({
   const [isPending, startTransition] = useTransition()
   const [data, setData] = useState<ProductListResult>(initialData)
   const [error, setError] = useState<string | null>(null)
+  const lastTrackedListKey = useRef<string>('')
+
+  useEffect(() => {
+    if (data.products.length === 0) return
+    const listKey = `${data.pagination.page}:${data.products.map((p) => p.id).join(',')}`
+    if (lastTrackedListKey.current === listKey) return
+    lastTrackedListKey.current = listKey
+    logViewItemList(
+      'products_catalog',
+      data.products.map((p) => ({
+        id: p.id,
+        title: p.title[locale],
+        price: p.price,
+        category: p.category,
+      }))
+    )
+  }, [data.products, data.pagination.page, locale])
 
   const load = useCallback(
     async (page: number, limit: number, filters: Partial<ProductFilters>) => {
@@ -149,6 +167,9 @@ export default function ProductsCatalog({
         <ProductsToolbar
           value={filters}
           onSearch={(next) => {
+            if (next.q && next.q !== filters.q) {
+              logSearch(next.q)
+            }
             pushQuery(1, pagination.limit, next)
           }}
           categories={[...PRODUCT_CATEGORIES]}
