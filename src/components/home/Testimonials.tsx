@@ -61,12 +61,20 @@ export default async function Testimonials() {
               className="flex flex-col justify-between rounded-lg border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-[#24201c] px-6 py-7 text-left"
             >
               <div>
-                <span
-                  aria-hidden="true"
-                  className="block font-serif text-3xl leading-none text-[#9A4D2A] dark:text-[#d47b52] mb-2"
-                >
-                  “
-                </span>
+                <div className="flex items-center justify-between mb-2">
+                  <span
+                    aria-hidden="true"
+                    className="block font-serif text-3xl leading-none text-[#9A4D2A] dark:text-[#d47b52]"
+                  >
+                    “
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="text-xs tracking-widest text-[#9A4D2A] dark:text-[#d47b52]"
+                  >
+                    ★★★★★
+                  </span>
+                </div>
                 <blockquote className="border-none pl-0 m-0 font-serif italic text-stone-700 dark:text-stone-300 leading-relaxed mb-4">
                   {item.quote[locale] ?? item.quote.en}
                 </blockquote>

@@ -1,5 +1,7 @@
 {
   "title": "Potter Spotlights",
+  "subtitle": "Independent studios keeping Mashiko's kiln heritage alive",
+  "viewAll": "Meet all potters",
   "loading": "Loading potters…",
   "error": "Failed to load potters.",
   "empty": "Potter profiles coming soon"
