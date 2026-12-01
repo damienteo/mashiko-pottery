@@ -11,6 +11,7 @@ import {
   formatShippingAddress,
   parseCheckoutBody,
 } from '@/lib/orders/checkoutValidation'
+import { revalidateCatalog } from '@/lib/catalog/revalidate'
 
 export async function GET() {
   try {
@@ -129,6 +130,12 @@ export async function POST(req: NextRequest) {
 
       return order
     })
+
+    if (payment.mode === 'live') {
+      for (const item of verifiedItems) {
+        revalidateCatalog({ productId: item.productId })
+      }
+    }
 
     return NextResponse.json(
       {

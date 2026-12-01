@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma'
 import { requireSellerPotter } from '@/lib/auth/apiAuth'
 import { handleApiError, parseJsonBody } from '@/lib/api/apiRoute'
 import { serializePotter } from '@/lib/catalog/serialize'
+import { revalidateCatalog } from '@/lib/catalog/revalidate'
 
 /**
  * GET /api/seller/profile
@@ -53,6 +54,8 @@ export async function PATCH(req: Request) {
       where: { id: potter.id },
       data,
     })
+
+    revalidateCatalog({ potterId: potter.id })
 
     return NextResponse.json(serializePotter(updated))
   } catch (err) {

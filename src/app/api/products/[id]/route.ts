@@ -8,6 +8,7 @@ import {
   parsePositiveIntId,
 } from '@/lib/api/apiRoute'
 import { getProductById } from '@/lib/catalog/products'
+import { revalidateCatalog } from '@/lib/catalog/revalidate'
 
 export async function GET(
   _req: Request,
@@ -44,6 +45,7 @@ export async function PATCH(
       where: { id: idNum },
       data: data,
     })
+    revalidateCatalog({ productId: idNum, potterId: updated.potterId })
     return NextResponse.json(updated)
   } catch (err) {
     return handleApiError(err, 'Update failed')
@@ -61,9 +63,10 @@ export async function DELETE(
     const user = await requireAuthUser()
     await authorizeSellerForProduct(user.id, idNum)
 
-    await prisma.product.delete({
+    const deleted = await prisma.product.delete({
       where: { id: idNum },
     })
+    revalidateCatalog({ productId: idNum, potterId: deleted.potterId })
     return new NextResponse(null, { status: 204 })
   } catch (err) {
     return handleApiError(err, 'Delete failed')

@@ -67,7 +67,7 @@ export function parseProductListSearchParams(
       priceMax: priceMaxParam ?? null,
       active: bool(searchParams.get('active')) ?? null,
       potterId: potterIdParam ?? null,
-      q: searchParams.get('q') || null,
+      q: searchParams.get('q') || searchParams.get('search') || null,
       locale: urlLocale,
     },
   }

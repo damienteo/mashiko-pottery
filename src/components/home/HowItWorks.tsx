@@ -32,14 +32,14 @@ export default async function HowItWorks() {
               <span className="text-xs font-semibold tracking-widest text-[#9A4D2A] dark:text-[#d47b52] mb-3 tabular-nums">
                 0{index + 1}
               </span>
-              <div className="w-14 h-14 mb-4 relative">
+              <div className="w-14 h-14 mb-4 flex items-center justify-center">
                 <Image
                   src={step.icon}
                   alt=""
                   aria-hidden="true"
-                  fill
-                  className="object-contain dark:invert dark:opacity-90"
-                  sizes="56px"
+                  width={56}
+                  height={56}
+                  className="w-14 h-14 object-contain dark:invert dark:opacity-90"
                 />
               </div>
               <h3 className="text-lg md:text-xl font-serif font-semibold text-stone-900 dark:text-stone-100 mb-2">

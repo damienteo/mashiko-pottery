@@ -78,7 +78,10 @@ export function serializeProduct(row: Record<string, unknown>): Product {
       : [],
     mainImage: typeof row.mainImage === 'string' ? row.mainImage : undefined,
     tags: Array.isArray(row.tags)
-      ? row.tags.filter((item): item is string => typeof item === 'string')
+      ? row.tags.filter(
+          (item): item is string =>
+            typeof item === 'string' && item.trim().toLowerCase() !== 'mock'
+        )
       : [],
     category: typeof row.category === 'string' ? row.category : undefined,
     createdAt: asIso(row.createdAt),
