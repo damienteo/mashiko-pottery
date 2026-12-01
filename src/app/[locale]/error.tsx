@@ -1,17 +1,23 @@
 'use client'
 
+import { useEffect } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import IntentLink from '@/components/ui/IntentLink'
 import Button from '@/components/ui/Button'
+import { reportClientError } from '@/lib/errors/reportError'
 
 interface ErrorPageProps {
   error: Error & { digest?: string }
   reset: () => void
 }
 
-export default function ErrorPage({ reset }: ErrorPageProps) {
+export default function ErrorPage({ error, reset }: ErrorPageProps) {
   const t = useTranslations('common.errorPage')
   const locale = useLocale()
+
+  useEffect(() => {
+    reportClientError(error, { digest: error.digest })
+  }, [error])
 
   return (
     <div className="max-w-xl mx-auto px-4 py-20 text-center">
