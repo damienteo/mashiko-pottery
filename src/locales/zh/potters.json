@@ -1,5 +1,10 @@
 {
+  "eyebrow": "益子手工作坊",
   "title": "陶艺家",
+  "subtitle": "传承益子陶土与窑火传统的独立陶艺家。",
+  "totalStudios": "{count} 家工作室",
+  "viewStudio": "查看工作室 →",
+  "browseProducts": "浏览全部作品 →",
   "spotlightTitle": "陶艺家聚焦",
   "exploreAll": "查看所有陶艺家",
   "loading": "加载中…",

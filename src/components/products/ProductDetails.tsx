@@ -64,18 +64,23 @@ export default async function ProductDetails({
       ? t('leadTimeValue', { days: product.leadTimeDays })
       : null
 
+  const hasSpecs = Boolean(dimensionsStr || weightStr || leadTimeStr)
+  const hasMetadata = Boolean(
+    product.category || (product.tags && product.tags.length > 0)
+  )
+
   return (
     <>
-      <div className="px-4 pt-6 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+      <div className="px-4 pt-6 sm:px-6 lg:px-8 max-w-6xl mx-auto">
         <nav
           aria-label={t('breadcrumb')}
-          className="text-sm text-gray-500 dark:text-stone-400"
+          className="text-xs sm:text-sm text-stone-500 dark:text-stone-400"
         >
           <ol className="flex flex-wrap items-center gap-1.5">
             <li>
               <IntentLink
                 href={`/${locale}`}
-                className="hover:text-gray-800 dark:hover:text-stone-200"
+                className="hover:text-stone-800 dark:hover:text-stone-200 transition-colors"
               >
                 {t('home')}
               </IntentLink>
@@ -84,7 +89,7 @@ export default async function ProductDetails({
             <li>
               <IntentLink
                 href={`/${locale}/products`}
-                className="hover:text-gray-800 dark:hover:text-stone-200"
+                className="hover:text-stone-800 dark:hover:text-stone-200 transition-colors"
               >
                 {t('products')}
               </IntentLink>
@@ -95,7 +100,7 @@ export default async function ProductDetails({
                 <li>
                   <IntentLink
                     href={`/${locale}/products?category=${encodeURIComponent(product.category)}`}
-                    className="hover:text-gray-800 dark:hover:text-stone-200"
+                    className="hover:text-stone-800 dark:hover:text-stone-200 transition-colors"
                   >
                     {productCategoryLabel(tCategory, product.category)}
                   </IntentLink>
@@ -105,7 +110,7 @@ export default async function ProductDetails({
             <li aria-hidden="true">/</li>
             <li
               aria-current="page"
-              className="text-gray-900 dark:text-stone-100 font-medium truncate"
+              className="text-stone-900 dark:text-stone-100 font-medium truncate"
             >
               {title}
             </li>
@@ -113,9 +118,9 @@ export default async function ProductDetails({
         </nav>
       </div>
 
-      <div className="px-4 pt-4 pb-6 sm:px-6 sm:pt-6 sm:pb-8 lg:px-8 lg:pt-8 lg:pb-10 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-start">
-        {/* Left column: images and thumbnails */}
-        <div>
+      <div className="px-4 pt-5 pb-10 sm:px-6 sm:pt-6 sm:pb-12 lg:px-8 lg:pt-8 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        {/* Left column: gallery */}
+        <div className="lg:col-span-7">
           <Gallery
             images={images}
             title={title}
@@ -123,30 +128,50 @@ export default async function ProductDetails({
           />
         </div>
 
-        {/* Right column: sticky purchase & spec panel */}
-        <div className="md:sticky md:top-24">
-          <h1 className="text-2xl sm:text-3xl font-serif font-semibold text-stone-900 dark:text-stone-100 mb-2">
+        {/* Right column: sticky purchase & details panel */}
+        <div className="lg:col-span-5 lg:sticky lg:top-24">
+          {potter && (
+            <div className="mb-2 flex flex-wrap items-center gap-2">
+              <IntentLink
+                href={`/${locale}/potters/${potter.id}`}
+                className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9A4D2A] dark:text-[#d47b52] hover:underline"
+              >
+                {t('byPotter', { name: potter.name[locale] })}
+              </IntentLink>
+              {isNonEmptyText(styleText) ? (
+                <span className="inline-block rounded-full bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-2.5 py-0.5 text-[11px] font-medium text-stone-600 dark:text-stone-300">
+                  {styleText.trim()}
+                </span>
+              ) : null}
+            </div>
+          )}
+
+          <h1 className="text-2xl sm:text-3xl font-serif font-semibold text-stone-900 dark:text-stone-100 leading-tight mb-2.5">
             {title}
           </h1>
-          <div className="text-xl font-semibold text-stone-900 dark:text-stone-100 tabular-nums mb-3">
-            {formatYen(product.price)}
-          </div>
-          {soldOut ? (
-            <p className="mb-4 inline-block rounded bg-stone-900 dark:bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-white dark:text-stone-900">
-              {t('soldOut')}
-            </p>
-          ) : typeof product.stock === 'number' && product.stock > 0 ? (
-            <div className="mb-4 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center rounded-full bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-2.5 py-0.5 text-xs font-medium text-stone-700 dark:text-stone-300 tabular-nums">
-                {t('inStock', { count: product.stock })}
+
+          <div className="flex flex-wrap items-center gap-3 mb-4">
+            <span className="text-2xl font-semibold text-stone-900 dark:text-stone-100 tabular-nums">
+              {formatYen(product.price)}
+            </span>
+            {soldOut ? (
+              <span className="inline-block rounded-full bg-stone-900 dark:bg-stone-100 px-3 py-0.5 text-xs font-medium text-white dark:text-stone-900">
+                {t('soldOut')}
               </span>
-              {product.stock === 1 && (
-                <span className="text-xs font-medium text-[#9A4D2A] dark:text-[#d47b52]">
-                  {t('oneOfAKind')}
+            ) : typeof product.stock === 'number' && product.stock > 0 ? (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center rounded-full bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-2.5 py-0.5 text-xs font-medium text-stone-700 dark:text-stone-300 tabular-nums">
+                  {t('inStock', { count: product.stock })}
                 </span>
-              )}
-            </div>
-          ) : null}
+                {product.stock === 1 && (
+                  <span className="text-xs font-medium text-[#9A4D2A] dark:text-[#d47b52]">
+                    {t('oneOfAKind')}
+                  </span>
+                )}
+              </div>
+            ) : null}
+          </div>
+
           <AddToCartControls
             productId={product.id}
             title={title}
@@ -154,85 +179,175 @@ export default async function ProductDetails({
             image={images[0] ?? ''}
             stock={product.stock}
           />
-          <p className="mb-5 text-xs text-stone-600 dark:text-stone-300 rounded-md border border-stone-200 dark:border-stone-800 bg-stone-100/80 dark:bg-[#201d1a] px-3.5 py-2.5">
-            {t('insuredPackagingNote')}
-          </p>
-          <p className="mb-6 text-stone-700 dark:text-stone-300 text-left leading-relaxed">
+
+          {/* Buyer Assurance Box */}
+          <div className="mb-6 rounded-lg border border-stone-200 dark:border-stone-800 bg-stone-50/80 dark:bg-[#201d1a] p-4 space-y-2.5 text-xs text-stone-700 dark:text-stone-300">
+            <div className="flex items-start gap-2.5">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={1.6}
+                className="w-4 h-4 mt-0.5 shrink-0 text-[#9A4D2A] dark:text-[#d47b52]"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 3.75c2.25 2.7 3.75 5.1 3.75 7.5a3.75 3.75 0 11-7.5 0c0-2.4 1.5-4.8 3.75-7.5zM6.75 18.75h10.5"
+                />
+              </svg>
+              <span>{t('handmadeInMashiko')}</span>
+            </div>
+            <div className="flex items-start gap-2.5">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={1.6}
+                className="w-4 h-4 mt-0.5 shrink-0 text-[#9A4D2A] dark:text-[#d47b52]"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 3l7.5 3v5.25c0 4.65-3.15 8.85-7.5 9.75-4.35-.9-7.5-5.1-7.5-9.75V6L12 3zm-2.25 9.75l1.5 1.5 3.75-3.75"
+                />
+              </svg>
+              <div>
+                <p>{t('shippingReturns')}</p>
+                <IntentLink
+                  href={`/${locale}/shipping`}
+                  className="inline-block mt-1 font-medium text-[#9A4D2A] dark:text-[#d47b52] hover:underline"
+                >
+                  {t('shippingPolicyLink')} →
+                </IntentLink>
+              </div>
+            </div>
+          </div>
+
+          <p className="mb-6 text-stone-700 dark:text-stone-300 text-sm sm:text-base text-left leading-relaxed">
             {product.description[locale]}
           </p>
-          {(dimensionsStr || weightStr || leadTimeStr) && (
-            <section aria-labelledby="specs-heading">
-              <h2 id="specs-heading" className="sr-only">
-                {t('specs')}
-              </h2>
-              <dl className="divide-y divide-stone-200 dark:divide-stone-800 border-t border-stone-200 dark:border-stone-800 text-sm text-stone-700 dark:text-stone-300">
-                {dimensionsStr && (
-                  <div className="py-2.5 flex justify-between gap-4">
-                    <dt className="text-stone-500 dark:text-stone-400">
-                      {t('dimensions')}
-                    </dt>
-                    <dd className="font-medium tabular-nums text-right">
-                      {dimensionsStr}
-                    </dd>
-                  </div>
-                )}
-                {weightStr && (
-                  <div className="py-2.5 flex justify-between gap-4">
-                    <dt className="text-stone-500 dark:text-stone-400">
-                      {t('weight')}
-                    </dt>
-                    <dd className="font-medium tabular-nums text-right">
-                      {weightStr}
-                    </dd>
-                  </div>
-                )}
-                {leadTimeStr && (
-                  <div className="py-2.5 flex justify-between gap-4">
-                    <dt className="text-stone-500 dark:text-stone-400">
-                      {t('leadTime')}
-                    </dt>
-                    <dd className="font-medium text-right">{leadTimeStr}</dd>
-                  </div>
-                )}
-              </dl>
-            </section>
+          {(hasSpecs || hasMetadata) && (
+            <div className="border-t border-stone-200 dark:border-stone-800 pt-5 mb-2">
+              <p className="text-xs font-semibold uppercase tracking-widest text-stone-500 dark:text-stone-400 mb-2">
+                {t('specsAndDetails')}
+              </p>
+
+              {hasSpecs && (
+                <section aria-labelledby="specs-heading">
+                  <h2 id="specs-heading" className="sr-only">
+                    {t('specs')}
+                  </h2>
+                  <dl className="divide-y divide-stone-200 dark:divide-stone-800 text-sm text-stone-700 dark:text-stone-300">
+                    {dimensionsStr && (
+                      <div className="py-2.5 flex justify-between gap-4">
+                        <dt className="text-stone-500 dark:text-stone-400">
+                          {t('dimensions')}
+                        </dt>
+                        <dd className="font-medium tabular-nums text-right">
+                          {dimensionsStr}
+                        </dd>
+                      </div>
+                    )}
+                    {weightStr && (
+                      <div className="py-2.5 flex justify-between gap-4">
+                        <dt className="text-stone-500 dark:text-stone-400">
+                          {t('weight')}
+                        </dt>
+                        <dd className="font-medium tabular-nums text-right">
+                          {weightStr}
+                        </dd>
+                      </div>
+                    )}
+                    {leadTimeStr && (
+                      <div className="py-2.5 flex justify-between gap-4">
+                        <dt className="text-stone-500 dark:text-stone-400">
+                          {t('leadTime')}
+                        </dt>
+                        <dd className="font-medium text-right">
+                          {leadTimeStr}
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
+                </section>
+              )}
+
+              {hasMetadata && (
+                <section aria-labelledby="metadata-heading">
+                  <h2 id="metadata-heading" className="sr-only">
+                    {t('metadata')}
+                  </h2>
+                  <dl
+                    className={`divide-y divide-stone-200 dark:divide-stone-800 ${hasSpecs ? 'border-t border-stone-200 dark:border-stone-800' : ''} text-sm text-stone-700 dark:text-stone-300`}
+                  >
+                    {product.category && (
+                      <div className="py-2.5 flex justify-between gap-4">
+                        <dt className="text-stone-500 dark:text-stone-400">
+                          {t('category')}
+                        </dt>
+                        <dd className="font-medium text-right">
+                          <IntentLink
+                            href={`/${locale}/products?category=${encodeURIComponent(product.category)}`}
+                            className="text-[#9A4D2A] dark:text-[#d47b52] hover:underline"
+                          >
+                            {productCategoryLabel(tCategory, product.category)}
+                          </IntentLink>
+                        </dd>
+                      </div>
+                    )}
+                    {product.tags && product.tags.length > 0 && (
+                      <div className="py-2.5 flex items-start justify-between gap-4">
+                        <dt className="text-stone-500 dark:text-stone-400 pt-0.5">
+                          {t('tags')}
+                        </dt>
+                        <dd className="flex flex-wrap justify-end gap-1.5">
+                          {product.tags.map((tag) => (
+                            <IntentLink
+                              key={tag}
+                              href={`/${locale}/products?search=${encodeURIComponent(tag)}`}
+                              className="inline-block rounded-full bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-2.5 py-0.5 text-xs text-stone-700 dark:text-stone-300 hover:border-[#9A4D2A] dark:hover:border-[#d47b52] transition-colors"
+                            >
+                              {tag}
+                            </IntentLink>
+                          ))}
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
+                </section>
+              )}
+            </div>
           )}
-          {(product.category || (product.tags && product.tags.length > 0)) && (
-            <section aria-labelledby="metadata-heading" className="mb-4">
-              <h2 id="metadata-heading" className="sr-only">
-                {t('metadata')}
-              </h2>
-              <dl className="divide-y divide-stone-200 dark:divide-stone-800 border-y border-stone-200 dark:border-stone-800 text-sm text-stone-700 dark:text-stone-300">
-                {product.category && (
-                  <div className="py-2.5 flex justify-between gap-4">
-                    <dt className="text-stone-500 dark:text-stone-400">
-                      {t('category')}
-                    </dt>
-                    <dd className="font-medium text-right">
-                      {productCategoryLabel(tCategory, product.category)}
-                    </dd>
-                  </div>
-                )}
-                {product.tags && product.tags.length > 0 && (
-                  <div className="py-2.5 flex justify-between gap-4">
-                    <dt className="text-stone-500 dark:text-stone-400">
-                      {t('tags')}
-                    </dt>
-                    <dd className="text-right">{product.tags.join(', ')}</dd>
-                  </div>
-                )}
-              </dl>
-            </section>
-          )}
+
+          {/* Care & Handling Accordion */}
+          <details className="group border-y border-stone-200 dark:border-stone-800 py-3.5 text-sm">
+            <summary className="flex cursor-pointer list-none items-center justify-between font-medium text-stone-900 dark:text-stone-100">
+              <span>{t('careTitle')}</span>
+              <span
+                aria-hidden="true"
+                className="text-stone-500 dark:text-stone-400 transition-transform duration-200 group-open:rotate-45 text-lg leading-none"
+              >
+                +
+              </span>
+            </summary>
+            <ul className="mt-3 space-y-1.5 text-xs sm:text-sm text-stone-600 dark:text-stone-400 list-disc pl-4 leading-relaxed">
+              <li>{t('careHandWash')}</li>
+              <li>{t('careThermal')}</li>
+              <li>{t('careGlaze')}</li>
+            </ul>
+          </details>
         </div>
       </div>
 
       {(potter || (relatedProducts && relatedProducts.length > 0)) && (
-        <div className="px-4 pb-10 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        <div className="px-4 pb-12 sm:px-6 lg:px-8 max-w-6xl mx-auto">
           {potter && (
             <section
               aria-labelledby="potter-heading"
-              className="rounded-lg border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-[#201d1a] p-5 sm:p-6"
+              className="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-[#201d1a] p-5 sm:p-6"
             >
               <h2
                 id="potter-heading"
@@ -242,22 +357,22 @@ export default async function ProductDetails({
               </h2>
               <IntentLink
                 href={`/${locale}/potters/${potter.id}`}
-                className="group flex items-start gap-4"
+                className="group flex items-start gap-4 sm:gap-5"
               >
                 {potter.imageUrl && (
-                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md bg-stone-200 dark:bg-stone-800">
+                  <div className="relative h-16 w-16 sm:h-20 sm:w-20 shrink-0 overflow-hidden rounded-lg bg-stone-200 dark:bg-stone-800 border border-stone-200 dark:border-stone-700">
                     <SmartImage
                       src={potter.imageUrl}
                       alt={potter.name[locale] || 'Potter'}
                       fill
                       className="object-cover"
-                      sizes="64px"
+                      sizes="80px"
                     />
                   </div>
                 )}
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="font-serif text-lg font-semibold text-stone-900 dark:text-stone-100 group-hover:text-[#9A4D2A] dark:group-hover:text-[#d47b52] transition-colors">
+                    <div className="font-serif text-lg sm:text-xl font-semibold text-stone-900 dark:text-stone-100 group-hover:text-[#9A4D2A] dark:group-hover:text-[#d47b52] transition-colors">
                       {potter.name[locale]}
                     </div>
                     <span className="text-xs font-medium text-[#9A4D2A] dark:text-[#d47b52] group-hover:underline">
@@ -280,14 +395,26 @@ export default async function ProductDetails({
           )}
 
           {relatedProducts && relatedProducts.length > 0 && (
-            <section aria-labelledby="related-heading" className="pt-8">
-              <h2
-                id="related-heading"
-                className="text-lg font-semibold text-stone-900 dark:text-stone-100 mb-3"
-              >
-                {t('moreFromThisPotter', { default: 'More from this potter' })}
-              </h2>
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+            <section aria-labelledby="related-heading" className="pt-10">
+              <div className="flex items-baseline justify-between gap-4 mb-4">
+                <h2
+                  id="related-heading"
+                  className="text-xl font-serif font-semibold text-stone-900 dark:text-stone-100"
+                >
+                  {t('moreFromThisPotter', {
+                    default: 'More from this potter',
+                  })}
+                </h2>
+                {potter && (
+                  <IntentLink
+                    href={`/${locale}/potters/${potter.id}`}
+                    className="text-xs sm:text-sm font-medium text-[#9A4D2A] dark:text-[#d47b52] hover:underline shrink-0"
+                  >
+                    {t('viewStudio')}
+                  </IntentLink>
+                )}
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
                 {relatedProducts.slice(0, 8).map((rp) => {
                   const rpTitle = rp.title[locale]
                   const rpImg = rp.mainImage || (rp.photos?.[0] ?? '')
@@ -297,7 +424,7 @@ export default async function ProductDetails({
                       href={`/${locale}/products/${rp.id}`}
                       className="group block"
                     >
-                      <div className="relative aspect-square w-full overflow-hidden rounded bg-stone-100 dark:bg-stone-800">
+                      <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-800">
                         {rpImg && (
                           <SmartImage
                             src={rpImg}
@@ -309,10 +436,10 @@ export default async function ProductDetails({
                           />
                         )}
                       </div>
-                      <div className="mt-2 text-sm font-medium text-stone-900 dark:text-stone-100 line-clamp-1">
+                      <div className="mt-2 text-sm font-medium text-stone-900 dark:text-stone-100 line-clamp-1 group-hover:text-[#9A4D2A] dark:group-hover:text-[#d47b52] transition-colors">
                         {rpTitle}
                       </div>
-                      <div className="text-sm text-gray-600 dark:text-stone-400">
+                      <div className="text-sm text-stone-600 dark:text-stone-400 tabular-nums">
                         {formatYen(rp.price)}
                       </div>
                     </IntentLink>

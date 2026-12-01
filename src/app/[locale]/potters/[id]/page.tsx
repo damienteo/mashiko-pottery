@@ -160,15 +160,18 @@ export default async function PotterPage({
           {potter.name[typedLocale]}
         </span>
       </nav>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start pb-10 border-b border-stone-200 dark:border-stone-800">
-        <div className="w-full lg:h-full">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pb-12 border-b border-stone-200 dark:border-stone-800">
+        <div className="lg:col-span-5 w-full">
           <Gallery
             images={galleryImages}
             title={potter.name[typedLocale] || 'Potter'}
             imagePriority
           />
         </div>
-        <div className="flex flex-col justify-center">
+        <div className="lg:col-span-7 flex flex-col justify-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9A4D2A] dark:text-[#d47b52] mb-2">
+            {t('studioEyebrow')}
+          </p>
           <div className="mb-3 flex flex-wrap items-center gap-2">
             {isNonEmptyText(styleText) ? (
               <span className="inline-block rounded-full bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1 text-xs font-medium text-stone-700 dark:text-stone-300">
@@ -181,12 +184,49 @@ export default async function PotterPage({
               </span>
             ) : null}
           </div>
-          <h1 className="text-3xl sm:text-4xl font-serif font-semibold text-stone-900 dark:text-stone-100 mb-4">
+          <h1 className="text-3xl sm:text-4xl font-serif font-semibold text-stone-900 dark:text-stone-100 mb-4 leading-tight">
             {potter.name[typedLocale]}
           </h1>
-          <p className="text-stone-700 dark:text-stone-300 text-base sm:text-lg leading-relaxed">
+          <p className="text-stone-700 dark:text-stone-300 text-base sm:text-lg leading-relaxed mb-6">
             {potter.bio[typedLocale]}
           </p>
+
+          <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/80 dark:bg-[#201d1a] p-4 text-xs">
+            <div>
+              <dt className="text-stone-500 dark:text-stone-400 mb-0.5">
+                {t('locationLabel')}
+              </dt>
+              <dd className="font-semibold text-stone-900 dark:text-stone-100">
+                {t('locationValue')}
+              </dd>
+            </div>
+            {isNonEmptyText(styleText) && (
+              <div>
+                <dt className="text-stone-500 dark:text-stone-400 mb-0.5">
+                  {t('specialtyLabel')}
+                </dt>
+                <dd className="font-semibold text-stone-900 dark:text-stone-100 line-clamp-2">
+                  {styleText.trim()}
+                </dd>
+              </div>
+            )}
+            <div>
+              <dt className="text-stone-500 dark:text-stone-400 mb-0.5">
+                {t('worksCountLabel')}
+              </dt>
+              <dd className="font-semibold text-stone-900 dark:text-stone-100 tabular-nums">
+                {t('worksCountValue', { count: products.pagination.total })}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-stone-500 dark:text-stone-400 mb-0.5">
+                {t('shippingLabel')}
+              </dt>
+              <dd className="font-semibold text-stone-900 dark:text-stone-100">
+                {t('shippingValue')}
+              </dd>
+            </div>
+          </dl>
         </div>
       </div>
 

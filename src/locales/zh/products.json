@@ -1,5 +1,8 @@
 {
+  "eyebrow": "益子陶器精选",
   "title": "产品",
+  "subtitle": "由日本栃木县益子町独立陶艺工作室烧制的手工作品。",
+  "totalPieces": "共 {count} 件",
   "empty": "未找到商品。",
   "fetchError": "获取商品失败",
   "categories": {

@@ -72,9 +72,9 @@ export default function AddToCartControls({
   }
 
   return (
-    <div className="mb-4 flex flex-wrap items-center gap-3">
+    <div className="mb-5 flex flex-wrap items-stretch gap-3">
       <div
-        className="inline-flex items-center rounded border border-gray-300 dark:border-stone-700 bg-white dark:bg-[#1f1c19]"
+        className="inline-flex items-center rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#1f1c19]"
         aria-label={t('quantity')}
       >
         <button
@@ -82,11 +82,11 @@ export default function AddToCartControls({
           onClick={handleDecrement}
           disabled={soldOut || maxReached || clampedQuantity <= 1}
           aria-label={t('decreaseQuantity')}
-          className="px-3 py-2 text-gray-700 dark:text-stone-200 hover:bg-gray-100 dark:hover:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="px-3.5 py-2.5 text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors rounded-l-md"
         >
           −
         </button>
-        <span className="px-3 py-2 text-sm font-medium min-w-[2.25rem] text-center text-stone-900 dark:text-stone-100">
+        <span className="px-3.5 py-2.5 text-sm font-medium min-w-[2.5rem] text-center text-stone-900 dark:text-stone-100 tabular-nums">
           {soldOut || maxReached ? 0 : clampedQuantity}
         </span>
         <button
@@ -94,7 +94,7 @@ export default function AddToCartControls({
           onClick={handleIncrement}
           disabled={soldOut || maxReached || clampedQuantity >= maxQuantity}
           aria-label={t('increaseQuantity')}
-          className="px-3 py-2 text-gray-700 dark:text-stone-200 hover:bg-gray-100 dark:hover:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="px-3.5 py-2.5 text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors rounded-r-md"
         >
           +
         </button>
@@ -105,8 +105,22 @@ export default function AddToCartControls({
         variant="primary"
         disabled={soldOut || maxReached}
         onClick={handleAddToCart}
-        className="disabled:opacity-50 disabled:cursor-not-allowed"
+        className="flex-1 py-3 px-6 text-sm sm:text-base font-medium inline-flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
       >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.75}
+          className="w-4 h-4 shrink-0"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"
+          />
+        </svg>
         {soldOut ? t('soldOut') : t('addToCart')}
       </Button>
     </div>

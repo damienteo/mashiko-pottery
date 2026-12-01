@@ -1,5 +1,8 @@
 {
+  "eyebrow": "Mashiko Stoneware Collection",
   "title": "Products",
+  "subtitle": "Handcrafted vessels fired by independent studios in Mashiko, Tochigi.",
+  "totalPieces": "{count} pieces",
   "empty": "No products found.",
   "fetchError": "Failed to fetch products",
   "categories": {

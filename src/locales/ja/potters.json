@@ -1,5 +1,10 @@
 {
+  "eyebrow": "益子焼の窯元・工房",
   "title": "陶芸家",
+  "subtitle": "益子の土と窯の伝統を受け継ぐ、独立した陶芸家たち。",
+  "totalStudios": "{count}工房",
+  "viewStudio": "工房を見る →",
+  "browseProducts": "作品一覧を見る →",
   "spotlightTitle": "陶芸家スポットライト",
   "exploreAll": "すべての陶芸家を見る",
   "loading": "読み込み中…",
