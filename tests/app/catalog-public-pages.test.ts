@@ -69,10 +69,13 @@ describe('potters list heading', () => {
 
   it('uses potters.title and clamps bios on cards', () => {
     expect(page).toMatch(/t\('potters\.title'\)/)
+    expect(page).toMatch(/t\('potters\.eyebrow'\)/)
+    expect(page).toMatch(/t\('potters\.totalStudios'/)
     expect(page).not.toMatch(/potterSpotlights\.title/)
     expect(page).toMatch(/openGraph:/)
     expect(grid).toMatch(/line-clamp-3/)
     expect(grid).toMatch(/inStockCount/)
     expect(grid).toMatch(/availableWorks/)
+    expect(grid).toMatch(/viewStudio/)
   })
 })
