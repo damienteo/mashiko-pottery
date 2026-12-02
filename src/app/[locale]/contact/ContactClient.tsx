@@ -167,7 +167,7 @@ export default function ContactClient() {
             id="contact-topic"
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
-            className="w-full h-10 px-3 border border-stone-300 dark:border-stone-700 rounded-md bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300 focus:border-stone-900 dark:focus:border-stone-300"
+            className="w-full px-3 py-2 border border-stone-300 dark:border-stone-700 rounded-md bg-white dark:bg-[#161412] text-sm leading-5 text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300 focus:border-stone-900 dark:focus:border-stone-300"
           >
             <option value="piece">{t('topics.piece')}</option>
             <option value="order">{t('topics.order')}</option>

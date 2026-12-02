@@ -33,7 +33,7 @@ export default async function Hero() {
         <div className="flex flex-col sm:flex-row gap-3">
           <IntentLink
             href={`/${locale}/products`}
-            className="bg-[#faf7f2] text-stone-900 hover:bg-white px-6 py-3 rounded-md text-sm font-medium transition-colors"
+            className="bg-[#faf7f2] border border-transparent text-stone-900 hover:bg-white px-6 py-3 rounded-md text-sm font-medium transition-colors"
           >
             {t('home.cta.shop')}
           </IntentLink>

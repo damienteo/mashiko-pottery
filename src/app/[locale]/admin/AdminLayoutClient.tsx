@@ -45,7 +45,7 @@ export default function AdminLayoutClient({
   return (
     <div className="min-h-screen bg-[#faf7f2] dark:bg-[#161412] flex flex-col">
       <header className="bg-[#f4efe8] dark:bg-[#1c1916] border-b border-stone-200 dark:border-stone-800">
-        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-nowrap overflow-x-auto items-center gap-5 sm:gap-6 text-sm font-medium thumbnail-scroll">
+        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-nowrap overflow-x-auto items-center gap-5 sm:gap-6 text-sm font-medium no-scrollbar">
           {navItems.map(({ href, label }) => {
             const isActive = path === href
             return (

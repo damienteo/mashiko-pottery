@@ -176,7 +176,7 @@ export default async function CategoryStrip() {
           </IntentLink>
         </div>
 
-        <div className="flex flex-nowrap overflow-x-auto snap-x gap-3 -mx-4 px-4 pb-2 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-5 lg:grid-cols-9 thumbnail-scroll">
+        <div className="flex flex-nowrap overflow-x-auto snap-x scroll-pl-4 gap-3 -mx-4 px-4 pb-2 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-5 lg:grid-cols-9 no-scrollbar">
           {PRODUCT_CATEGORIES.map((category) => (
             <IntentLink
               key={category}

@@ -181,7 +181,7 @@ export default async function ProductDetails({
             ) : null}
           </div>
 
-          <div className="mb-5 flex flex-wrap items-stretch gap-3">
+          <div className="mb-5 space-y-3">
             <AddToCartControls
               productId={product.id}
               title={title}

@@ -76,16 +76,17 @@ export default function AddToCartControls({
 
   if (maxReached) {
     return (
-      <div className="flex-1 flex flex-wrap items-center gap-3 min-w-[240px]">
-        <div className="flex-1 h-12 px-4 rounded-md border border-stone-300 dark:border-stone-700 bg-stone-100/80 dark:bg-[#201d1a] flex items-center justify-between gap-3 text-sm">
-          <span className="font-medium text-stone-800 dark:text-stone-200 tabular-nums">
+      <div className="w-full">
+        <div className="w-full min-h-12 px-4 py-2 rounded-md border border-stone-300 dark:border-stone-700 bg-stone-100/80 dark:bg-[#201d1a] flex flex-wrap items-center justify-between gap-3 text-sm">
+          <span className="font-medium text-stone-800 dark:text-stone-200 tabular-nums whitespace-nowrap">
             {tCart('title')} ({inCartQty})
           </span>
           <IntentLink
             href={`/${locale}/cart`}
             className={buttonStyles({
               variant: 'primary',
-              className: 'h-9 px-3.5 py-1.5 text-xs sm:text-sm shrink-0',
+              className:
+                'h-9 px-3.5 py-1.5 text-xs sm:text-sm whitespace-nowrap shrink-0',
             })}
           >
             {tCart('orderSummary')} →
@@ -96,9 +97,9 @@ export default function AddToCartControls({
   }
 
   return (
-    <div className="flex-1 flex flex-wrap items-stretch gap-3 min-w-[240px]">
+    <div className="w-full flex items-stretch gap-3">
       <div
-        className="inline-flex h-12 items-center rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#1f1c19]"
+        className="inline-flex min-h-12 shrink-0 items-center rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#1f1c19]"
         aria-label={t('quantity')}
       >
         <button
@@ -129,7 +130,7 @@ export default function AddToCartControls({
         variant="primary"
         disabled={soldOut}
         onClick={handleAddToCart}
-        className="flex-1 h-12 px-6 text-sm sm:text-base font-medium gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="flex-1 min-h-12 px-5 text-sm sm:text-base font-medium gap-2 whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
       >
         <svg
           aria-hidden="true"

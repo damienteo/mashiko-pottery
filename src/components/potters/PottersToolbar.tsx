@@ -119,7 +119,7 @@ export default function PottersToolbar({
             id="potter-page-size-mobile"
             value={limit}
             onChange={(e) => onChangeLimit(Number(e.target.value))}
-            className="h-10 rounded-md border border-stone-300 dark:border-stone-700 px-2.5 bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
+            className="rounded-md border border-stone-300 dark:border-stone-700 px-2.5 py-2 bg-white dark:bg-[#161412] text-sm leading-5 text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
           >
             {[9, 12, 24, 36].map((size) => (
               <option key={size} value={size}>
@@ -177,7 +177,7 @@ export default function PottersToolbar({
             <select
               id="potter-active"
               {...register('active')}
-              className="w-full h-10 rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] px-3 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
+              className="w-full rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] px-3 py-2 text-sm leading-5 text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
             >
               <option value="">{t('status.all')}</option>
               <option value="true">{t('status.active')}</option>
@@ -214,7 +214,7 @@ export default function PottersToolbar({
               id="potter-page-size"
               value={limit}
               onChange={(e) => onChangeLimit(Number(e.target.value))}
-              className="h-9 rounded-md border border-stone-300 dark:border-stone-700 px-3 bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
+              className="rounded-md border border-stone-300 dark:border-stone-700 px-3 py-1.5 bg-white dark:bg-[#161412] text-sm leading-5 text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
             >
               {[9, 12, 24, 36].map((size) => (
                 <option key={size} value={size}>

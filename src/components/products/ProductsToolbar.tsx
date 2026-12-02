@@ -192,7 +192,7 @@ export default function ProductsToolbar({
     <section className="px-4 py-4 sm:py-5 sm:px-6 lg:px-8 rounded-lg border border-stone-200 dark:border-stone-800 bg-white/85 dark:bg-[#201d1a]/90 backdrop-blur">
       {categories.length > 0 && (
         <div
-          className="max-w-7xl mx-auto flex flex-nowrap overflow-x-auto sm:flex-wrap items-center gap-2 pb-3 sm:pb-4 mb-3 sm:mb-4 border-b border-stone-200 dark:border-stone-800 thumbnail-scroll"
+          className="max-w-7xl mx-auto flex flex-nowrap overflow-x-auto sm:flex-wrap items-center gap-2 pb-3 sm:pb-4 mb-3 sm:mb-4 border-b border-stone-200 dark:border-stone-800 no-scrollbar"
           role="group"
         >
           <button
@@ -269,7 +269,7 @@ export default function ProductsToolbar({
             id="page-size-mobile"
             value={limit}
             onChange={(e) => onChangeLimit(Number(e.target.value))}
-            className="h-10 rounded-md border border-stone-300 dark:border-stone-700 px-2.5 bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
+            className="rounded-md border border-stone-300 dark:border-stone-700 px-2.5 py-2 bg-white dark:bg-[#161412] text-sm leading-5 text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
           >
             {pageSizeOptions.map((size) => (
               <option key={size} value={size}>
@@ -323,7 +323,7 @@ export default function ProductsToolbar({
                   sort: nextSort === 'newest' ? null : nextSort,
                 })
               }}
-              className="w-full h-10 rounded-md border border-stone-300 dark:border-stone-700 px-3 bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
+              className="w-full rounded-md border border-stone-300 dark:border-stone-700 px-3 py-2 bg-white dark:bg-[#161412] text-sm leading-5 text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
             >
               <option value="newest">{t('sort.newest')}</option>
               <option value="price_asc">{t('sort.priceAsc')}</option>
@@ -349,7 +349,7 @@ export default function ProductsToolbar({
                     potterId: nextId,
                   })
                 }}
-                className="w-full h-10 rounded-md border border-stone-300 dark:border-stone-700 px-3 bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
+                className="w-full rounded-md border border-stone-300 dark:border-stone-700 px-3 py-2 bg-white dark:bg-[#161412] text-sm leading-5 text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
               >
                 <option value="">{t('potterSelect.all')}</option>
                 {potters.map((p) => (
@@ -372,7 +372,7 @@ export default function ProductsToolbar({
               <select
                 id="pfb-style"
                 {...register('style')}
-                className="w-full h-10 rounded-md border border-stone-300 dark:border-stone-700 px-3 bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
+                className="w-full rounded-md border border-stone-300 dark:border-stone-700 px-3 py-2 bg-white dark:bg-[#161412] text-sm leading-5 text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
               >
                 <option value="">{t('style.all')}</option>
                 {styles.map((s) => (
@@ -395,7 +395,7 @@ export default function ProductsToolbar({
               <select
                 id="pfb-active"
                 {...register('active')}
-                className="w-full h-10 rounded-md border border-stone-300 dark:border-stone-700 px-3 bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
+                className="w-full rounded-md border border-stone-300 dark:border-stone-700 px-3 py-2 bg-white dark:bg-[#161412] text-sm leading-5 text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
               >
                 <option value="">{t('active.all')}</option>
                 <option value="true">{t('active.true')}</option>
@@ -499,7 +499,7 @@ export default function ProductsToolbar({
               id="page-size"
               value={limit}
               onChange={(e) => onChangeLimit(Number(e.target.value))}
-              className="h-9 rounded-md border border-stone-300 dark:border-stone-700 px-3 bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
+              className="rounded-md border border-stone-300 dark:border-stone-700 px-3 py-1.5 bg-white dark:bg-[#161412] text-sm leading-5 text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
             >
               {pageSizeOptions.map((size) => (
                 <option key={size} value={size}>

@@ -366,7 +366,7 @@ export default function CartClient() {
                     key={item.id}
                     className="py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
                   >
-                    <div className="flex items-center gap-4 min-w-0">
+                    <div className="flex items-center gap-4 min-w-0 sm:flex-1">
                       <Link
                         href={`/${locale}/products/${item.id}`}
                         className="shrink-0"
@@ -404,7 +404,7 @@ export default function CartClient() {
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between sm:justify-end gap-4 sm:gap-6">
+                    <div className="flex flex-wrap items-center justify-between sm:justify-end gap-4 sm:gap-6 sm:shrink-0">
                       <div className="inline-flex items-center rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412]">
                         <button
                           type="button"

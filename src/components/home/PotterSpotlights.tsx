@@ -46,7 +46,7 @@ export default async function PotterSpotlights({
             {t('potterSpotlights.viewAll')}
           </IntentLink>
         </div>
-        <div className="flex flex-nowrap overflow-x-auto snap-x gap-4 -mx-4 px-4 pb-2 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-3 md:gap-8 thumbnail-scroll">
+        <div className="flex flex-nowrap overflow-x-auto snap-x scroll-pl-4 gap-4 -mx-4 px-4 pb-2 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-3 md:gap-8 no-scrollbar">
           {potters.map((potter) => {
             const styleText = localizedText(potter.style, locale)
             return (
