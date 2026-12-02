@@ -24,7 +24,7 @@ import ProductGrid from '@/components/products/ProductGrid'
 import PotterProductsCatalog from './PotterProductsCatalog'
 import type { Locale } from '@/types/i18n'
 
-export const revalidate = 60
+export const revalidate = 3600
 
 export async function generateStaticParams() {
   const ids = await safeListPotterIds()

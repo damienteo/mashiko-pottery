@@ -9,11 +9,13 @@ export default function ProductGrid({
   locale,
   className = 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8',
   variant = 'default',
+  prioritizeFirstRow = false,
 }: {
   products: Product[]
   locale: Locale
   className?: string
   variant?: ProductCardVariant
+  prioritizeFirstRow?: boolean
 }) {
   return (
     <div className={className}>
@@ -23,8 +25,8 @@ export default function ProductGrid({
           product={product}
           locale={locale}
           variant={variant}
-          priority={index < 4}
-          fetchPriority={index === 0 ? 'high' : undefined}
+          priority={prioritizeFirstRow && index < 4}
+          fetchPriority={prioritizeFirstRow && index === 0 ? 'high' : undefined}
         />
       ))}
     </div>

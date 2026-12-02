@@ -20,17 +20,17 @@ const nextConfig: NextConfig = {
     ],
   },
   async headers() {
-    const immutable = [
+    const publicAssetCache = [
       {
         key: 'Cache-Control',
-        value: 'public, max-age=31536000, immutable',
+        value: 'public, max-age=86400, stale-while-revalidate=604800',
       },
     ]
     return [
-      { source: '/icons/:path*', headers: immutable },
-      { source: '/home/:path*', headers: immutable },
-      { source: '/images/:path*', headers: immutable },
-      { source: '/pottery/:path*', headers: immutable },
+      { source: '/icons/:path*', headers: publicAssetCache },
+      { source: '/home/:path*', headers: publicAssetCache },
+      { source: '/images/:path*', headers: publicAssetCache },
+      { source: '/pottery/:path*', headers: publicAssetCache },
     ]
   },
 }

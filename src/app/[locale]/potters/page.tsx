@@ -9,7 +9,7 @@ import PottersCatalog from './PottersCatalog'
 import IntentLink from '@/components/ui/IntentLink'
 import type { Locale } from '@/types/i18n'
 
-export const revalidate = 60
+export const revalidate = 3600
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))

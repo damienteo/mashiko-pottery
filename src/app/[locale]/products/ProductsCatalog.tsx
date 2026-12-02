@@ -234,6 +234,7 @@ export default function ProductsCatalog({
                   products={data.products}
                   locale={locale}
                   variant="compact"
+                  prioritizeFirstRow
                 />
               )}
               {data.products.length > 0 && (
