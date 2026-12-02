@@ -73,21 +73,28 @@ export async function GET(req: NextRequest) {
       sort,
     })
 
-    return NextResponse.json({
-      products: result.products,
-      filters: {
-        name: textQuery ?? null,
-        locale: locale ?? null,
-        category: category ?? null,
-        style: style ?? null,
-        active: active ?? null,
-        priceMin: Number.isNaN(priceMin) ? null : priceMin,
-        priceMax: Number.isNaN(priceMax) ? null : priceMax,
-        potterId: Number.isNaN(potterId) ? null : potterId,
-        sort,
+    return NextResponse.json(
+      {
+        products: result.products,
+        filters: {
+          name: textQuery ?? null,
+          locale: locale ?? null,
+          category: category ?? null,
+          style: style ?? null,
+          active: active ?? null,
+          priceMin: Number.isNaN(priceMin) ? null : priceMin,
+          priceMax: Number.isNaN(priceMax) ? null : priceMax,
+          potterId: Number.isNaN(potterId) ? null : potterId,
+          sort,
+        },
+        pagination: result.pagination,
       },
-      pagination: result.pagination,
-    })
+      {
+        headers: {
+          'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+        },
+      }
+    )
   } catch (error) {
     console.error('Error fetching products:', error)
     return jsonErrorResponse('Error fetching products', 400)

@@ -30,11 +30,18 @@ export async function GET(req: NextRequest) {
       includeProducts,
     })
 
-    return NextResponse.json({
-      potters: result.potters,
-      filters: { name, style, active },
-      pagination: result.pagination,
-    })
+    return NextResponse.json(
+      {
+        potters: result.potters,
+        filters: { name, style, active },
+        pagination: result.pagination,
+      },
+      {
+        headers: {
+          'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+        },
+      }
+    )
   } catch (error) {
     console.error('Error fetching potters:', error)
     return jsonErrorResponse('Failed to fetch potters', 500)

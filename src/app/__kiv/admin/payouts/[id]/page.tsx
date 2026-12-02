@@ -3,7 +3,8 @@
 import { useParams } from 'next/navigation'
 import { useEffect } from 'react'
 import { useTranslations } from 'next-intl'
-import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import { useSelector } from 'react-redux'
+import { useAppDispatch } from '@/store/hooks'
 import {
   fetchPayoutDetails,
   selectPayoutDetails,
@@ -28,7 +29,7 @@ export default function AdminPayoutDetailPage() {
   const { id } = useParams()
   const t = useTranslations('admin.pages.payouts')
   const dispatch = useAppDispatch()
-  const details = useAppSelector(selectPayoutDetails)
+  const details = useSelector(selectPayoutDetails)
 
   useEffect(() => {
     dispatch(fetchPayoutDetails(id as string))

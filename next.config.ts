@@ -19,6 +19,20 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async headers() {
+    const publicAssetCache = [
+      {
+        key: 'Cache-Control',
+        value: 'public, max-age=86400, stale-while-revalidate=604800',
+      },
+    ]
+    return [
+      { source: '/icons/:path*', headers: publicAssetCache },
+      { source: '/home/:path*', headers: publicAssetCache },
+      { source: '/images/:path*', headers: publicAssetCache },
+      { source: '/pottery/:path*', headers: publicAssetCache },
+    ]
+  },
 }
 
 // ✅ Log APP_ENV during build

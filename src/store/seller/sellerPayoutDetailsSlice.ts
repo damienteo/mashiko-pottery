@@ -1,6 +1,6 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 import { PayoutDetails } from '@/types/payout'
-import { RootState } from '../store'
+type RootState = { sellerPayoutDetails: SellerPayoutDetailsState }
 
 interface SellerPayoutDetailsState {
   data: PayoutDetails | null

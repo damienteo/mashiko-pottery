@@ -37,10 +37,10 @@ function localizedEntries(
   }))
 }
 
+import { getBaseUrl } from '@/lib/seo/alternates'
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = (
-    process.env.NEXT_PUBLIC_BASE_URL || 'https://mashiko-pottery.com'
-  ).replace(/\/+$/, '')
+  const baseUrl = getBaseUrl()
   const lastModified = new Date()
 
   const [productIds, potterIds] = await Promise.all([

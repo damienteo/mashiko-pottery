@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
+import { buildLocaleAlternates } from '@/lib/seo/alternates'
 import { catalogForStaticPage } from '@/lib/catalog/guard'
 import { emptyPotterList, getCachedPotterList } from '@/lib/catalog/potters'
 import PotterGrid from '@/components/potters/PotterGrid'
@@ -8,7 +9,7 @@ import PottersCatalog from './PottersCatalog'
 import IntentLink from '@/components/ui/IntentLink'
 import type { Locale } from '@/types/i18n'
 
-export const revalidate = 60
+export const revalidate = 3600
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -29,6 +30,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    alternates: buildLocaleAlternates(locale, '/potters'),
     openGraph: {
       title,
       description,

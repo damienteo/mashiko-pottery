@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
+import { buildLocaleAlternates } from '@/lib/seo/alternates'
 import { notFound } from 'next/navigation'
 import {
   catalogForStaticPage,
@@ -23,7 +24,7 @@ import ProductGrid from '@/components/products/ProductGrid'
 import PotterProductsCatalog from './PotterProductsCatalog'
 import type { Locale } from '@/types/i18n'
 
-export const revalidate = 60
+export const revalidate = 3600
 
 export async function generateStaticParams() {
   const ids = await safeListPotterIds()
@@ -81,6 +82,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    alternates: buildLocaleAlternates(locale, `/potters/${potter.id}`),
     openGraph: {
       title,
       description,

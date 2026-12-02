@@ -20,9 +20,10 @@ import { pickRelatedProducts } from '@/lib/catalog/relatedProducts'
 import ProductDetails from '@/components/products/ProductDetails'
 import ViewItemBeacon from '@/components/analytics/ViewItemBeacon'
 import JsonLd from '@/components/seo/JsonLd'
+import { buildLocaleAlternates, getBaseUrl } from '@/lib/seo/alternates'
 import type { Locale } from '@/types/i18n'
 
-export const revalidate = 60
+export const revalidate = 3600
 export const dynamicParams = true
 
 export function generateStaticParams() {
@@ -71,6 +72,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    alternates: buildLocaleAlternates(locale, `/products/${product.id}`),
     openGraph: {
       title,
       description,
@@ -138,9 +140,7 @@ export default async function ProductPage({
     product.id
   )
 
-  const baseUrl = (
-    process.env.NEXT_PUBLIC_BASE_URL || 'https://mashiko-pottery.com'
-  ).replace(/\/+$/, '')
+  const baseUrl = getBaseUrl()
   const productUrl = `${baseUrl}/${typedLocale}/products/${product.id}`
   const productName = localizedText(product.title, typedLocale)
   const productDescription = trimAtBoundary(

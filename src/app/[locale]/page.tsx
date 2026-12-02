@@ -6,7 +6,7 @@ import { catalogForStaticPage } from '@/lib/catalog/guard'
 import { getCachedFeaturedPotters } from '@/lib/catalog/potters'
 import { getCachedFeaturedProducts } from '@/lib/catalog/products'
 
-export const revalidate = 60
+export const revalidate = 3600
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
