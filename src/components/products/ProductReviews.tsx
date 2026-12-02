@@ -85,11 +85,11 @@ export default function ProductReviews({
   }
 
   return (
-    <section
-      aria-labelledby="reviews-heading"
-      className="px-4 pb-12 sm:px-6 lg:px-8 max-w-6xl mx-auto"
-    >
-      <div className="border-t border-stone-200 dark:border-stone-800 pt-10 space-y-6">
+    <div className="px-4 pb-12 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <section
+        aria-labelledby="reviews-heading"
+        className="border-t border-stone-200 dark:border-stone-800 pt-10 space-y-6"
+      >
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2
             id="reviews-heading"
@@ -192,7 +192,7 @@ export default function ProductReviews({
             ))}
           </ul>
         )}
-      </div>
-    </section>
+      </section>
+    </div>
   )
 }

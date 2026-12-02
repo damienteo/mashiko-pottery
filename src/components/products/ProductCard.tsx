@@ -42,7 +42,7 @@ export default function ProductCard({
     <article className="group flex flex-col h-full">
       <IntentLink
         href={productHref}
-        className="block"
+        className="flex flex-col h-full"
         aria-label={title || 'Product'}
         onClick={() =>
           logSelectItem('catalog', {
@@ -60,7 +60,7 @@ export default function ProductCard({
               alt={title || 'Product image'}
               fill
               className="object-cover transition-transform duration-300 group-hover:scale-[1.05]"
-              sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 100vw"
+              sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
               priority={priority}
               fetchPriority={fetchPriority}
             />
@@ -90,12 +90,12 @@ export default function ProductCard({
             </span>
           ) : null}
         </div>
-        <div className="mt-3 flex flex-col items-start text-left">
-          <h3 className="text-lg leading-snug font-serif text-stone-900 dark:text-stone-100 line-clamp-2 group-hover:text-[#9A4D2A] dark:group-hover:text-[#d47b52] transition-colors">
+        <div className="mt-2.5 sm:mt-3 flex-1 flex flex-col items-start text-left">
+          <h3 className="text-base sm:text-lg leading-snug font-serif text-stone-900 dark:text-stone-100 line-clamp-2 min-h-[2.75rem] group-hover:text-[#9A4D2A] dark:group-hover:text-[#d47b52] transition-colors">
             {title}
           </h3>
-          <div className="mt-1 flex items-center gap-2">
-            <p className="text-stone-800 dark:text-stone-200 font-medium tabular-nums">
+          <div className="mt-auto pt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            <p className="text-sm sm:text-base text-stone-800 dark:text-stone-200 font-medium tabular-nums">
               {formatYen(product.price)}
             </p>
             {product.stock === 1 ? (

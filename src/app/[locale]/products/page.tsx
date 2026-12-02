@@ -48,7 +48,7 @@ export default async function ProductsPage({
   setRequestLocale(locale)
   const typedLocale = locale as Locale
 
-  const query = { page: 1, limit: 10 }
+  const query = { page: 1, limit: 12 }
   const potterQuery = { page: 1, limit: 50, includeProducts: false as const }
   const [initialData, pottersData] = await Promise.all([
     catalogForStaticPage(

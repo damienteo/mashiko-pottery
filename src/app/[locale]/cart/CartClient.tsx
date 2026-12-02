@@ -19,7 +19,9 @@ import {
 import { loadCartFromStorage } from '@/store/localStorage'
 import { selectCurrentUser } from '@/store/user/authSlice'
 import { selectUserProfile } from '@/store/user/userSlice'
-import Button from '@/components/ui/Button'
+import Button, { buttonStyles } from '@/components/ui/Button'
+import Breadcrumb from '@/components/ui/Breadcrumb'
+import IntentLink from '@/components/ui/IntentLink'
 import SmartImage from '@/components/ui/SmartImage'
 import { useToast } from '@/components/ui/Toast'
 import { formatYen } from '@/utils/format'
@@ -169,7 +171,23 @@ export default function CartClient() {
   }
 
   if (!hasMounted || isLoading) {
-    return <p className="p-8 text-center">{t('common.loading')}</p>
+    return (
+      <div
+        className="max-w-6xl mx-auto px-4 py-8 sm:px-6 lg:px-8"
+        aria-busy="true"
+        aria-label={t('common.loading')}
+      >
+        <div className="h-4 w-28 rounded bg-stone-200 dark:bg-stone-800 animate-pulse mb-5" />
+        <div className="h-9 w-40 rounded bg-stone-200 dark:bg-stone-800 animate-pulse mb-8" />
+        <div className="lg:grid lg:grid-cols-12 lg:gap-10 items-start">
+          <div className="lg:col-span-8 space-y-4 rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#201d1a] p-6">
+            <div className="h-20 rounded bg-stone-100 dark:bg-stone-800 animate-pulse" />
+            <div className="h-20 rounded bg-stone-100 dark:bg-stone-800 animate-pulse" />
+          </div>
+          <div className="mt-8 lg:mt-0 lg:col-span-4 h-56 rounded-lg border border-stone-200 dark:border-stone-800 bg-stone-100 dark:bg-[#201d1a] animate-pulse" />
+        </div>
+      </div>
+    )
   }
   if (error)
     return <p className="p-8 text-center text-red-600">{t('common.error')}</p>
@@ -299,14 +317,18 @@ export default function CartClient() {
           )}
 
           <div className="flex flex-wrap justify-center gap-3">
-            <Link href={`/${locale}/orders`}>
-              <Button variant="secondary">
-                {t('checkout.history.viewOrders')}
-              </Button>
-            </Link>
-            <Link href={`/${locale}/products`}>
-              <Button variant="primary">{t('cart.continueShopping')}</Button>
-            </Link>
+            <IntentLink
+              href={`/${locale}/orders`}
+              className={buttonStyles({ variant: 'secondary' })}
+            >
+              {t('checkout.history.viewOrders')}
+            </IntentLink>
+            <IntentLink
+              href={`/${locale}/products`}
+              className={buttonStyles({ variant: 'primary' })}
+            >
+              {t('cart.continueShopping')}
+            </IntentLink>
           </div>
         </section>
       </div>
@@ -315,6 +337,13 @@ export default function CartClient() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+      <Breadcrumb
+        items={[
+          { label: t('product.home'), href: `/${locale}` },
+          { label: t('cart.title') },
+        ]}
+        className="mb-5"
+      />
       <h1 className="text-3xl font-serif font-semibold text-stone-900 dark:text-stone-100 mb-8">
         {t('cart.title')}
       </h1>
@@ -435,7 +464,7 @@ export default function CartClient() {
                           )
                           dispatch(removeFromCart(item.id))
                         }}
-                        className="text-xs font-medium text-stone-500 dark:text-stone-400 hover:text-red-700 dark:hover:text-red-400 hover:underline cursor-pointer"
+                        className="inline-flex items-center min-h-9 px-2 -mx-2 rounded-md text-xs font-medium text-stone-500 dark:text-stone-400 hover:text-red-700 dark:hover:text-red-400 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors cursor-pointer"
                       >
                         {t('cart.remove')}
                       </button>
@@ -492,31 +521,68 @@ export default function CartClient() {
                 <p className="text-xs text-stone-600 dark:text-stone-400">
                   {t('checkout.loginRequired')}
                 </p>
-                <Link
+                <IntentLink
                   href={`/${locale}/login?callback=${encodeURIComponent(
                     `/${locale}/cart`
                   )}`}
-                  className="block"
+                  className={buttonStyles({
+                    variant: 'primary',
+                    className: 'w-full',
+                  })}
                 >
-                  <Button variant="primary" className="w-full">
-                    {t('common.login.title')}
-                  </Button>
-                </Link>
+                  {t('common.login.title')}
+                </IntentLink>
               </div>
             )}
           </aside>
         </div>
       ) : (
         <section
-          className="flex flex-col items-center justify-center py-20 rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#201d1a]"
+          className="flex flex-col items-center justify-center px-6 py-16 sm:py-20 rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#201d1a] text-center"
           aria-live="polite"
         >
-          <p className="text-lg font-serif text-stone-700 dark:text-stone-300 mb-4">
+          <div className="h-12 w-12 rounded-full bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 flex items-center justify-center text-[#9A4D2A] dark:text-[#d47b52] mb-4">
+            <svg
+              className="h-6 w-6"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <path d="M3 6h18" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+          </div>
+          <p className="text-xl font-serif font-semibold text-stone-900 dark:text-stone-100 mb-2">
             {t('cart.empty')}
           </p>
-          <Link href={`/${locale}/products`}>
-            <Button variant="primary">{t('cart.continueShopping')}</Button>
-          </Link>
+          <p className="text-sm text-stone-600 dark:text-stone-400 max-w-md mb-6 leading-relaxed">
+            {t('cart.shippingNote')}
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <IntentLink
+              href={`/${locale}/products`}
+              className={buttonStyles({
+                variant: 'primary',
+                className: 'min-h-11 px-6',
+              })}
+            >
+              {t('cart.continueShopping')}
+            </IntentLink>
+            <IntentLink
+              href={`/${locale}/potters`}
+              className={buttonStyles({
+                variant: 'secondary',
+                className: 'min-h-11 px-6',
+              })}
+            >
+              {t('potters.title')}
+            </IntentLink>
+          </div>
         </section>
       )}
     </div>

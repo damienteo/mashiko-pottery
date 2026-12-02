@@ -132,7 +132,7 @@ const Gallery: React.FC<GalleryProps> = ({
       <div className="md:flex md:items-start md:gap-4">
         {currentImage && (
           <>
-            <div className="relative w-full aspect-square overflow-hidden rounded md:flex-1">
+            <div className="relative w-full aspect-square overflow-hidden rounded-lg md:flex-1">
               {isTransitioning && displayedImage && (
                 <div
                   className="absolute inset-0 opacity-50 transition-opacity duration-300"
