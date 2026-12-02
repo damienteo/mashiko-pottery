@@ -11,13 +11,12 @@ import { useAppSelector, useAppDispatch } from '@/store/hooks'
 import { selectUserProfile } from '@/store/user/userSlice'
 import { selectCartCount } from '@/store/cartSlice'
 import { logoutUser, selectCurrentUser } from '@/store/user/authSlice'
-import Button from '@/components/ui/Button'
 import { Role } from '@/generated/prisma/enums'
 
 const adminBadgeClass =
-  'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-stone-900 text-white hover:bg-stone-700 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-300 transition-colors'
+  'inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-stone-900 text-white hover:bg-stone-700 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-300 transition-colors'
 const sellerBadgeClass =
-  'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-stone-100 text-stone-800 border border-stone-300 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-100 dark:border-stone-700 dark:hover:bg-stone-700 transition-colors'
+  'inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-800 border border-stone-300 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-100 dark:border-stone-700 dark:hover:bg-stone-700 transition-colors'
 
 export default function Navbar() {
   const t = useTranslations()
@@ -45,46 +44,77 @@ export default function Navbar() {
             >
               {t('common.site.title')}
             </Link>
-            {/* Menu toggle for mobile */}
-            <button
-              type="button"
-              className="sm:hidden p-2 rounded-md text-gray-700 dark:text-stone-300 hover:text-gray-900 dark:hover:text-stone-100 hover:bg-gray-100 dark:hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-[#161412] focus:ring-gray-500"
-              aria-label={menuOpen ? t('common.closeMenu') : t('common.menu')}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-navigation-drawer"
-              onClick={() => setMenuOpen((prev) => !prev)}
-            >
-              {menuOpen ? (
+            {/* Mobile utility actions: persistent Cart + Menu toggle */}
+            <div className="flex items-center gap-1 sm:hidden">
+              <Link
+                href={`/${locale}/cart`}
+                aria-label={
+                  hasMounted
+                    ? `${t('cart.title')} (${cartCount})`
+                    : t('cart.title')
+                }
+                className="relative inline-flex items-center justify-center min-w-11 min-h-11 rounded-md text-stone-700 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-100 hover:bg-stone-100 dark:hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-[#161412] focus:ring-stone-900 dark:focus:ring-stone-300 transition-colors"
+              >
                 <svg
-                  className="h-6 w-6"
+                  className="h-5 w-5"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2"
+                  strokeWidth="1.75"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M18 6 6 18" />
-                  <path d="m6 6 12 12" />
+                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                  <path d="M3 6h18" />
+                  <path d="M16 10a4 4 0 0 1-8 0" />
                 </svg>
-              ) : (
-                <svg
-                  className="h-6 w-6"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <line x1="3" y1="6" x2="21" y2="6" />
-                  <line x1="3" y1="12" x2="21" y2="12" />
-                  <line x1="3" y1="18" x2="21" y2="18" />
-                </svg>
-              )}
-            </button>
+                {hasMounted && cartCount > 0 && (
+                  <span className="absolute top-1.5 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#9A4D2A] dark:bg-[#d47b52] text-white text-[11px] font-semibold leading-none inline-flex items-center justify-center tabular-nums">
+                    {cartCount}
+                  </span>
+                )}
+              </Link>
+              <button
+                type="button"
+                className="inline-flex items-center justify-center min-w-11 min-h-11 -mr-2 rounded-md text-stone-700 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-100 hover:bg-stone-100 dark:hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-[#161412] focus:ring-stone-900 dark:focus:ring-stone-300 transition-colors cursor-pointer"
+                aria-label={menuOpen ? t('common.closeMenu') : t('common.menu')}
+                aria-expanded={menuOpen}
+                aria-controls="mobile-navigation-drawer"
+                onClick={() => setMenuOpen((prev) => !prev)}
+              >
+                {menuOpen ? (
+                  <svg
+                    className="h-6 w-6"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                  </svg>
+                ) : (
+                  <svg
+                    className="h-6 w-6"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                  </svg>
+                )}
+              </button>
+            </div>
             {/* Desktop menu items */}
             <ul className="hidden sm:flex sm:space-x-6 items-center text-sm font-medium text-stone-700 dark:text-stone-300">
               <li>
@@ -165,7 +195,7 @@ export default function Navbar() {
                   <li>
                     <Link
                       href={`/${locale}/orders`}
-                      className="hover:underline"
+                      className="hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4"
                     >
                       {t('checkout.history.link')}
                     </Link>
@@ -173,19 +203,23 @@ export default function Navbar() {
                   <li>
                     <Link
                       href={`/${locale}/profile`}
-                      className="hover:underline"
+                      className="hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4"
                     >
                       {t('profile.link')}
                     </Link>
                   </li>
+                  <li
+                    aria-hidden="true"
+                    className="h-4 w-px bg-stone-300 dark:bg-stone-700"
+                  />
                   <li>
-                    <Button
-                      variant="secondary"
+                    <button
+                      type="button"
                       onClick={() => void dispatch(logoutUser())}
-                      className="hover:underline"
+                      className="text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4 transition-colors cursor-pointer"
                     >
                       {t('common.logout.title')}
-                    </Button>
+                    </button>
                   </li>
                 </>
               ) : (
@@ -230,16 +264,19 @@ export default function Navbar() {
           id="mobile-navigation-drawer"
           aria-hidden={!menuOpen}
           inert={!menuOpen}
-          className={`fixed top-0 right-0 h-full w-56 bg-white dark:bg-[#1f1c19] dark:text-stone-100 dark:border-l dark:border-stone-800 p-6 shadow transform transition-all duration-300 ease-in-out pointer-events-auto ${
+          className={`fixed top-0 right-0 h-full w-72 bg-[#faf7f2] dark:bg-[#1f1c19] text-stone-900 dark:text-stone-100 border-l border-stone-200 dark:border-stone-800 p-6 shadow-xl flex flex-col transform transition-all duration-300 ease-in-out pointer-events-auto ${
             menuOpen
               ? 'translate-x-0 visible'
               : 'translate-x-full invisible pointer-events-none'
           }`}
         >
-          <div className="flex justify-end mb-4">
+          <div className="flex items-center justify-between mb-4 pb-3 border-b border-stone-200 dark:border-stone-800">
+            <span className="text-base font-serif font-semibold text-stone-900 dark:text-stone-100">
+              {t('common.site.title')}
+            </span>
             <button
               type="button"
-              className="p-2 -mr-2 rounded-md text-gray-700 dark:text-stone-300 hover:text-gray-900 dark:hover:text-stone-100 hover:bg-gray-100 dark:hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-[#1f1c19] focus:ring-gray-500"
+              className="inline-flex items-center justify-center min-w-11 min-h-11 -mr-2 rounded-md text-stone-700 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-100 hover:bg-stone-200/60 dark:hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-[#1f1c19] focus:ring-stone-900 dark:focus:ring-stone-300 cursor-pointer"
               aria-label={t('common.closeMenu')}
               onClick={() => setMenuOpen(false)}
             >
@@ -258,13 +295,13 @@ export default function Navbar() {
               </svg>
             </button>
           </div>
-          <nav>
-            <ul className="space-y-4">
+          <nav className="flex-1 flex flex-col justify-between overflow-y-auto">
+            <ul className="space-y-1">
               <li>
                 <Link
                   href={`/${locale}/products`}
                   onClick={() => setMenuOpen(false)}
-                  className="block text-lg"
+                  className="flex items-center min-h-11 px-3 -mx-3 rounded-md text-base font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors"
                 >
                   {t('products.title')}
                 </Link>
@@ -273,7 +310,7 @@ export default function Navbar() {
                 <Link
                   href={`/${locale}/potters`}
                   onClick={() => setMenuOpen(false)}
-                  className="block text-lg"
+                  className="flex items-center min-h-11 px-3 -mx-3 rounded-md text-base font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors"
                 >
                   {t('potters.title')}
                 </Link>
@@ -282,18 +319,18 @@ export default function Navbar() {
                 <Link
                   href={`/${locale}/cart`}
                   onClick={() => setMenuOpen(false)}
-                  className="block text-lg"
+                  className="flex items-center min-h-11 px-3 -mx-3 rounded-md text-base font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors tabular-nums"
                 >
                   {t('cart.title')}
                   {hasMounted ? ` (${cartCount})` : ''}
                 </Link>
               </li>
               {userProfile?.role === Role.ADMIN && (
-                <li>
+                <li className="pt-2">
                   <Link
                     href={`/${locale}/admin/products`}
                     onClick={() => setMenuOpen(false)}
-                    className={adminBadgeClass}
+                    className={`${adminBadgeClass} min-h-10 px-4 text-sm`}
                   >
                     {t('admin.nav.products.headline')}
                   </Link>
@@ -301,26 +338,22 @@ export default function Navbar() {
               )}
               {/* Seller navigation links */}
               {userProfile?.role === Role.SELLER && (
-                <>
-                  <li>
-                    <Link
-                      href={`/${locale}/seller/profile`}
-                      onClick={() => setMenuOpen(false)}
-                      className={sellerBadgeClass}
-                    >
-                      {t('seller.nav.profile')}
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href={`/${locale}/seller/inventory`}
-                      onClick={() => setMenuOpen(false)}
-                      className={sellerBadgeClass}
-                    >
-                      {t('seller.nav.inventory')}
-                    </Link>
-                  </li>
-                </>
+                <li className="pt-2 flex flex-wrap gap-2">
+                  <Link
+                    href={`/${locale}/seller/profile`}
+                    onClick={() => setMenuOpen(false)}
+                    className={`${sellerBadgeClass} min-h-10 px-4 text-sm`}
+                  >
+                    {t('seller.nav.profile')}
+                  </Link>
+                  <Link
+                    href={`/${locale}/seller/inventory`}
+                    onClick={() => setMenuOpen(false)}
+                    className={`${sellerBadgeClass} min-h-10 px-4 text-sm`}
+                  >
+                    {t('seller.nav.inventory')}
+                  </Link>
+                </li>
               )}
               {authUser ? (
                 <>
@@ -328,7 +361,7 @@ export default function Navbar() {
                     <Link
                       href={`/${locale}/orders`}
                       onClick={() => setMenuOpen(false)}
-                      className="block text-lg"
+                      className="flex items-center min-h-11 px-3 -mx-3 rounded-md text-base font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors"
                     >
                       {t('checkout.history.link')}
                     </Link>
@@ -337,22 +370,10 @@ export default function Navbar() {
                     <Link
                       href={`/${locale}/profile`}
                       onClick={() => setMenuOpen(false)}
-                      className="block text-lg"
+                      className="flex items-center min-h-11 px-3 -mx-3 rounded-md text-base font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors"
                     >
                       {t('profile.link')}
                     </Link>
-                  </li>
-                  <li>
-                    <Button
-                      variant="secondary"
-                      onClick={() => {
-                        void dispatch(logoutUser())
-                        setMenuOpen(false)
-                      }}
-                      className="block text-lg w-full text-left"
-                    >
-                      {t('common.logout.title')}
-                    </Button>
                   </li>
                 </>
               ) : (
@@ -361,7 +382,7 @@ export default function Navbar() {
                     <Link
                       href={`/${locale}/login`}
                       onClick={() => setMenuOpen(false)}
-                      className="block text-lg"
+                      className="flex items-center min-h-11 px-3 -mx-3 rounded-md text-base font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors"
                     >
                       {t('common.login.title')}
                     </Link>
@@ -370,19 +391,31 @@ export default function Navbar() {
                     <Link
                       href={`/${locale}/register/entry`}
                       onClick={() => setMenuOpen(false)}
-                      className="block text-lg"
+                      className="flex items-center min-h-11 px-3 -mx-3 rounded-md text-base font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors"
                     >
                       {t('register.title')}
                     </Link>
                   </li>
                 </>
               )}
-              <li>
-                <Suspense fallback={null}>
-                  <LanguageSelector />
-                </Suspense>
-              </li>
             </ul>
+            <div className="pt-4 mt-4 border-t border-stone-200 dark:border-stone-800 space-y-3">
+              <Suspense fallback={null}>
+                <LanguageSelector className="w-full min-h-11 text-sm" />
+              </Suspense>
+              {authUser && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    void dispatch(logoutUser())
+                    setMenuOpen(false)
+                  }}
+                  className="flex items-center w-full min-h-11 px-3 -mx-0 rounded-md text-sm font-medium text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors cursor-pointer"
+                >
+                  {t('common.logout.title')}
+                </button>
+              )}
+            </div>
           </nav>
         </div>
       </div>

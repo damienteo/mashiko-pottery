@@ -4,7 +4,11 @@ import { useRouter, usePathname, useSearchParams } from 'next/navigation'
 import { useLocale } from 'next-intl'
 import { routing } from '@/i18n/routing'
 
-export default function LanguageSelector() {
+export default function LanguageSelector({
+  className = '',
+}: {
+  className?: string
+}) {
   const router = useRouter()
   const path = usePathname() || ''
   const searchParams = useSearchParams()
@@ -30,7 +34,7 @@ export default function LanguageSelector() {
     <select
       value={locale}
       onChange={handleChange}
-      className="ml-2 border border-stone-300 dark:border-stone-700 rounded-md px-2.5 py-1.5 bg-white/80 dark:bg-stone-900 text-stone-800 dark:text-stone-100 text-xs font-medium tracking-wider focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
+      className={`border border-stone-300 dark:border-stone-700 rounded-md px-2.5 py-1.5 bg-white/80 dark:bg-stone-900 text-stone-800 dark:text-stone-100 text-xs font-medium tracking-wider focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300 ${className}`.trim()}
       aria-label="Select language"
     >
       {routing.locales.map((loc) => (
