@@ -170,18 +170,18 @@ export default async function CategoryStrip() {
           </div>
           <IntentLink
             href={`/${locale}/products`}
-            className="text-sm font-medium text-[#9A4D2A] dark:text-[#d47b52] hover:underline self-start sm:self-auto"
+            className="inline-flex items-center justify-center self-start sm:self-auto px-5 py-2.5 rounded-md border border-stone-900 dark:border-stone-300 text-stone-900 dark:text-stone-100 text-sm font-medium hover:bg-stone-900 hover:text-white dark:hover:bg-stone-100 dark:hover:text-stone-900 transition-colors"
           >
-            {tHome('viewAll')} →
+            {tHome('viewAll')}
           </IntentLink>
         </div>
 
-        <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2.5 sm:gap-3">
+        <div className="flex flex-nowrap overflow-x-auto snap-x gap-3 -mx-4 px-4 pb-2 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-5 lg:grid-cols-9 thumbnail-scroll">
           {PRODUCT_CATEGORIES.map((category) => (
             <IntentLink
               key={category}
               href={`/${locale}/products?category=${category}`}
-              className="group flex flex-col items-center justify-center gap-2 rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#1b1815] px-3 py-4 text-center text-xs sm:text-sm font-medium text-stone-800 dark:text-stone-200 hover:border-[#9A4D2A] dark:hover:border-[#d47b52] hover:text-[#9A4D2A] dark:hover:text-[#d47b52] transition-colors"
+              className="group w-28 shrink-0 snap-start sm:w-auto flex flex-col items-center justify-center gap-2 rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#1b1815] px-3 py-4 text-center text-xs sm:text-sm font-medium text-stone-800 dark:text-stone-200 hover:border-[#9A4D2A] dark:hover:border-[#d47b52] hover:text-[#9A4D2A] dark:hover:text-[#d47b52] transition-colors"
             >
               <span className="text-stone-600 dark:text-stone-400 group-hover:text-[#9A4D2A] dark:group-hover:text-[#d47b52] transition-colors">
                 {CATEGORY_ICONS[category]}

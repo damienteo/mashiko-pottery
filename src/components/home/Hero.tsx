@@ -10,10 +10,10 @@ export default async function Hero() {
     <section className="relative bg-stone-900 overflow-hidden">
       <div className="w-full h-[440px] md:h-[560px] relative">
         <SmartImage
-          src="/home/hero-banner.webp"
+          src="/home/hero-banner-v2.webp"
           alt={t('home.tagline')}
           fill
-          className="object-cover"
+          className="object-cover object-[center_65%]"
           sizes="100vw"
           priority
           fetchPriority="high"

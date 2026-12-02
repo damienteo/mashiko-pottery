@@ -41,7 +41,7 @@ export default async function FeaturedCollections({
             products={products}
             locale={locale}
             variant="compact"
-            className="grid grid-cols-1 sm:grid-cols-3 gap-8"
+            className="flex flex-nowrap overflow-x-auto snap-x gap-4 -mx-4 px-4 pb-2 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-3 sm:gap-8 thumbnail-scroll [&>article]:w-[76vw] [&>article]:shrink-0 [&>article]:snap-start sm:[&>article]:w-auto"
           />
         )}
       </div>

@@ -78,7 +78,7 @@ export default function ContactClient() {
   }
 
   return (
-    <div className="rounded-lg border border-gray-200 dark:border-stone-800 bg-white dark:bg-[#201d1a] p-6 sm:p-8 shadow-xs">
+    <div className="rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#201d1a] p-6 sm:p-8">
       {submitted && (
         <div
           role="status"
@@ -99,7 +99,7 @@ export default function ContactClient() {
         <div>
           <label
             htmlFor="contact-name"
-            className="block text-sm font-medium text-gray-800 dark:text-stone-200 mb-1.5"
+            className="block text-sm font-medium text-stone-800 dark:text-stone-200 mb-1.5"
           >
             {t('nameLabel')}
           </label>
@@ -114,7 +114,7 @@ export default function ContactClient() {
             }}
             placeholder={t('namePlaceholder')}
             aria-invalid={errors.name ? 'true' : undefined}
-            className="w-full px-3.5 py-2.5 border border-gray-300 dark:border-stone-700 rounded-md bg-white dark:bg-[#161412] text-gray-900 dark:text-stone-100 placeholder:text-gray-400 dark:placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-gray-900 dark:focus:ring-stone-300 focus:border-gray-900 dark:focus:border-stone-300"
+            className="w-full h-10 px-3 border border-stone-300 dark:border-stone-700 rounded-md bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300 focus:border-stone-900 dark:focus:border-stone-300"
           />
           {errors.name && (
             <p
@@ -129,7 +129,7 @@ export default function ContactClient() {
         <div>
           <label
             htmlFor="contact-email"
-            className="block text-sm font-medium text-gray-800 dark:text-stone-200 mb-1.5"
+            className="block text-sm font-medium text-stone-800 dark:text-stone-200 mb-1.5"
           >
             {t('emailLabel')}
           </label>
@@ -144,7 +144,7 @@ export default function ContactClient() {
             }}
             placeholder={t('emailPlaceholder')}
             aria-invalid={errors.email ? 'true' : undefined}
-            className="w-full px-3.5 py-2.5 border border-gray-300 dark:border-stone-700 rounded-md bg-white dark:bg-[#161412] text-gray-900 dark:text-stone-100 placeholder:text-gray-400 dark:placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-gray-900 dark:focus:ring-stone-300 focus:border-gray-900 dark:focus:border-stone-300"
+            className="w-full h-10 px-3 border border-stone-300 dark:border-stone-700 rounded-md bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300 focus:border-stone-900 dark:focus:border-stone-300"
           />
           {errors.email && (
             <p
@@ -159,7 +159,7 @@ export default function ContactClient() {
         <div>
           <label
             htmlFor="contact-topic"
-            className="block text-sm font-medium text-gray-800 dark:text-stone-200 mb-1.5"
+            className="block text-sm font-medium text-stone-800 dark:text-stone-200 mb-1.5"
           >
             {t('topicLabel')}
           </label>
@@ -167,7 +167,7 @@ export default function ContactClient() {
             id="contact-topic"
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
-            className="w-full px-3.5 py-2.5 border border-gray-300 dark:border-stone-700 rounded-md bg-white dark:bg-[#161412] text-gray-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-gray-900 dark:focus:ring-stone-300 focus:border-gray-900 dark:focus:border-stone-300"
+            className="w-full h-10 px-3 border border-stone-300 dark:border-stone-700 rounded-md bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300 focus:border-stone-900 dark:focus:border-stone-300"
           >
             <option value="piece">{t('topics.piece')}</option>
             <option value="order">{t('topics.order')}</option>
@@ -179,7 +179,7 @@ export default function ContactClient() {
         <div>
           <label
             htmlFor="contact-message"
-            className="block text-sm font-medium text-gray-800 dark:text-stone-200 mb-1.5"
+            className="block text-sm font-medium text-stone-800 dark:text-stone-200 mb-1.5"
           >
             {t('messageLabel')}
           </label>
@@ -194,7 +194,7 @@ export default function ContactClient() {
             }}
             placeholder={t('messagePlaceholder')}
             aria-invalid={errors.message ? 'true' : undefined}
-            className="w-full px-3.5 py-2.5 border border-gray-300 dark:border-stone-700 rounded-md bg-white dark:bg-[#161412] text-gray-900 dark:text-stone-100 placeholder:text-gray-400 dark:placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-gray-900 dark:focus:ring-stone-300 focus:border-gray-900 dark:focus:border-stone-300"
+            className="w-full px-3 py-2.5 border border-stone-300 dark:border-stone-700 rounded-md bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300 focus:border-stone-900 dark:focus:border-stone-300"
           />
           {errors.message && (
             <p
@@ -209,7 +209,7 @@ export default function ContactClient() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full sm:w-auto px-6 py-2.5 rounded-md bg-gray-900 dark:bg-stone-100 text-white dark:text-stone-900 font-medium hover:bg-gray-800 dark:hover:bg-stone-200 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-gray-900 dark:focus:ring-stone-300 focus:ring-offset-2 dark:focus:ring-offset-[#201d1a] transition-colors cursor-pointer"
+          className="w-full sm:w-auto h-10 px-6 rounded-md bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-sm font-medium hover:bg-stone-800 dark:hover:bg-stone-200 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300 focus:ring-offset-2 dark:focus:ring-offset-[#201d1a] transition-colors cursor-pointer"
         >
           {t('submitButton')}
         </button>

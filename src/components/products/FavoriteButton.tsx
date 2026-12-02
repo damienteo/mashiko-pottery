@@ -70,7 +70,7 @@ export default function FavoriteButton({ productId }: { productId: number }) {
       onClick={() => void handleToggle()}
       disabled={isToggling}
       aria-pressed={favorited}
-      className={`inline-flex items-center gap-2 rounded-md border px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+      className={`inline-flex h-12 items-center justify-center gap-2 rounded-md border px-4 text-sm font-medium transition-colors cursor-pointer shrink-0 ${
         favorited
           ? 'border-[#9A4D2A] bg-[#9A4D2A]/10 text-[#9A4D2A] dark:border-[#d47b52] dark:text-[#d47b52]'
           : 'border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-300 hover:border-stone-900 dark:hover:border-stone-400'

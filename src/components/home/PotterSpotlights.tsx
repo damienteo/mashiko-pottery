@@ -46,14 +46,14 @@ export default async function PotterSpotlights({
             {t('potterSpotlights.viewAll')}
           </IntentLink>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="flex flex-nowrap overflow-x-auto snap-x gap-4 -mx-4 px-4 pb-2 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-3 md:gap-8 thumbnail-scroll">
           {potters.map((potter) => {
             const styleText = localizedText(potter.style, locale)
             return (
               <IntentLink
                 key={potter.id}
                 href={`/${locale}/potters/${potter.id}`}
-                className="group block"
+                className="group block w-[76vw] shrink-0 snap-start md:w-auto"
               >
                 <div className="w-full aspect-square mb-4 relative rounded-lg overflow-hidden bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-800">
                   <SmartImage

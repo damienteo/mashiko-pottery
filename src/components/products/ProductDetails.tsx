@@ -181,7 +181,7 @@ export default async function ProductDetails({
             ) : null}
           </div>
 
-          <div className="mb-4 flex flex-wrap items-center gap-3">
+          <div className="mb-5 flex flex-wrap items-stretch gap-3">
             <AddToCartControls
               productId={product.id}
               title={title}
@@ -347,7 +347,7 @@ export default async function ProductDetails({
           {potter && (
             <section
               aria-labelledby="potter-heading"
-              className="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-[#201d1a] p-5 sm:p-6"
+              className="rounded-lg border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-[#201d1a] p-5 sm:p-6"
             >
               <h2
                 id="potter-heading"
@@ -414,7 +414,7 @@ export default async function ProductDetails({
                   </IntentLink>
                 )}
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
                 {relatedProducts.slice(0, 8).map((rp) => {
                   const rpTitle = rp.title[locale]
                   const rpImg = rp.mainImage || (rp.photos?.[0] ?? '')

@@ -110,6 +110,7 @@ export default function PottersCatalog({
         page={pagination.page}
         totalPages={pagination.totalPages}
         limit={pagination.limit}
+        showTopPagination={false}
         onChangeLimit={(size) => {
           pushQuery(1, size, filters)
         }}
