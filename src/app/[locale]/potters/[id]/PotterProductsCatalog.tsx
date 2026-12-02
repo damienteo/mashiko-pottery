@@ -4,6 +4,7 @@ import { useState, useTransition } from 'react'
 import { useTranslations } from 'next-intl'
 import ProductsToolbar from '@/components/products/ProductsToolbar'
 import ProductGrid from '@/components/products/ProductGrid'
+import PaginationBar from '@/components/ui/PaginationBar'
 import IntentLink from '@/components/ui/IntentLink'
 import { PendingSurface } from '@/components/navigation/pendingUi'
 import { fetchProductListFromApi } from '@/lib/catalog/fetchProductList'
@@ -90,30 +91,31 @@ export default function PotterProductsCatalog({
         value={filtersLocal}
         onSearch={(next) => {
           setFiltersLocal(next)
-          runLoad(1, pagination.limit || 20, next)
+          runLoad(1, pagination.limit || 12, next)
         }}
         categories={[...PRODUCT_CATEGORIES]}
         showPotterId={false}
         showStyle={false}
         showActive={false}
+        showTopPagination={false}
         page={pagination.page || 1}
         totalPages={pagination.totalPages || 0}
-        limit={pagination.limit || 20}
+        limit={pagination.limit || 12}
         onChangeLimit={(size) => {
           runLoad(1, size, filtersLocal)
         }}
         onChangePage={(pageNum) => {
-          runLoad(pageNum, pagination.limit || 20, filtersLocal)
+          runLoad(pageNum, pagination.limit || 12, filtersLocal)
         }}
       />
 
       {error ? (
-        <div className="mt-6 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50/60 dark:bg-red-950/30 p-8 text-red-700 dark:text-red-300">
+        <div className="mt-6 rounded-lg border border-red-200 dark:border-red-900/60 bg-red-50/60 dark:bg-red-950/30 p-8 text-red-700 dark:text-red-300">
           <p>{error}</p>
           <button
             type="button"
             className="mt-3 rounded-md bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 px-4 py-1.5 text-sm font-medium"
-            onClick={() => runLoad(1, pagination.limit || 20, filtersLocal)}
+            onClick={() => runLoad(1, pagination.limit || 12, filtersLocal)}
           >
             {tProduct('list.retry')}
           </button>
@@ -125,7 +127,7 @@ export default function PotterProductsCatalog({
           className="mt-6"
         >
           {data.products.length === 0 ? (
-            <p className="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-[#201d1a] p-10 text-center text-stone-600 dark:text-stone-400">
+            <p className="rounded-lg border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-[#201d1a] p-10 text-center text-stone-600 dark:text-stone-400">
               {tProduct('list.empty')}
             </p>
           ) : usingServerGrid ? (
@@ -135,7 +137,35 @@ export default function PotterProductsCatalog({
               products={data.products}
               locale={locale}
               variant="compact"
-              className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6"
+            />
+          )}
+          {data.products.length > 0 && (
+            <PaginationBar
+              page={pagination.page || 1}
+              totalPages={pagination.totalPages || 0}
+              total={pagination.total}
+              limit={pagination.limit || 12}
+              onChangePage={(pageNum) => {
+                runLoad(pageNum, pagination.limit || 12, filtersLocal)
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+              }}
+              prevLabel={tProducts('toolbar.pagination.prev')}
+              nextLabel={tProducts('toolbar.pagination.next')}
+              showingLabel={
+                typeof pagination.total === 'number' && pagination.total > 0
+                  ? tProducts('toolbar.pagination.showing', {
+                      start:
+                        ((pagination.page || 1) - 1) *
+                          (pagination.limit || 12) +
+                        1,
+                      end: Math.min(
+                        (pagination.page || 1) * (pagination.limit || 12),
+                        pagination.total
+                      ),
+                      total: pagination.total,
+                    })
+                  : undefined
+              }
             />
           )}
         </PendingSurface>
