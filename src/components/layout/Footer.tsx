@@ -1,5 +1,7 @@
+import { Suspense } from 'react'
 import IntentLink from '@/components/ui/IntentLink'
 import { getLocale, getTranslations } from 'next-intl/server'
+import LanguageSelector from './LanguageSelector'
 
 export default async function Footer() {
   const t = await getTranslations()
@@ -28,11 +30,11 @@ export default async function Footer() {
             <h2 className="text-xs font-semibold uppercase tracking-widest text-stone-500 dark:text-stone-400 mb-3">
               {t('footer.sections.explore')}
             </h2>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-1 text-sm">
               <li>
                 <IntentLink
                   href={`/${locale}/products`}
-                  className="hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4"
+                  className="inline-block py-1 hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4"
                 >
                   {t('footer.nav.shop')}
                 </IntentLink>
@@ -40,7 +42,7 @@ export default async function Footer() {
               <li>
                 <IntentLink
                   href={`/${locale}/potters`}
-                  className="hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4"
+                  className="inline-block py-1 hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4"
                 >
                   {t('footer.nav.potters')}
                 </IntentLink>
@@ -48,7 +50,7 @@ export default async function Footer() {
               <li>
                 <IntentLink
                   href={`/${locale}/about`}
-                  className="hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4"
+                  className="inline-block py-1 hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4"
                 >
                   {t('footer.nav.about')}
                 </IntentLink>
@@ -56,7 +58,7 @@ export default async function Footer() {
               <li>
                 <IntentLink
                   href={`/${locale}/faq`}
-                  className="hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4"
+                  className="inline-block py-1 hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4"
                 >
                   {t('footer.nav.faq')}
                 </IntentLink>
@@ -68,11 +70,11 @@ export default async function Footer() {
             <h2 className="text-xs font-semibold uppercase tracking-widest text-stone-500 dark:text-stone-400 mb-3">
               {t('footer.sections.policies')}
             </h2>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-1 text-sm">
               <li>
                 <IntentLink
                   href={`/${locale}/shipping`}
-                  className="hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4"
+                  className="inline-block py-1 hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4"
                 >
                   {t('footer.nav.shipping')}
                 </IntentLink>
@@ -80,7 +82,7 @@ export default async function Footer() {
               <li>
                 <IntentLink
                   href={`/${locale}/contact`}
-                  className="hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4"
+                  className="inline-block py-1 hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4"
                 >
                   {t('footer.nav.contact')}
                 </IntentLink>
@@ -88,7 +90,7 @@ export default async function Footer() {
               <li>
                 <IntentLink
                   href={`/${locale}/privacy`}
-                  className="hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4"
+                  className="inline-block py-1 hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4"
                 >
                   {t('footer.legal.privacy')}
                 </IntentLink>
@@ -96,7 +98,7 @@ export default async function Footer() {
               <li>
                 <IntentLink
                   href={`/${locale}/terms`}
-                  className="hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4"
+                  className="inline-block py-1 hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4"
                 >
                   {t('footer.legal.terms')}
                 </IntentLink>
@@ -105,8 +107,13 @@ export default async function Footer() {
           </nav>
         </div>
 
-        <div className="pt-6 text-center md:text-left text-xs text-stone-500 dark:text-stone-400">
-          &copy; {new Date().getFullYear()} {t('common.site.title')}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500 dark:text-stone-400">
+          <span>
+            &copy; {new Date().getFullYear()} {t('common.site.title')}
+          </span>
+          <Suspense fallback={null}>
+            <LanguageSelector className="min-h-9" />
+          </Suspense>
         </div>
       </div>
     </footer>
