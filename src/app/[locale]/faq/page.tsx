@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
+import IntentLink from '@/components/ui/IntentLink'
+import Breadcrumb from '@/components/ui/Breadcrumb'
 
 interface FaqItem {
   question: string
@@ -36,12 +37,20 @@ export default async function FaqPage({
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations('pages.faq')
+  const tProduct = await getTranslations('product')
   const items = t.raw('items') as FaqItem[]
 
   return (
     <div className="bg-[#faf7f2] dark:bg-[#161412]">
-      <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-        <p className="text-xs font-semibold uppercase tracking-widest text-stone-500 dark:text-stone-400 mb-3">
+      <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <Breadcrumb
+          items={[
+            { label: tProduct('home'), href: `/${locale}` },
+            { label: t('title') },
+          ]}
+          className="mb-6"
+        />
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9A4D2A] dark:text-[#d47b52] mb-3">
           {t('eyebrow')}
         </p>
         <h1 className="text-3xl sm:text-4xl font-serif font-semibold text-stone-900 dark:text-stone-100 mb-4">
@@ -58,9 +67,9 @@ export default async function FaqPage({
                 <span>{item.question}</span>
                 <span
                   aria-hidden="true"
-                  className="text-stone-400 dark:text-stone-500 group-open:rotate-180 transition-transform"
+                  className="text-stone-400 dark:text-stone-500 text-xl leading-none transition-transform group-open:rotate-45"
                 >
-                  ▾
+                  +
                 </span>
               </summary>
               <p className="mt-3 text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed">
@@ -74,12 +83,12 @@ export default async function FaqPage({
           <p className="text-stone-700 dark:text-stone-300 text-sm sm:text-base">
             {t('contactPrompt')}
           </p>
-          <Link
+          <IntentLink
             href={`/${locale}/contact`}
-            className="inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-sm font-medium hover:bg-stone-800 dark:hover:bg-stone-200 transition-colors shrink-0"
+            className="inline-flex items-center justify-center min-h-10 px-5 py-2.5 rounded-md bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-sm font-medium hover:bg-stone-800 dark:hover:bg-stone-200 transition-colors shrink-0"
           >
             {t('contactLink')}
-          </Link>
+          </IntentLink>
         </div>
       </section>
     </div>

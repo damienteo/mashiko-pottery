@@ -72,8 +72,8 @@ export default function ProfileClient() {
   }
 
   return (
-    <div className="max-w-md mx-auto my-16 p-8 border border-stone-200 dark:border-stone-800 rounded shadow-sm bg-white dark:bg-[#201d1a]">
-      <h1 className="text-2xl font-bold text-stone-900 dark:text-stone-100 mb-6">
+    <div className="max-w-md mx-auto my-10 sm:my-14 p-6 sm:p-8 border border-stone-200 dark:border-stone-800 rounded-lg bg-white dark:bg-[#201d1a]">
+      <h1 className="text-2xl font-serif font-semibold text-stone-900 dark:text-stone-100 mb-6">
         {!!userProfile
           ? t('profile.update.title')
           : t('register.completeProfile.title')}

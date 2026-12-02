@@ -7,12 +7,14 @@ import * as yup from 'yup'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { useMemo, useState } from 'react'
 
-import Button from '@/components/ui/Button'
+import Button, { buttonStyles } from '@/components/ui/Button'
+import IntentLink from '@/components/ui/IntentLink'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import {
   clearAuthError,
   requestPasswordReset,
   selectAuthError,
+  selectCurrentUser,
   signInWithPasswordOrOtp,
 } from '@/store/user/authSlice'
 
@@ -33,10 +35,12 @@ export default function LoginClient({
   authCallbackError = false,
 }: Props) {
   const t = useTranslations('common')
+  const tRegister = useTranslations('register')
   const locale = useLocale()
   const router = useRouter()
   const dispatch = useAppDispatch()
   const authError = useAppSelector(selectAuthError)
+  const currentUser = useAppSelector(selectCurrentUser)
   const [mode, setMode] = useState<LoginMode>('password')
   const [emailSent, setEmailSent] = useState(false)
   const [resetSent, setResetSent] = useState(false)
@@ -111,10 +115,39 @@ export default function LoginClient({
     }
   }
 
+  if (currentUser) {
+    return (
+      <div className="px-4 py-8 sm:py-12">
+        <div className="max-w-md mx-auto p-6 sm:p-8 border border-stone-200 dark:border-stone-800 rounded-lg bg-white dark:bg-[#201d1a] space-y-4 text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9A4D2A] dark:text-[#d47b52]">
+            {t('site.title')}
+          </p>
+          <h1 className="text-2xl font-serif font-semibold text-stone-900 dark:text-stone-100">
+            {currentUser.email}
+          </h1>
+          <div className="flex flex-wrap justify-center gap-3 pt-2">
+            <IntentLink
+              href={`/${locale}/products`}
+              className={buttonStyles({ variant: 'primary' })}
+            >
+              {t('site.title')}
+            </IntentLink>
+            <IntentLink
+              href={`/${locale}/profile`}
+              className={buttonStyles({ variant: 'secondary' })}
+            >
+              {t('login.title')}
+            </IntentLink>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
   return (
-    <div className="px-4 py-10 sm:py-16">
-      <div className="max-w-md mx-auto p-6 sm:p-8 border border-stone-200 dark:border-stone-800 rounded-lg shadow-sm bg-white dark:bg-[#201d1a]">
-        <p className="text-xs font-semibold uppercase tracking-widest text-stone-500 dark:text-stone-400 mb-2">
+    <div className="px-4 py-8 sm:py-12">
+      <div className="max-w-md mx-auto p-6 sm:p-8 border border-stone-200 dark:border-stone-800 rounded-lg shadow-xs bg-white dark:bg-[#201d1a]">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9A4D2A] dark:text-[#d47b52] mb-2">
           {t('site.title')}
         </p>
         <h1 className="text-2xl font-serif font-semibold text-stone-900 dark:text-stone-100 mb-6">
@@ -198,7 +231,7 @@ export default function LoginClient({
               type="email"
               autoComplete="email"
               {...register('email')}
-              className={`w-full p-2 border rounded bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 ${
+              className={`w-full h-10 px-3 border rounded-md bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300 ${
                 errors.email
                   ? 'border-red-600 dark:border-red-500'
                   : 'border-stone-300 dark:border-stone-700'
@@ -233,7 +266,7 @@ export default function LoginClient({
                 type="password"
                 autoComplete="current-password"
                 {...register('password')}
-                className={`w-full p-2 border rounded bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 ${
+                className={`w-full h-10 px-3 border rounded-md bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300 ${
                   errors.password
                     ? 'border-red-600 dark:border-red-500'
                     : 'border-stone-300 dark:border-stone-700'
@@ -278,6 +311,14 @@ export default function LoginClient({
             </Button>
           )}
         </form>
+        <div className="mt-6 pt-5 border-t border-stone-200 dark:border-stone-800 text-center text-sm">
+          <IntentLink
+            href={`/${locale}/register/entry`}
+            className="font-medium text-[#9A4D2A] dark:text-[#d47b52] hover:underline"
+          >
+            {tRegister('title')} →
+          </IntentLink>
+        </div>
       </div>
     </div>
   )
