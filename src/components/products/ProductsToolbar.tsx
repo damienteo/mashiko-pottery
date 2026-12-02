@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import type { ProductFilters, ProductSortOption } from '@/types/common'
 import { useTranslations } from 'next-intl'
@@ -23,6 +23,7 @@ export type ProductsToolbarProps = {
   showPotterId?: boolean
   showStyle?: boolean
   showActive?: boolean
+  showTopPagination?: boolean
   page?: number
   totalPages?: number
   limit?: number
@@ -50,14 +51,16 @@ export default function ProductsToolbar({
   showPotterId = false,
   showStyle = true,
   showActive = true,
+  showTopPagination = true,
   page = 1,
   totalPages = 0,
-  limit = 10,
+  limit = 12,
   onChangePage = () => {},
   onChangeLimit = () => {},
 }: ProductsToolbarProps) {
   const t = useTranslations('products.toolbar')
   const tCategory = useTranslations('products.categories')
+  const [filtersOpen, setFiltersOpen] = useState(false)
 
   const defaultValues = useMemo<FormValues>(
     () => ({
@@ -163,6 +166,20 @@ export default function ProductsToolbar({
   const categoryLabel = (c: string) => productCategoryLabel(tCategory, c)
 
   const activeCategory = value.category ?? ''
+  const activeFilterCount = [
+    value.q,
+    value.style,
+    value.active !== null && value.active !== undefined ? 'active' : null,
+    value.priceMin,
+    value.priceMax,
+    value.potterId,
+    value.sort && value.sort !== 'newest' ? value.sort : null,
+  ].filter((v) => v !== null && v !== undefined && v !== '').length
+
+  const pageSizeOptions = useMemo(() => {
+    const base = [12, 24, 36, 48]
+    return base.includes(limit) ? base : [...base, limit].sort((a, b) => a - b)
+  }, [limit])
 
   const selectCategoryPill = (nextCategory: string) => {
     onSearch({
@@ -172,17 +189,17 @@ export default function ProductsToolbar({
   }
 
   return (
-    <section className="px-4 py-5 sm:px-6 lg:px-8 rounded-lg border border-stone-200 dark:border-stone-800 bg-white/85 dark:bg-[#201d1a]/90 backdrop-blur">
+    <section className="px-4 py-4 sm:py-5 sm:px-6 lg:px-8 rounded-lg border border-stone-200 dark:border-stone-800 bg-white/85 dark:bg-[#201d1a]/90 backdrop-blur">
       {categories.length > 0 && (
         <div
-          className="max-w-7xl mx-auto flex flex-wrap items-center gap-2 pb-4 mb-4 border-b border-stone-200 dark:border-stone-800"
+          className="max-w-7xl mx-auto flex flex-nowrap overflow-x-auto sm:flex-wrap items-center gap-2 pb-3 sm:pb-4 mb-3 sm:mb-4 border-b border-stone-200 dark:border-stone-800 thumbnail-scroll"
           role="group"
         >
           <button
             type="button"
             onClick={() => selectCategoryPill('')}
             aria-pressed={activeCategory === ''}
-            className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+            className={`shrink-0 min-h-9 sm:min-h-8 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
               activeCategory === ''
                 ? 'bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900'
                 : 'bg-stone-100 text-stone-700 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700'
@@ -198,7 +215,7 @@ export default function ProductsToolbar({
                 type="button"
                 onClick={() => selectCategoryPill(c)}
                 aria-pressed={selected}
-                className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                className={`shrink-0 min-h-9 sm:min-h-8 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                   selected
                     ? 'bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900'
                     : 'bg-stone-100 text-stone-700 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700'
@@ -210,11 +227,65 @@ export default function ProductsToolbar({
           })}
         </div>
       )}
+
+      {/* Mobile collapsible filter trigger */}
+      <div className="flex md:hidden items-center justify-between gap-3">
+        <button
+          type="button"
+          onClick={() => setFiltersOpen((prev) => !prev)}
+          aria-expanded={filtersOpen}
+          className="inline-flex items-center gap-2 min-h-10 px-3.5 rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-sm font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors cursor-pointer"
+        >
+          <svg
+            className="h-4 w-4 text-stone-600 dark:text-stone-400"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+          </svg>
+          <span>
+            {t('search.apply')} &amp; {t('sort.label')}
+          </span>
+          {activeFilterCount > 0 && (
+            <span className="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-[#9A4D2A] dark:bg-[#d47b52] text-white text-xs font-semibold tabular-nums">
+              {activeFilterCount}
+            </span>
+          )}
+        </button>
+
+        <div className="flex items-center gap-2">
+          <label
+            htmlFor="page-size-mobile"
+            className="text-xs font-medium text-stone-600 dark:text-stone-400"
+          >
+            {t('pagination.pageSize')}
+          </label>
+          <select
+            id="page-size-mobile"
+            value={limit}
+            onChange={(e) => onChangeLimit(Number(e.target.value))}
+            className="h-10 rounded-md border border-stone-300 dark:border-stone-700 px-2.5 bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
+          >
+            {pageSizeOptions.map((size) => (
+              <option key={size} value={size}>
+                {size}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
       <form
         onSubmit={(e) => {
           void onSubmit(e)
         }}
         noValidate
+        className={filtersOpen ? 'block mt-4 md:mt-0' : 'hidden md:block'}
       >
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-6 gap-3 items-end">
           {/* Search */}
@@ -229,7 +300,7 @@ export default function ProductsToolbar({
               id="pfb-name"
               type="text"
               {...register('q')}
-              className="w-full rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] px-3 py-2 text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
+              className="w-full h-10 rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] px-3 text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
               placeholder={t('search.placeholder')}
             />
           </div>
@@ -252,7 +323,7 @@ export default function ProductsToolbar({
                   sort: nextSort === 'newest' ? null : nextSort,
                 })
               }}
-              className="w-full rounded-md border border-stone-300 dark:border-stone-700 px-3 py-2 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
+              className="w-full h-10 rounded-md border border-stone-300 dark:border-stone-700 px-3 bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
             >
               <option value="newest">{t('sort.newest')}</option>
               <option value="price_asc">{t('sort.priceAsc')}</option>
@@ -278,7 +349,7 @@ export default function ProductsToolbar({
                     potterId: nextId,
                   })
                 }}
-                className="w-full rounded-md border border-stone-300 dark:border-stone-700 px-3 py-2 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
+                className="w-full h-10 rounded-md border border-stone-300 dark:border-stone-700 px-3 bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
               >
                 <option value="">{t('potterSelect.all')}</option>
                 {potters.map((p) => (
@@ -293,7 +364,7 @@ export default function ProductsToolbar({
           {showStyle ? (
             <div>
               <label
-                className="block text-sm font-medium text-gray-700 dark:text-stone-300 mb-1"
+                className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1"
                 htmlFor="pfb-style"
               >
                 {t('style.label')}
@@ -301,7 +372,7 @@ export default function ProductsToolbar({
               <select
                 id="pfb-style"
                 {...register('style')}
-                className="w-full rounded border border-gray-300 dark:border-stone-700 px-3 py-2 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100"
+                className="w-full h-10 rounded-md border border-stone-300 dark:border-stone-700 px-3 bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
               >
                 <option value="">{t('style.all')}</option>
                 {styles.map((s) => (
@@ -316,7 +387,7 @@ export default function ProductsToolbar({
           {showActive ? (
             <div>
               <label
-                className="block text-sm font-medium text-gray-700 dark:text-stone-300 mb-1"
+                className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1"
                 htmlFor="pfb-active"
               >
                 {t('active.label')}
@@ -324,7 +395,7 @@ export default function ProductsToolbar({
               <select
                 id="pfb-active"
                 {...register('active')}
-                className="w-full rounded border border-gray-300 dark:border-stone-700 px-3 py-2 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100"
+                className="w-full h-10 rounded-md border border-stone-300 dark:border-stone-700 px-3 bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
               >
                 <option value="">{t('active.all')}</option>
                 <option value="true">{t('active.true')}</option>
@@ -336,7 +407,7 @@ export default function ProductsToolbar({
           {/* Price min */}
           <div>
             <label
-              className="block text-sm font-medium text-gray-700 dark:text-stone-300 mb-1"
+              className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1"
               htmlFor="pfb-min"
             >
               {t('price.minLabel')}
@@ -349,14 +420,14 @@ export default function ProductsToolbar({
               {...register('priceMin', {
                 setValueAs: (v) => (v === '' ? null : Number(v)),
               })}
-              className="w-full rounded border border-gray-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-300 dark:focus:ring-stone-400"
+              className="w-full h-10 rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 px-3 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
             />
           </div>
 
           {/* Price max */}
           <div>
             <label
-              className="block text-sm font-medium text-gray-700 dark:text-stone-300 mb-1"
+              className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1"
               htmlFor="pfb-max"
             >
               {t('price.maxLabel')}
@@ -369,14 +440,14 @@ export default function ProductsToolbar({
               {...register('priceMax', {
                 setValueAs: (v) => (v === '' ? null : Number(v)),
               })}
-              className="w-full rounded border border-gray-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-300 dark:focus:ring-stone-400"
+              className="w-full h-10 rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 px-3 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
             />
           </div>
 
           {showPotterId && (
             <div>
               <label
-                className="block text-sm font-medium text-gray-700 dark:text-stone-300 mb-1"
+                className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1"
                 htmlFor="pfb-potter"
               >
                 {t('potter.label')}
@@ -389,7 +460,7 @@ export default function ProductsToolbar({
                 {...register('potterId', {
                   setValueAs: (v) => (v === '' ? null : Number(v)),
                 })}
-                className="w-full rounded border border-gray-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-300 dark:focus:ring-stone-400"
+                className="w-full h-10 rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 px-3 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
                 placeholder={t('potter.placeholder')}
               />
             </div>
@@ -397,17 +468,17 @@ export default function ProductsToolbar({
 
           {/* Actions (Search/Clear) */}
           <div className="md:col-start-5 md:col-span-2 flex md:justify-end md:self-end">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 w-full md:w-auto">
               <button
                 type="submit"
-                className="rounded-md bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 px-4 py-2 text-sm font-medium hover:bg-stone-800 dark:hover:bg-stone-200 transition-colors cursor-pointer"
+                className="flex-1 md:flex-initial h-10 rounded-md border border-transparent bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 px-4 text-sm font-medium hover:bg-stone-800 dark:hover:bg-stone-200 transition-colors cursor-pointer"
               >
                 {t('search.apply')}
               </button>
               <button
                 type="button"
                 onClick={onClear}
-                className="rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 px-4 py-2 text-sm font-medium text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-700 transition-colors cursor-pointer"
+                className="flex-1 md:flex-initial h-10 rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 px-4 text-sm font-medium text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-700 transition-colors cursor-pointer"
               >
                 {t('clear')}
               </button>
@@ -415,12 +486,12 @@ export default function ProductsToolbar({
           </div>
         </div>
 
-        {/* Bottom row: page size + pagination */}
-        <div className="mt-4 grid grid-cols-1 md:grid-cols-2 items-center">
+        {/* Bottom row: page size + optional top pagination */}
+        <div className="mt-4 hidden md:grid md:grid-cols-2 items-center">
           <div className="flex items-center space-x-2">
             <label
               htmlFor="page-size"
-              className="text-sm font-medium text-gray-700 dark:text-stone-300"
+              className="text-sm font-medium text-stone-700 dark:text-stone-300"
             >
               {t('pagination.pageSize')}
             </label>
@@ -428,9 +499,9 @@ export default function ProductsToolbar({
               id="page-size"
               value={limit}
               onChange={(e) => onChangeLimit(Number(e.target.value))}
-              className="rounded border border-gray-300 dark:border-stone-700 px-3 py-2 bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100"
+              className="h-9 rounded-md border border-stone-300 dark:border-stone-700 px-3 bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
             >
-              {[10, 20, 30, 50].map((size) => (
+              {pageSizeOptions.map((size) => (
                 <option key={size} value={size}>
                   {size}
                 </option>
@@ -438,30 +509,39 @@ export default function ProductsToolbar({
             </select>
           </div>
 
-          <div className="mt-3 md:mt-0 flex justify-end items-center text-sm text-gray-700 dark:text-stone-300">
-            <button
-              type="button"
-              disabled={page <= 1}
-              onClick={() => onChangePage(page - 1)}
-              className="rounded border border-gray-300 dark:border-stone-700 px-3 py-1 hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {t('pagination.prev')}
-            </button>
-            <span className="mx-4">
+          {showTopPagination ? (
+            <div className="flex justify-end items-center text-sm text-stone-700 dark:text-stone-300">
+              <button
+                type="button"
+                disabled={page <= 1}
+                onClick={() => onChangePage(page - 1)}
+                className="h-9 rounded-md border border-stone-300 dark:border-stone-700 px-3 hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              >
+                {t('pagination.prev')}
+              </button>
+              <span className="mx-4 tabular-nums">
+                {t('pagination.pageOf', {
+                  page,
+                  totalPages: Math.max(totalPages, 1),
+                })}
+              </span>
+              <button
+                type="button"
+                disabled={page >= totalPages || totalPages === 0}
+                onClick={() => onChangePage(page + 1)}
+                className="h-9 rounded-md border border-stone-300 dark:border-stone-700 px-3 hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              >
+                {t('pagination.next')}
+              </button>
+            </div>
+          ) : (
+            <div className="flex justify-end items-center text-sm text-stone-500 dark:text-stone-400 tabular-nums">
               {t('pagination.pageOf', {
                 page,
                 totalPages: Math.max(totalPages, 1),
               })}
-            </span>
-            <button
-              type="button"
-              disabled={page >= totalPages || totalPages === 0}
-              onClick={() => onChangePage(page + 1)}
-              className="rounded border border-gray-300 dark:border-stone-700 px-3 py-1 hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {t('pagination.next')}
-            </button>
-          </div>
+            </div>
+          )}
         </div>
       </form>
     </section>

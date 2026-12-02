@@ -27,7 +27,7 @@ describe('Home page catalog fetch', () => {
     expect(page).toMatch(/getCachedFeaturedProducts/)
     expect(page).toMatch(/getCachedFeaturedPotters/)
     expect(page).toMatch(/featuredProducts=\{products\}/)
-    expect(productsPage).toMatch(/const query = \{ page: 1, limit: 10 \}/)
+    expect(productsPage).toMatch(/const query = \{ page: 1, limit: 12 \}/)
     expect(productsPage).not.toMatch(/active:\s*true/)
   })
 

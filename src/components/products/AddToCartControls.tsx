@@ -1,10 +1,11 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { addToCart, selectCartItems } from '@/store/cartSlice'
-import Button from '@/components/ui/Button'
+import Button, { buttonStyles } from '@/components/ui/Button'
+import IntentLink from '@/components/ui/IntentLink'
 import { useToast } from '@/components/ui/Toast'
 import { logAddToCart } from '@/lib/analytics'
 
@@ -24,6 +25,8 @@ export default function AddToCartControls({
   stock,
 }: AddToCartControlsProps) {
   const t = useTranslations('product')
+  const tCart = useTranslations('cart')
+  const locale = useLocale()
   const dispatch = useAppDispatch()
   const cartItems = useAppSelector(selectCartItems)
   const { success } = useToast()
@@ -71,30 +74,51 @@ export default function AddToCartControls({
     setQuantity(1)
   }
 
+  if (maxReached) {
+    return (
+      <div className="flex-1 flex flex-wrap items-center gap-3 min-w-[240px]">
+        <div className="flex-1 h-12 px-4 rounded-md border border-stone-300 dark:border-stone-700 bg-stone-100/80 dark:bg-[#201d1a] flex items-center justify-between gap-3 text-sm">
+          <span className="font-medium text-stone-800 dark:text-stone-200 tabular-nums">
+            {tCart('title')} ({inCartQty})
+          </span>
+          <IntentLink
+            href={`/${locale}/cart`}
+            className={buttonStyles({
+              variant: 'primary',
+              className: 'h-9 px-3.5 py-1.5 text-xs sm:text-sm shrink-0',
+            })}
+          >
+            {tCart('orderSummary')} →
+          </IntentLink>
+        </div>
+      </div>
+    )
+  }
+
   return (
-    <div className="mb-5 flex flex-wrap items-stretch gap-3">
+    <div className="flex-1 flex flex-wrap items-stretch gap-3 min-w-[240px]">
       <div
-        className="inline-flex items-center rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#1f1c19]"
+        className="inline-flex h-12 items-center rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#1f1c19]"
         aria-label={t('quantity')}
       >
         <button
           type="button"
           onClick={handleDecrement}
-          disabled={soldOut || maxReached || clampedQuantity <= 1}
+          disabled={soldOut || clampedQuantity <= 1}
           aria-label={t('decreaseQuantity')}
-          className="px-3.5 py-2.5 text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors rounded-l-md"
+          className="h-full px-3.5 text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors rounded-l-md cursor-pointer"
         >
           −
         </button>
-        <span className="px-3.5 py-2.5 text-sm font-medium min-w-[2.5rem] text-center text-stone-900 dark:text-stone-100 tabular-nums">
-          {soldOut || maxReached ? 0 : clampedQuantity}
+        <span className="px-3.5 text-sm font-medium min-w-[2.5rem] text-center text-stone-900 dark:text-stone-100 tabular-nums">
+          {soldOut ? 0 : clampedQuantity}
         </span>
         <button
           type="button"
           onClick={handleIncrement}
-          disabled={soldOut || maxReached || clampedQuantity >= maxQuantity}
+          disabled={soldOut || clampedQuantity >= maxQuantity}
           aria-label={t('increaseQuantity')}
-          className="px-3.5 py-2.5 text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors rounded-r-md"
+          className="h-full px-3.5 text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors rounded-r-md cursor-pointer"
         >
           +
         </button>
@@ -103,9 +127,9 @@ export default function AddToCartControls({
       <Button
         type="button"
         variant="primary"
-        disabled={soldOut || maxReached}
+        disabled={soldOut}
         onClick={handleAddToCart}
-        className="flex-1 py-3 px-6 text-sm sm:text-base font-medium inline-flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="flex-1 h-12 px-6 text-sm sm:text-base font-medium gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         <svg
           aria-hidden="true"

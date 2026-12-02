@@ -67,7 +67,7 @@ export default function PaginationBar({
           type="button"
           disabled={page <= 1}
           onClick={() => onChangePage(page - 1)}
-          className="rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#1b1815] px-3 py-1.5 font-medium text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          className="inline-flex items-center justify-center min-h-10 rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#1b1815] px-3.5 py-1.5 font-medium text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
         >
           {prevLabel}
         </button>
@@ -77,7 +77,7 @@ export default function PaginationBar({
             <span
               key={`ellipsis-${idx}`}
               aria-hidden="true"
-              className="px-2 py-1 text-stone-400 dark:text-stone-500 select-none"
+              className="inline-flex items-center justify-center min-h-10 px-2 py-1 text-stone-400 dark:text-stone-500 select-none"
             >
               …
             </span>
@@ -91,8 +91,8 @@ export default function PaginationBar({
               }}
               className={
                 item === page
-                  ? 'min-w-[2.25rem] rounded-md bg-stone-900 dark:bg-stone-100 px-2.5 py-1.5 font-semibold text-white dark:text-stone-900 tabular-nums'
-                  : 'min-w-[2.25rem] rounded-md border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#1b1815] px-2.5 py-1.5 font-medium text-stone-700 dark:text-stone-300 hover:border-stone-400 dark:hover:border-stone-600 transition-colors tabular-nums cursor-pointer'
+                  ? 'inline-flex items-center justify-center min-w-10 min-h-10 rounded-md border border-stone-900 dark:border-stone-100 bg-stone-900 dark:bg-stone-100 px-3 py-1.5 font-semibold text-white dark:text-stone-900 tabular-nums'
+                  : 'inline-flex items-center justify-center min-w-10 min-h-10 rounded-md border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#1b1815] px-3 py-1.5 font-medium text-stone-700 dark:text-stone-300 hover:border-stone-400 dark:hover:border-stone-600 transition-colors tabular-nums cursor-pointer'
               }
             >
               {item}
@@ -104,7 +104,7 @@ export default function PaginationBar({
           type="button"
           disabled={page >= totalPages}
           onClick={() => onChangePage(page + 1)}
-          className="rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#1b1815] px-3 py-1.5 font-medium text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          className="inline-flex items-center justify-center min-h-10 rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#1b1815] px-3.5 py-1.5 font-medium text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
         >
           {nextLabel}
         </button>
