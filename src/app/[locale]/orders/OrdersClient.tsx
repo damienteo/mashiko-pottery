@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
-import Link from 'next/link'
-import Button from '@/components/ui/Button'
+import Button, { buttonStyles } from '@/components/ui/Button'
+import Breadcrumb from '@/components/ui/Breadcrumb'
+import IntentLink from '@/components/ui/IntentLink'
 import SmartImage from '@/components/ui/SmartImage'
 import StatusBadge from '@/components/ui/StatusBadge'
 import { formatYen } from '@/utils/format'
@@ -62,8 +63,14 @@ export default function OrdersClient() {
 
   if (isLoading) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-12 text-center text-stone-600 dark:text-stone-400">
-        {tCommon('loading')}
+      <div
+        className="max-w-4xl mx-auto px-4 py-10 sm:px-6 lg:px-8 space-y-6"
+        aria-busy="true"
+        aria-label={tCommon('loading')}
+      >
+        <div className="h-4 w-28 rounded bg-stone-200 dark:bg-stone-800 animate-pulse" />
+        <div className="h-9 w-48 rounded bg-stone-200 dark:bg-stone-800 animate-pulse" />
+        <div className="h-36 rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#201d1a] animate-pulse" />
       </div>
     )
   }
@@ -82,6 +89,13 @@ export default function OrdersClient() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-10 sm:px-6 lg:px-8 space-y-8">
       <div className="border-b border-stone-200 dark:border-stone-800 pb-5">
+        <Breadcrumb
+          items={[
+            { label: tCommon('site.title'), href: `/${locale}` },
+            { label: t('title') },
+          ]}
+          className="mb-4"
+        />
         <h1 className="text-3xl font-serif font-semibold text-stone-900 dark:text-stone-100">
           {t('title')}
         </h1>
@@ -95,9 +109,12 @@ export default function OrdersClient() {
           <p className="font-serif text-lg text-stone-700 dark:text-stone-300">
             {t('empty')}
           </p>
-          <Link href={`/${locale}/products`}>
-            <Button variant="primary">{t('browseProducts')}</Button>
-          </Link>
+          <IntentLink
+            href={`/${locale}/products`}
+            className={buttonStyles({ variant: 'primary' })}
+          >
+            {t('browseProducts')}
+          </IntentLink>
         </section>
       ) : (
         <ul className="space-y-6">
@@ -157,7 +174,7 @@ export default function OrdersClient() {
                         key={item.id}
                         className="py-2.5 flex items-center justify-between gap-4 text-sm"
                       >
-                        <Link
+                        <IntentLink
                           href={`/${locale}/products/${item.productId}`}
                           className="flex items-center gap-3 min-w-0 group"
                         >
@@ -175,7 +192,7 @@ export default function OrdersClient() {
                           <span className="font-serif text-stone-900 dark:text-stone-100 group-hover:text-[#9A4D2A] dark:group-hover:text-[#d47b52] transition-colors truncate">
                             {item.title} × {item.quantity}
                           </span>
-                        </Link>
+                        </IntentLink>
                         <span className="tabular-nums text-stone-700 dark:text-stone-300 shrink-0">
                           {formatYen(item.price * item.quantity)}
                         </span>

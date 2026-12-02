@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server'
 import LoginClient from './LoginClient'
 import { routing } from '@/i18n/routing'
 import { parseCallbackParam } from '@/lib/i18n/callback'
+import { documentTitle } from '@/lib/catalog/trimAtBoundary'
 
 export const dynamic = 'force-dynamic'
 
@@ -19,12 +20,18 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
 
-  const t = await getTranslations({
-    locale: locale,
-    namespace: 'common.login',
-  })
+  const [t, tCommon] = await Promise.all([
+    getTranslations({
+      locale: locale,
+      namespace: 'common.login',
+    }),
+    getTranslations({
+      locale: locale,
+      namespace: 'common.site',
+    }),
+  ])
   return {
-    title: t('title'),
+    title: documentTitle(t('title'), tCommon('title')),
     description: t('description') ?? t('title'),
   }
 }
