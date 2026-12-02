@@ -99,7 +99,7 @@ describe('FeaturedCollections', () => {
     const grid = screen
       .getByText('Shino bowl')
       .closest('article')?.parentElement
-    expect(grid).toHaveClass('grid-cols-1', 'sm:grid-cols-3')
+    expect(grid).toHaveClass('sm:grid', 'sm:grid-cols-3')
     expect(grid).not.toHaveClass('sm:grid-cols-2')
   })
 })

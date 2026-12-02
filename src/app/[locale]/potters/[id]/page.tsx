@@ -19,7 +19,7 @@ import {
   trimAtBoundary,
 } from '@/lib/catalog/trimAtBoundary'
 import Gallery from '@/components/ui/Gallery'
-import IntentLink from '@/components/ui/IntentLink'
+import Breadcrumb from '@/components/ui/Breadcrumb'
 import ProductGrid from '@/components/products/ProductGrid'
 import PotterProductsCatalog from './PotterProductsCatalog'
 import type { Locale } from '@/types/i18n'
@@ -100,7 +100,7 @@ export default async function PotterPage({
   const typedLocale = locale as Locale
   const t = await getTranslations('potter')
   const tPotters = await getTranslations('potters')
-  const tCommon = await getTranslations('common')
+  const tProduct = await getTranslations('product')
   const idNum = Number(id)
   if (Number.isNaN(idNum)) notFound()
 
@@ -116,10 +116,10 @@ export default async function PotterPage({
             JSON.stringify({
               potterId: idNum,
               page: 1,
-              limit: 20,
+              limit: 12,
             })
           ),
-        emptyProductList({ potterId: idNum, page: 1, limit: 20 })
+        emptyProductList({ potterId: idNum, page: 1, limit: 12 })
       ),
     ])
 
@@ -140,28 +140,14 @@ export default async function PotterPage({
 
   return (
     <div className="px-4 py-8 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <nav
-        aria-label="Breadcrumb"
-        className="mb-6 text-xs sm:text-sm text-stone-500 dark:text-stone-400 flex items-center gap-2"
-      >
-        <IntentLink
-          href={`/${typedLocale}`}
-          className="hover:text-stone-800 dark:hover:text-stone-200"
-        >
-          {tCommon('site.title')}
-        </IntentLink>
-        <span aria-hidden="true">/</span>
-        <IntentLink
-          href={`/${typedLocale}/potters`}
-          className="hover:text-stone-800 dark:hover:text-stone-200"
-        >
-          {tPotters('title')}
-        </IntentLink>
-        <span aria-hidden="true">/</span>
-        <span className="text-stone-900 dark:text-stone-100 font-medium truncate">
-          {potter.name[typedLocale]}
-        </span>
-      </nav>
+      <Breadcrumb
+        items={[
+          { label: tProduct('home'), href: `/${typedLocale}` },
+          { label: tPotters('title'), href: `/${typedLocale}/potters` },
+          { label: potter.name[typedLocale] },
+        ]}
+        className="mb-6"
+      />
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pb-12 border-b border-stone-200 dark:border-stone-800">
         <div className="lg:col-span-5 w-full">
           <Gallery
@@ -193,7 +179,7 @@ export default async function PotterPage({
             {potter.bio[typedLocale]}
           </p>
 
-          <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/80 dark:bg-[#201d1a] p-4 text-xs">
+          <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 rounded-lg border border-stone-200 dark:border-stone-800 bg-stone-50/80 dark:bg-[#201d1a] p-4 text-xs">
             <div>
               <dt className="text-stone-500 dark:text-stone-400 mb-0.5">
                 {t('locationLabel')}
@@ -242,7 +228,6 @@ export default async function PotterPage({
             products={products.products}
             locale={typedLocale}
             variant="compact"
-            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6"
           />
         }
       />

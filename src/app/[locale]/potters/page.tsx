@@ -7,6 +7,7 @@ import { emptyPotterList, getCachedPotterList } from '@/lib/catalog/potters'
 import PotterGrid from '@/components/potters/PotterGrid'
 import PottersCatalog from './PottersCatalog'
 import IntentLink from '@/components/ui/IntentLink'
+import Breadcrumb from '@/components/ui/Breadcrumb'
 import type { Locale } from '@/types/i18n'
 
 export const revalidate = 3600
@@ -61,21 +62,13 @@ export default async function PottersPage({
   return (
     <section className="py-10 sm:py-12 bg-[#faf7f2] dark:bg-[#161412]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav
-          aria-label={t('product.breadcrumb')}
-          className="mb-5 text-xs sm:text-sm text-stone-500 dark:text-stone-400 flex items-center gap-1.5"
-        >
-          <IntentLink
-            href={`/${typedLocale}`}
-            className="hover:text-stone-800 dark:hover:text-stone-200 transition-colors"
-          >
-            {t('product.home')}
-          </IntentLink>
-          <span aria-hidden="true">/</span>
-          <span className="text-stone-900 dark:text-stone-100 font-medium">
-            {t('potters.title')}
-          </span>
-        </nav>
+        <Breadcrumb
+          items={[
+            { label: t('product.home'), href: `/${typedLocale}` },
+            { label: t('potters.title') },
+          ]}
+          className="mb-5"
+        />
 
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10 pb-6 border-b border-stone-200 dark:border-stone-800">
           <div>
