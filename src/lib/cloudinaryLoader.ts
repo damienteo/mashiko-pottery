@@ -29,7 +29,7 @@ export default function cloudinaryLoader({
       !firstIsVersion && (first.includes(',') || /^[a-z]{1,4}_/.test(first))
     const publicIdParts = firstIsTransform ? afterUpload.slice(1) : afterUpload
 
-    const q = typeof quality === 'number' ? String(quality) : 'auto'
+    const q = typeof quality === 'number' ? String(quality) : 'auto:eco'
     const transform = `f_auto,q_${q},w_${width},c_limit`
     url.pathname = `/${[
       ...segments.slice(0, uploadIdx + 1),

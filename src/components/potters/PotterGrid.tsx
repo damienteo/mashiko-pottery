@@ -32,7 +32,7 @@ export default function PotterGrid({
                 alt={potter.name[locale]}
                 fill
                 className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                sizes="(min-width: 768px) 33vw, 100vw"
+                sizes="(min-width: 768px) 33vw, 88vw"
                 priority={index === 0}
                 fetchPriority={index === 0 ? 'high' : undefined}
               />

@@ -3,10 +3,14 @@ import { routing } from '@/i18n/routing'
 const DEFAULT_BASE_URL = 'https://www.mashiko-pottery.com'
 
 export function getBaseUrl(): string {
-  return (process.env.NEXT_PUBLIC_BASE_URL || DEFAULT_BASE_URL).replace(
-    /\/+$/,
-    ''
-  )
+  const raw = (process.env.NEXT_PUBLIC_BASE_URL || DEFAULT_BASE_URL).trim()
+  try {
+    const url = new URL(raw)
+    url.hostname = url.hostname.replace(/\.+$/, '')
+    return url.toString().replace(/\/+$/, '')
+  } catch {
+    return raw.replace(/\/+$/, '').replace(/\.+$/, '')
+  }
 }
 
 /**

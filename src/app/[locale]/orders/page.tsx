@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
-import { getTranslations } from 'next-intl/server'
+import { NextIntlClientProvider } from 'next-intl'
+import { getMessages, getTranslations } from 'next-intl/server'
+import { buildClientMessages } from '@/lib/i18n/clientMessages'
 import OrdersClient from './OrdersClient'
 
 export const dynamic = 'force-dynamic'
@@ -17,6 +19,19 @@ export async function generateMetadata({
   }
 }
 
-export default function OrdersPage() {
-  return <OrdersClient />
+export default async function OrdersPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}) {
+  const { locale } = await params
+  const messages = (await getMessages()) as Record<string, unknown>
+  return (
+    <NextIntlClientProvider
+      locale={locale}
+      messages={buildClientMessages(messages, ['checkout'])}
+    >
+      <OrdersClient />
+    </NextIntlClientProvider>
+  )
 }
