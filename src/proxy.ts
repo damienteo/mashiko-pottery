@@ -22,23 +22,33 @@ function normalizeLocale(locale: string): 'en' | 'ja' | 'zh' {
 
 const supportedLocales = routing.locales
 
-function applyIntl(request: NextRequest) {
-  const acceptLang = request.headers.get('accept-language')
-  const preferredLocale = acceptLang?.split(',')?.[0] ?? routing.defaultLocale
-  const normalizedLocale = normalizeLocale(preferredLocale)
-
+function createLocaleMiddleware(locale: 'en' | 'ja' | 'zh') {
   const resolvedRouting = {
     ...routing,
     locales: supportedLocales,
     defaultLocale: routing.defaultLocale,
     getLocale() {
-      return supportedLocales.includes(normalizedLocale)
-        ? normalizedLocale
-        : routing.defaultLocale
+      return supportedLocales.includes(locale) ? locale : routing.defaultLocale
     },
   }
+  return createMiddleware(resolvedRouting)
+}
 
-  return createMiddleware(resolvedRouting)(request)
+const intlMiddlewares: Record<
+  'en' | 'ja' | 'zh',
+  ReturnType<typeof createMiddleware>
+> = {
+  en: createLocaleMiddleware('en'),
+  ja: createLocaleMiddleware('ja'),
+  zh: createLocaleMiddleware('zh'),
+}
+
+function applyIntl(request: NextRequest) {
+  const acceptLang = request.headers.get('accept-language')
+  const preferredLocale = acceptLang?.split(',')?.[0] ?? routing.defaultLocale
+  const normalizedLocale = normalizeLocale(preferredLocale)
+
+  return intlMiddlewares[normalizedLocale](request)
 }
 
 export default async function proxy(request: NextRequest) {

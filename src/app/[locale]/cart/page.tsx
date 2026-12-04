@@ -1,6 +1,12 @@
 import type { Metadata } from 'next'
-import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { NextIntlClientProvider } from 'next-intl'
+import {
+  getMessages,
+  getTranslations,
+  setRequestLocale,
+} from 'next-intl/server'
 import { routing } from '@/i18n/routing'
+import { buildClientMessages } from '@/lib/i18n/clientMessages'
 import CartClient from './CartClient'
 
 export function generateStaticParams() {
@@ -33,5 +39,13 @@ export default async function CartPage({
 }) {
   const { locale } = await params
   setRequestLocale(locale)
-  return <CartClient />
+  const messages = (await getMessages()) as Record<string, unknown>
+  return (
+    <NextIntlClientProvider
+      locale={locale}
+      messages={buildClientMessages(messages, ['checkout'])}
+    >
+      <CartClient />
+    </NextIntlClientProvider>
+  )
 }

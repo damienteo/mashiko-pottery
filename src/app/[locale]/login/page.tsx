@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
-import { getTranslations } from 'next-intl/server'
+import { NextIntlClientProvider } from 'next-intl'
+import { getMessages, getTranslations } from 'next-intl/server'
 
 import LoginClient from './LoginClient'
 import { routing } from '@/i18n/routing'
+import { buildClientMessages } from '@/lib/i18n/clientMessages'
 import { parseCallbackParam } from '@/lib/i18n/callback'
 import { documentTitle } from '@/lib/catalog/trimAtBoundary'
 
@@ -41,10 +43,18 @@ export default async function LoginPage(context: {
   searchParams: Promise<{ callback?: string; error?: string }>
 }) {
   const { locale } = await context.params
-  const { callback: raw, error } = await context.searchParams
+  const [{ callback: raw, error }, messages] = await Promise.all([
+    context.searchParams,
+    getMessages() as Promise<Record<string, unknown>>,
+  ])
   const callback = parseCallbackParam(raw, `/${locale}`)
 
   return (
-    <LoginClient callback={callback} authCallbackError={error === 'auth'} />
+    <NextIntlClientProvider
+      locale={locale}
+      messages={buildClientMessages(messages, ['register'])}
+    >
+      <LoginClient callback={callback} authCallbackError={error === 'auth'} />
+    </NextIntlClientProvider>
   )
 }

@@ -153,13 +153,13 @@ export const getCachedPotterList = unstable_cache(
     return listPotters(query)
   },
   ['public-potter-list'],
-  { revalidate: 60, tags: ['catalog', 'catalog-potters'] }
+  { revalidate: 3600, tags: ['catalog', 'catalog-potters'] }
 )
 
 export const getCachedPotterById = unstable_cache(
   async (id: number) => getPotterById(id),
   ['public-potter-by-id'],
-  { revalidate: 60, tags: ['catalog', 'catalog-potters'] }
+  { revalidate: 3600, tags: ['catalog', 'catalog-potters'] }
 )
 
 export async function listFeaturedPotters(limit = 3): Promise<Potter[]> {
@@ -191,5 +191,5 @@ export async function listFeaturedPotters(limit = 3): Promise<Potter[]> {
 export const getCachedFeaturedPotters = unstable_cache(
   async (limit = 3) => listFeaturedPotters(limit),
   ['public-featured-potters'],
-  { revalidate: 60, tags: ['catalog', 'catalog-potters'] }
+  { revalidate: 3600, tags: ['catalog', 'catalog-potters'] }
 )

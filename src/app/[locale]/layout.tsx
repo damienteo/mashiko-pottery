@@ -7,6 +7,7 @@ import {
 } from 'next-intl/server'
 import { NextIntlClientProvider, hasLocale } from 'next-intl'
 import { routing } from '@/i18n/routing'
+import { buildClientMessages } from '@/lib/i18n/clientMessages'
 import { buildLocaleAlternates, getBaseUrl } from '@/lib/seo/alternates'
 import { notFound } from 'next/navigation'
 import { SpeedInsights } from '@vercel/speed-insights/next'
@@ -86,28 +87,11 @@ export default async function RootLayout({
   }
   setRequestLocale(locale)
   const messages = (await getMessages()) as Record<string, unknown>
-  const adminMsg = (messages.admin ?? {}) as Record<string, unknown>
-  const sellerMsg = (messages.seller ?? {}) as Record<string, unknown>
 
-  // Ship only namespaces needed by public client components; server-only
-  // namespaces (meta, home, featured, howItWorks, shipping, shippingGuarantee,
-  // testimonials, pages) and full admin/seller bundles stay off public HTML.
-  const clientMessages = {
-    common: messages.common,
-    status: messages.status,
-    cart: messages.cart,
-    checkout: messages.checkout,
-    product: messages.product,
-    products: messages.products,
-    potter: messages.potter,
-    potters: messages.potters,
-    profile: messages.profile,
-    register: messages.register,
-    newsletter: messages.newsletter,
-    footer: messages.footer,
-    admin: { nav: adminMsg.nav },
-    seller: { nav: sellerMsg.nav },
-  }
+  // Ship only namespaces needed by public client components on every page;
+  // route-only namespaces (checkout, register, profile) are provided by their
+  // own route layouts/pages, and server-only namespaces stay off client HTML.
+  const clientMessages = buildClientMessages(messages)
 
   // Latin only: CJK glyphs use the locale system stacks in globals.css.
   // Instantiating Noto here would emit every unicode-range @font-face on

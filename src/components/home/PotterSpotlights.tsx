@@ -61,7 +61,7 @@ export default async function PotterSpotlights({
                     alt={potter.name[locale as keyof typeof potter.name]}
                     fill
                     className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                    sizes="(min-width: 768px) 33vw, 100vw"
+                    sizes="(min-width: 768px) 33vw, 76vw"
                   />
                 </div>
                 <h3 className="text-xl font-serif font-semibold text-stone-900 dark:text-stone-100 mb-1">
