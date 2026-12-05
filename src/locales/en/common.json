@@ -82,5 +82,9 @@
     "uploadFail": "Upload failed. Please try again.",
     "removeImage": "Remove image",
     "ariaAddImage": "Add Image"
+  },
+  "theme": {
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode"
   }
 }

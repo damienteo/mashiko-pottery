@@ -8,6 +8,15 @@
   "error": "提交订单失败，请重试。",
   "loginRequired": "请登录后继续结账。",
   "processing": "正在处理付款…",
+  "promo": {
+    "label": "优惠码",
+    "placeholder": "输入优惠码",
+    "apply": "应用",
+    "applying": "验证中...",
+    "remove": "移除",
+    "discountLabel": "优惠折扣",
+    "invalid": "优惠码无效或已过期"
+  },
   "shipping": {
     "title": "收货地址",
     "fullName": "收件人姓名",

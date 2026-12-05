@@ -82,5 +82,9 @@
     "uploadFail": "アップロードに失敗しました。もう一度お試しください。",
     "removeImage": "画像を削除",
     "ariaAddImage": "画像を追加"
+  },
+  "theme": {
+    "switchToLight": "ライトモードに切り替え",
+    "switchToDark": "ダークモードに切り替え"
   }
 }

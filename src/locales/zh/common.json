@@ -82,5 +82,9 @@
     "uploadFail": "上传失败。请再试一次。",
     "removeImage": "删除图片",
     "ariaAddImage": "添加图片"
+  },
+  "theme": {
+    "switchToLight": "切换到浅色模式",
+    "switchToDark": "切换到深色模式"
   }
 }

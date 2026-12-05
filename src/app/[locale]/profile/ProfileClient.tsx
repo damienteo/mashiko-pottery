@@ -11,6 +11,7 @@ import {
 
 import { useToast } from '@/components/ui/Toast'
 import UserProfileForm, { FormData } from '@/components/forms/UserProfileForm'
+import SavedPiecesSection from '@/components/profile/SavedPiecesSection'
 
 export default function ProfileClient() {
   const t = useTranslations()
@@ -72,18 +73,21 @@ export default function ProfileClient() {
   }
 
   return (
-    <div className="max-w-md mx-auto my-10 sm:my-14 p-6 sm:p-8 border border-stone-200 dark:border-stone-800 rounded-lg bg-white dark:bg-[#201d1a]">
-      <h1 className="text-2xl font-serif font-semibold text-stone-900 dark:text-stone-100 mb-6">
-        {!!userProfile
-          ? t('profile.update.title')
-          : t('register.completeProfile.title')}
-      </h1>
-      <UserProfileForm
-        onSubmit={onSubmit}
-        submitLabel={
-          !!userProfile ? t('profile.update.submit') : t('register.submit')
-        }
-      />
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <div className="max-w-md mx-auto p-6 sm:p-8 border border-stone-200 dark:border-stone-800 rounded-lg bg-white dark:bg-[#201d1a]">
+        <h1 className="text-2xl font-serif font-semibold text-stone-900 dark:text-stone-100 mb-6">
+          {!!userProfile
+            ? t('profile.update.title')
+            : t('register.completeProfile.title')}
+        </h1>
+        <UserProfileForm
+          onSubmit={onSubmit}
+          submitLabel={
+            !!userProfile ? t('profile.update.submit') : t('register.submit')
+          }
+        />
+      </div>
+      <SavedPiecesSection />
     </div>
   )
 }

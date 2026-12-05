@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { handleApiError, parseJsonBody } from '@/lib/api/apiRoute'
 import { jsonErrorResponse } from '@/lib/errors/jsonErrorResponse'
+import { computePromoDiscount, isPromoValidNow } from '@/lib/orders/promo'
 
 interface ValidatePromoBody {
   code?: unknown
@@ -26,23 +27,11 @@ export async function POST(req: NextRequest) {
       where: { code },
     })
 
-    const now = new Date()
-    if (
-      !promo ||
-      !promo.active ||
-      promo.isDraft ||
-      (promo.startsAt && promo.startsAt > now) ||
-      (promo.expiresAt && promo.expiresAt < now) ||
-      (typeof promo.usageLimit === 'number' &&
-        promo.usedCount >= promo.usageLimit)
-    ) {
+    if (!isPromoValidNow(promo)) {
       return jsonErrorResponse('Invalid or expired promo code', 404)
     }
 
-    const rawDiscount = promo.isPercent
-      ? Math.round((subtotal * promo.discount) / 100)
-      : Math.round(promo.discount)
-    const discountAmount = Math.min(subtotal, Math.max(0, rawDiscount))
+    const discountAmount = computePromoDiscount(promo, subtotal)
 
     return NextResponse.json(
       {

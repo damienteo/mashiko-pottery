@@ -12,5 +12,12 @@
   },
   "create": {
     "error": "建立個人資料失敗"
+  },
+  "savedPieces": {
+    "title": "收藏的作品",
+    "empty": "您尚未收藏任何作品。",
+    "browseCta": "浏览作品集",
+    "remove": "移出心愿单",
+    "removed": "已从心愿单移除"
   }
 }

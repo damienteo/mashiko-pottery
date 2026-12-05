@@ -22,6 +22,7 @@ export interface ParsedCheckoutBody {
   paymentMethod: PaymentMethodId
   paymentDetails?: PaymentDetailsInput
   stripePaymentMethodId?: string
+  promoCode?: string
 }
 
 const KONBINI_STORES: readonly KonbiniStoreId[] = [
@@ -131,6 +132,8 @@ export function parseCheckoutBody(body: unknown): ParsedCheckoutBody | null {
 
   const stripePaymentMethodId =
     asTrimmedString(raw.stripePaymentMethodId, 100) || undefined
+  const promoCode =
+    asTrimmedString(raw.promoCode, 64).toUpperCase() || undefined
 
   return {
     items,
@@ -139,5 +142,6 @@ export function parseCheckoutBody(body: unknown): ParsedCheckoutBody | null {
     paymentMethod,
     paymentDetails,
     stripePaymentMethodId,
+    promoCode,
   }
 }
