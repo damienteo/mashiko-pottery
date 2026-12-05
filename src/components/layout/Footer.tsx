@@ -49,6 +49,14 @@ export default async function Footer() {
               </li>
               <li>
                 <IntentLink
+                  href={`/${locale}/glazes`}
+                  className="inline-block py-1 hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4"
+                >
+                  {t('footer.nav.glazes')}
+                </IntentLink>
+              </li>
+              <li>
+                <IntentLink
                   href={`/${locale}/about`}
                   className="inline-block py-1 hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4"
                 >

@@ -25,6 +25,7 @@ import IntentLink from '@/components/ui/IntentLink'
 import SmartImage from '@/components/ui/SmartImage'
 import { useToast } from '@/components/ui/Toast'
 import { formatYen } from '@/utils/format'
+import ApproxPrice from '@/components/currency/ApproxPrice'
 import {
   logAddPaymentInfo,
   logBeginCheckout,
@@ -551,8 +552,12 @@ export default function CartClient() {
               ) : null}
               <div className="flex justify-between text-base font-semibold text-stone-900 dark:text-stone-100">
                 <dt>{t('cart.total')}</dt>
-                <dd className="tabular-nums">
-                  {formatYen(discountedCartTotal)}
+                <dd className="tabular-nums flex items-baseline gap-1.5">
+                  <span>{formatYen(discountedCartTotal)}</span>
+                  <ApproxPrice
+                    amountYen={discountedCartTotal}
+                    locale={locale}
+                  />
                 </dd>
               </div>
             </dl>

@@ -19,6 +19,15 @@
   "shippingLabel": "Dispatch",
   "shippingValue": "Insured from Mashiko",
   "allPottersLink": "Meet all potters →",
+  "follow": {
+    "title": "New kiln firing alerts for {name}",
+    "subtitle": "Get notified when new one-of-a-kind pieces are added from this studio.",
+    "emailPlaceholder": "you@example.com",
+    "cta": "Notify Me",
+    "submitting": "Saving...",
+    "success": "You'll be notified when {name} adds new works.",
+    "error": "Could not save alert. Please check your email."
+  },
   "yes": "Yes",
   "no": "No",
   "createdAt": "Created At",

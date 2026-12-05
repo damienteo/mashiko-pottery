@@ -21,6 +21,7 @@ import {
 import Gallery from '@/components/ui/Gallery'
 import Breadcrumb from '@/components/ui/Breadcrumb'
 import ProductGrid from '@/components/products/ProductGrid'
+import FollowPotterCard from '@/components/potters/FollowPotterCard'
 import PotterProductsCatalog from './PotterProductsCatalog'
 import type { Locale } from '@/types/i18n'
 
@@ -215,6 +216,10 @@ export default async function PotterPage({
               </dd>
             </div>
           </dl>
+          <FollowPotterCard
+            potterId={potter.id}
+            potterName={potter.name[typedLocale]}
+          />
         </div>
       </div>
 
