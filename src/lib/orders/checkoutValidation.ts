@@ -23,6 +23,7 @@ export interface ParsedCheckoutBody {
   paymentMethod: PaymentMethodId
   paymentDetails?: PaymentDetailsInput
   stripePaymentMethodId?: string
+  stripePaymentIntentId?: string
   promoCode?: string
   giftOptions?: GiftOptionsInput
 }
@@ -145,6 +146,15 @@ export function parseCheckoutBody(body: unknown): ParsedCheckoutBody | null {
 
   const stripePaymentMethodId =
     asTrimmedString(raw.stripePaymentMethodId, 100) || undefined
+  const stripePaymentIntentIdRaw = asTrimmedString(
+    raw.stripePaymentIntentId,
+    100
+  )
+  const stripePaymentIntentId = /^pi_[A-Za-z0-9_]+$/.test(
+    stripePaymentIntentIdRaw
+  )
+    ? stripePaymentIntentIdRaw
+    : undefined
   const promoCode =
     asTrimmedString(raw.promoCode, 64).toUpperCase() || undefined
 
@@ -166,6 +176,7 @@ export function parseCheckoutBody(body: unknown): ParsedCheckoutBody | null {
     paymentMethod,
     paymentDetails,
     stripePaymentMethodId,
+    stripePaymentIntentId,
     promoCode,
     giftOptions,
   }
