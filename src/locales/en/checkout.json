@@ -17,6 +17,16 @@
     "discountLabel": "Promo Discount",
     "invalid": "Invalid or expired promo code"
   },
+  "gift": {
+    "sectionTitle": "Gift & Packaging",
+    "giftWrap": "Japanese Noshi Gift Wrap",
+    "giftWrapDesc": "Washi paper wrap with traditional mizuhiki cord",
+    "tomobako": "Signed Tomobako (Paulownia Wood Box)",
+    "tomobakoDesc": "Custom fitted paulownia storage box signed by the studio",
+    "messageLabel": "Gift Message (Optional)",
+    "messagePlaceholder": "Write a note to include with the piece",
+    "feeLabel": "Gift & Packaging"
+  },
   "shipping": {
     "title": "Shipping Address",
     "fullName": "Full Name",

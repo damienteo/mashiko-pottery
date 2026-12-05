@@ -5,7 +5,12 @@ import { handleApiError, parseJsonBody } from '@/lib/api/apiRoute'
 import { jsonErrorResponse } from '@/lib/errors/jsonErrorResponse'
 import { asLocalized, localizedText } from '@/lib/catalog/serialize'
 import { parseCartLocale } from '@/lib/cart/cartValidation'
-import { calculateShippingFee, getPaymentGateway } from '@/lib/payments'
+import {
+  calculateGiftFee,
+  calculateShippingFee,
+  getPaymentGateway,
+} from '@/lib/payments'
+import { sendOrderConfirmationEmail } from '@/lib/email/orderEmails'
 import {
   formatOrderNumber,
   formatShippingAddress,
@@ -134,7 +139,11 @@ export async function POST(req: NextRequest) {
     }
 
     const shippingFee = calculateShippingFee(subtotal, parsed.shippingMethod)
-    const totalAmount = Math.max(0, subtotal - discountAmount + shippingFee)
+    const giftFee = calculateGiftFee(parsed.giftOptions)
+    const totalAmount = Math.max(
+      0,
+      subtotal - discountAmount + shippingFee + giftFee
+    )
 
     const gateway = getPaymentGateway()
     const payment = await gateway.createAndConfirmPayment({
@@ -172,7 +181,10 @@ export async function POST(req: NextRequest) {
           userId: user.id,
           status: orderStatus,
           total: totalAmount,
-          address: formatShippingAddress(parsed.shippingAddress),
+          address: formatShippingAddress(
+            parsed.shippingAddress,
+            parsed.giftOptions
+          ),
           items: {
             create: verifiedItems.map((item) => ({
               productId: item.productId,
@@ -204,6 +216,14 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    if (user.email) {
+      void sendOrderConfirmationEmail({
+        to: user.email,
+        orderNumber: formatOrderNumber(created.id),
+        totalYen: totalAmount,
+      })
+    }
+
     return NextResponse.json(
       {
         id: String(created.id),
@@ -218,6 +238,7 @@ export async function POST(req: NextRequest) {
         discountAmount,
         promoCode: appliedPromo?.code ?? null,
         shippingFee,
+        giftFee,
         totalAmount,
         createdAt: new Date().toISOString(),
       },

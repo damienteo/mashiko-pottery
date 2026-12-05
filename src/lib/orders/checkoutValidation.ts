@@ -1,6 +1,7 @@
 import {
   SUPPORTED_PAYMENT_METHODS,
   SUPPORTED_SHIPPING_METHODS,
+  type GiftOptionsInput,
 } from '@/lib/payments/config'
 import type {
   KonbiniStoreId,
@@ -23,6 +24,7 @@ export interface ParsedCheckoutBody {
   paymentDetails?: PaymentDetailsInput
   stripePaymentMethodId?: string
   promoCode?: string
+  giftOptions?: GiftOptionsInput
 }
 
 const KONBINI_STORES: readonly KonbiniStoreId[] = [
@@ -39,7 +41,10 @@ function asTrimmedString(val: unknown, maxLen = 200): string {
   return val.trim().slice(0, maxLen)
 }
 
-export function formatShippingAddress(addr: ShippingAddress): string {
+export function formatShippingAddress(
+  addr: ShippingAddress,
+  giftOptions?: GiftOptionsInput
+): string {
   const parts = [
     addr.fullName,
     `〒${addr.postalCode}`,
@@ -47,6 +52,10 @@ export function formatShippingAddress(addr: ShippingAddress): string {
     `Tel: ${addr.phone}`,
   ]
   if (addr.notes) parts.push(`Note: ${addr.notes}`)
+  if (giftOptions?.giftWrap) parts.push('Gift Wrap (Noshi)')
+  if (giftOptions?.tomobako) parts.push('Tomobako Wood Box')
+  if (giftOptions?.giftMessage)
+    parts.push(`Gift Msg: ${giftOptions.giftMessage}`)
   return parts.join(' | ')
 }
 
@@ -135,6 +144,17 @@ export function parseCheckoutBody(body: unknown): ParsedCheckoutBody | null {
   const promoCode =
     asTrimmedString(raw.promoCode, 64).toUpperCase() || undefined
 
+  let giftOptions: GiftOptionsInput | undefined
+  if (raw.giftOptions && typeof raw.giftOptions === 'object') {
+    const go = raw.giftOptions as Record<string, unknown>
+    const giftWrap = Boolean(go.giftWrap)
+    const tomobako = Boolean(go.tomobako)
+    const giftMessage = asTrimmedString(go.giftMessage, 200) || undefined
+    if (giftWrap || tomobako || giftMessage) {
+      giftOptions = { giftWrap, tomobako, giftMessage }
+    }
+  }
+
   return {
     items,
     shippingAddress,
@@ -143,5 +163,6 @@ export function parseCheckoutBody(body: unknown): ParsedCheckoutBody | null {
     paymentDetails,
     stripePaymentMethodId,
     promoCode,
+    giftOptions,
   }
 }

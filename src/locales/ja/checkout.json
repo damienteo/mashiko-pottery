@@ -17,6 +17,16 @@
     "discountLabel": "割引",
     "invalid": "無効または期限切れのコードです"
   },
+  "gift": {
+    "sectionTitle": "ギフト・桐箱オプション",
+    "giftWrap": "和紙ラッピング（熨斗対応）",
+    "giftWrapDesc": "伝統的な水引と和紙による丁寧なギフト包装",
+    "tomobako": "共箱（桐箱・窯元署名入り）",
+    "tomobakoDesc": "作品に合わせた特注の桐箱（作家・窯元の箱書き付き）",
+    "messageLabel": "ギフトメッセージ（任意）",
+    "messagePlaceholder": "同封するメッセージをご記入ください",
+    "feeLabel": "ギフト・梱包"
+  },
   "shipping": {
     "title": "お届け先住所",
     "fullName": "お名前",

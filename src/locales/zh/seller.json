@@ -2,7 +2,24 @@
   "nav": {
     "profile": "个人资料",
     "inventory": "库存管理",
+    "orders": "订单发货",
     "payoutHistory": "付款历史"
+  },
+  "orders": {
+    "title": "待发货订单",
+    "description": "打包手工作品并录入快递追踪单号。",
+    "empty": "暂无需要发货的订单。",
+    "statusLabel": "发货状态",
+    "trackingPlaceholder": "物流单号（如 Yamato / EMS）",
+    "save": "更新",
+    "saving": "保存中...",
+    "saveSuccess": "发货状态已更新",
+    "saveError": "更新失败，请重试",
+    "statuses": {
+      "processing": "处理中",
+      "packed": "已打包",
+      "shipped": "已发货"
+    }
   },
   "profile": {
     "title": "个人资料",
