@@ -481,9 +481,11 @@ export default function CheckoutForm({
                 <label htmlFor="chk-cardnum" className={labelClass}>
                   {t('payment.cardNumber')} *
                 </label>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">
-                  {cardBrand}
-                </span>
+                {cardNumber.trim() ? (
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                    {cardBrand}
+                  </span>
+                ) : null}
               </div>
               <input
                 id="chk-cardnum"

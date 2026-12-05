@@ -297,13 +297,13 @@ export default function Navbar() {
               </svg>
             </button>
           </div>
-          <nav className="flex-1 flex flex-col justify-between overflow-y-auto">
+          <nav className="flex-1 flex flex-col justify-between overflow-y-auto overflow-x-hidden">
             <ul className="space-y-1">
               <li>
                 <Link
                   href={`/${locale}/products`}
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center min-h-11 px-3 -mx-3 rounded-md text-base font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors"
+                  className="flex items-center min-h-11 px-3 rounded-md text-base font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors"
                 >
                   {t('products.title')}
                 </Link>
@@ -312,7 +312,7 @@ export default function Navbar() {
                 <Link
                   href={`/${locale}/potters`}
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center min-h-11 px-3 -mx-3 rounded-md text-base font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors"
+                  className="flex items-center min-h-11 px-3 rounded-md text-base font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors"
                 >
                   {t('potters.title')}
                 </Link>
@@ -321,7 +321,7 @@ export default function Navbar() {
                 <Link
                   href={`/${locale}/cart`}
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center min-h-11 px-3 -mx-3 rounded-md text-base font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors tabular-nums"
+                  className="flex items-center min-h-11 px-3 rounded-md text-base font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors tabular-nums"
                 >
                   {t('cart.title')}
                   {hasMounted ? ` (${cartCount})` : ''}
@@ -363,7 +363,7 @@ export default function Navbar() {
                     <Link
                       href={`/${locale}/orders`}
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center min-h-11 px-3 -mx-3 rounded-md text-base font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors"
+                      className="flex items-center min-h-11 px-3 rounded-md text-base font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors"
                     >
                       {t('checkout.history.link')}
                     </Link>
@@ -372,7 +372,7 @@ export default function Navbar() {
                     <Link
                       href={`/${locale}/profile`}
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center min-h-11 px-3 -mx-3 rounded-md text-base font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors"
+                      className="flex items-center min-h-11 px-3 rounded-md text-base font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors"
                     >
                       {t('profile.link')}
                     </Link>
@@ -384,7 +384,7 @@ export default function Navbar() {
                     <Link
                       href={`/${locale}/login`}
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center min-h-11 px-3 -mx-3 rounded-md text-base font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors"
+                      className="flex items-center min-h-11 px-3 rounded-md text-base font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors"
                     >
                       {t('common.login.title')}
                     </Link>
@@ -393,7 +393,7 @@ export default function Navbar() {
                     <Link
                       href={`/${locale}/register/entry`}
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center min-h-11 px-3 -mx-3 rounded-md text-base font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors"
+                      className="flex items-center min-h-11 px-3 rounded-md text-base font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors"
                     >
                       {t('register.title')}
                     </Link>
@@ -401,11 +401,11 @@ export default function Navbar() {
                 </>
               )}
             </ul>
-            <div className="pt-4 mt-4 border-t border-stone-200 dark:border-stone-800 space-y-3">
-              <div className="flex items-center gap-2">
+            <div className="pt-4 mt-4 border-t border-stone-200 dark:border-stone-800 space-y-3 min-w-0">
+              <div className="flex items-center gap-2 min-w-0">
                 <ThemeToggle className="min-h-11 min-w-11 shrink-0" />
                 <Suspense fallback={null}>
-                  <LanguageSelector className="w-full min-h-11 text-sm" />
+                  <LanguageSelector className="w-full max-w-full min-h-11 text-sm" />
                 </Suspense>
               </div>
               {authUser && (

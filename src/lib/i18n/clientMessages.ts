@@ -21,11 +21,19 @@ export function buildClientMessages(
   const adminMsg = (messages.admin ?? {}) as Record<string, unknown>
   const sellerMsg = (messages.seller ?? {}) as Record<string, unknown>
   const registerMsg = (messages.register ?? {}) as Record<string, unknown>
+  const checkoutMsg = (messages.checkout ?? {}) as Record<string, unknown>
+  const checkoutHistoryMsg = (checkoutMsg.history ?? {}) as Record<
+    string,
+    unknown
+  >
+  const profileMsg = (messages.profile ?? {}) as Record<string, unknown>
 
   const result: Record<string, unknown> = {
     admin: { nav: adminMsg.nav },
     seller: { nav: sellerMsg.nav },
     register: { title: registerMsg.title },
+    checkout: { history: { link: checkoutHistoryMsg.link } },
+    profile: { link: profileMsg.link },
   }
 
   for (const ns of [...BASE_CLIENT_NAMESPACES, ...extraNamespaces]) {
