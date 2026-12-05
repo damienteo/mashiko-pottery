@@ -1,6 +1,6 @@
 'use client'
 
-import { FormEvent, useEffect, useState } from 'react'
+import { FormEvent, useEffect, useRef, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useAppSelector } from '@/store/hooks'
 import { selectCurrentUser } from '@/store/user/authSlice'
@@ -26,12 +26,14 @@ export default function FollowPotterCard({
   const [email, setEmail] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [subscribed, setSubscribed] = useState(false)
+  const hasPrefilledRef = useRef(false)
 
   useEffect(() => {
-    if (currentUser?.email && !email) {
+    if (currentUser?.email && !hasPrefilledRef.current) {
+      hasPrefilledRef.current = true
       setEmail(currentUser.email)
     }
-  }, [currentUser?.email, email])
+  }, [currentUser?.email])
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
