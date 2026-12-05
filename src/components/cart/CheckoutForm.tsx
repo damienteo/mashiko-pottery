@@ -5,9 +5,13 @@ import { useTranslations } from 'next-intl'
 import Button from '@/components/ui/Button'
 import { formatYen } from '@/utils/format'
 import {
+  calculateGiftFee,
   calculateShippingFee,
   FREE_STANDARD_SHIPPING_THRESHOLD_YEN,
+  GIFT_WRAP_FEE_YEN,
   SHIPPING_RATES_YEN,
+  TOMOBAKO_FEE_YEN,
+  type GiftOptionsInput,
 } from '@/lib/payments/config'
 import type {
   KonbiniStoreId,
@@ -24,6 +28,7 @@ export interface CheckoutSubmitPayload {
   paymentMethod: PaymentMethodId
   paymentDetails?: PaymentDetailsInput
   promoCode?: string
+  giftOptions?: GiftOptionsInput
 }
 
 interface CheckoutFormProps {
@@ -99,11 +104,18 @@ export default function CheckoutForm({
   const [konbiniStore, setKonbiniStore] =
     useState<KonbiniStoreId>('seven_eleven')
   const [paypalEmail, setPaypalEmail] = useState(defaultEmail)
+  const [giftWrap, setGiftWrap] = useState(false)
+  const [tomobako, setTomobako] = useState(false)
+  const [giftMessage, setGiftMessage] = useState('')
   const [formError, setFormError] = useState<string | null>(null)
 
   const shippingFee = calculateShippingFee(subtotal, shippingMethod)
+  const giftFee = calculateGiftFee({ giftWrap, tomobako })
   const effectiveDiscount = Math.min(subtotal, Math.max(0, discountAmount))
-  const totalAmount = Math.max(0, subtotal - effectiveDiscount + shippingFee)
+  const totalAmount = Math.max(
+    0,
+    subtotal - effectiveDiscount + shippingFee + giftFee
+  )
 
   const inputClass =
     'w-full px-3 py-2 border border-stone-300 dark:border-stone-700 rounded-md bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 text-sm focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300'
@@ -168,6 +180,14 @@ export default function CheckoutForm({
       paymentMethod,
       paymentDetails,
       promoCode,
+      giftOptions:
+        giftWrap || tomobako || giftMessage.trim()
+          ? {
+              giftWrap,
+              tomobako,
+              giftMessage: giftMessage.trim() || undefined,
+            }
+          : undefined,
     })
   }
 
@@ -405,6 +425,75 @@ export default function CheckoutForm({
               {t('delivery.standardDesc')}
             </p>
           )}
+      </section>
+
+      {/* Gift & Packaging */}
+      <section className="rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#201d1a] p-5 sm:p-6 space-y-3">
+        <h3 className="text-lg font-serif font-semibold text-stone-900 dark:text-stone-100">
+          {t('gift.sectionTitle')}
+        </h3>
+        <div className="space-y-2.5">
+          <label className="flex items-start justify-between gap-3 rounded-md border border-stone-200 dark:border-stone-800 p-3.5 cursor-pointer hover:border-stone-300 dark:hover:border-stone-700 transition-colors">
+            <div className="flex items-start gap-2.5">
+              <input
+                type="checkbox"
+                checked={giftWrap}
+                onChange={(e) => setGiftWrap(e.target.checked)}
+                className="mt-1"
+              />
+              <div>
+                <div className="text-sm font-medium text-stone-900 dark:text-stone-100">
+                  {t('gift.giftWrap')}
+                </div>
+                <div className="text-xs text-stone-500 dark:text-stone-400">
+                  {t('gift.giftWrapDesc')}
+                </div>
+              </div>
+            </div>
+            <span className="text-sm font-medium text-stone-900 dark:text-stone-100 tabular-nums shrink-0">
+              +{formatYen(GIFT_WRAP_FEE_YEN)}
+            </span>
+          </label>
+
+          <label className="flex items-start justify-between gap-3 rounded-md border border-stone-200 dark:border-stone-800 p-3.5 cursor-pointer hover:border-stone-300 dark:hover:border-stone-700 transition-colors">
+            <div className="flex items-start gap-2.5">
+              <input
+                type="checkbox"
+                checked={tomobako}
+                onChange={(e) => setTomobako(e.target.checked)}
+                className="mt-1"
+              />
+              <div>
+                <div className="text-sm font-medium text-stone-900 dark:text-stone-100">
+                  {t('gift.tomobako')}
+                </div>
+                <div className="text-xs text-stone-500 dark:text-stone-400">
+                  {t('gift.tomobakoDesc')}
+                </div>
+              </div>
+            </div>
+            <span className="text-sm font-medium text-stone-900 dark:text-stone-100 tabular-nums shrink-0">
+              +{formatYen(TOMOBAKO_FEE_YEN)}
+            </span>
+          </label>
+        </div>
+
+        {(giftWrap || tomobako) && (
+          <div>
+            <label htmlFor="chk-giftmsg" className={labelClass}>
+              {t('gift.messageLabel')}
+            </label>
+            <textarea
+              id="chk-giftmsg"
+              rows={2}
+              maxLength={200}
+              value={giftMessage}
+              onChange={(e) => setGiftMessage(e.target.value)}
+              placeholder={t('gift.messagePlaceholder')}
+              className={inputClass}
+            />
+          </div>
+        )}
       </section>
 
       {/* Payment Method */}
@@ -647,6 +736,12 @@ export default function CheckoutForm({
               {shippingFee === 0 ? t('delivery.free') : formatYen(shippingFee)}
             </span>
           </div>
+          {giftFee > 0 ? (
+            <div className="flex justify-between text-stone-600 dark:text-stone-400">
+              <span>{t('gift.feeLabel')}</span>
+              <span className="tabular-nums">{formatYen(giftFee)}</span>
+            </div>
+          ) : null}
           <div className="flex justify-between text-base font-semibold text-stone-900 dark:text-stone-100 pt-1">
             <span>{t('confirmation.total')}</span>
             <span className="tabular-nums">{formatYen(totalAmount)}</span>

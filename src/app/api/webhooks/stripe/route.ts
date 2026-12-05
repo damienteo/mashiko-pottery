@@ -1,6 +1,8 @@
 import crypto from 'crypto'
 import { NextRequest, NextResponse } from 'next/server'
+import { prisma } from '@/lib/prisma'
 import { jsonErrorResponse } from '@/lib/errors/jsonErrorResponse'
+import { revalidateCatalog } from '@/lib/catalog/revalidate'
 
 const MAX_TOLERANCE_SECONDS = 300
 
@@ -52,18 +54,49 @@ export async function POST(req: NextRequest) {
     return jsonErrorResponse('Invalid Stripe signature', 400)
   }
 
-  let event: { type?: string; data?: { object?: { id?: string } } }
+  let event: {
+    type?: string
+    data?: { object?: { id?: string; metadata?: { orderId?: string } } }
+  }
   try {
-    event = JSON.parse(rawBody) as {
-      type?: string
-      data?: { object?: { id?: string } }
-    }
+    event = JSON.parse(rawBody) as typeof event
   } catch {
     return jsonErrorResponse('Invalid JSON payload', 400)
   }
 
-  // Acknowledge supported payment_intent events; order records are reconciled
-  // via orderReference metadata when live Stripe Elements checkout is active.
+  const orderIdRaw = event.data?.object?.metadata?.orderId
+  const orderId = orderIdRaw ? Number(orderIdRaw) : NaN
+  if (Number.isInteger(orderId) && orderId > 0) {
+    if (event.type === 'payment_intent.succeeded') {
+      const updated = await prisma.$transaction(async (tx) => {
+        const res = await tx.order.updateMany({
+          where: { id: orderId, status: 'Pending' },
+          data: { status: 'Processing' },
+        })
+        if (res.count === 0) return []
+        const items = await tx.orderItem.findMany({
+          where: { orderId },
+          select: { productId: true, quantity: true },
+        })
+        for (const item of items) {
+          await tx.product.updateMany({
+            where: { id: item.productId, stock: { gte: item.quantity } },
+            data: { stock: { decrement: item.quantity } },
+          })
+        }
+        return items
+      })
+      for (const item of updated) {
+        revalidateCatalog({ productId: item.productId })
+      }
+    } else if (event.type === 'payment_intent.payment_failed') {
+      await prisma.order.updateMany({
+        where: { id: orderId, status: 'Pending' },
+        data: { status: 'Payment Failed' },
+      })
+    }
+  }
+
   return NextResponse.json(
     {
       received: true,

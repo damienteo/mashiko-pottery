@@ -2,7 +2,24 @@
   "nav": {
     "profile": "プロフィール",
     "inventory": "在庫管理",
+    "orders": "注文・発送",
     "payoutHistory": "支払い履歴"
+  },
+  "orders": {
+    "title": "発送待ちの注文",
+    "description": "作品の梱包と追跡番号の登録を行います。",
+    "empty": "現在、対応が必要な注文はありません。",
+    "statusLabel": "発送ステータス",
+    "trackingPlaceholder": "追跡番号（ヤマト運輸 / EMSなど）",
+    "save": "更新",
+    "saving": "保存中...",
+    "saveSuccess": "発送ステータスを更新しました",
+    "saveError": "更新に失敗しました",
+    "statuses": {
+      "processing": "処理中",
+      "packed": "梱包済み",
+      "shipped": "発送済み"
+    }
   },
   "profile": {
     "title": "プロフィール",

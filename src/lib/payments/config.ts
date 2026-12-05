@@ -1,6 +1,22 @@
 import type { PaymentMethodId, PaymentMode, ShippingMethodId } from './types'
 
 export const FREE_STANDARD_SHIPPING_THRESHOLD_YEN = 20000
+export const GIFT_WRAP_FEE_YEN = 600
+export const TOMOBAKO_FEE_YEN = 2800
+
+export interface GiftOptionsInput {
+  giftWrap?: boolean
+  tomobako?: boolean
+  giftMessage?: string
+}
+
+export function calculateGiftFee(options?: GiftOptionsInput): number {
+  if (!options) return 0
+  return (
+    (options.giftWrap ? GIFT_WRAP_FEE_YEN : 0) +
+    (options.tomobako ? TOMOBAKO_FEE_YEN : 0)
+  )
+}
 
 export const SHIPPING_RATES_YEN: Record<ShippingMethodId, number> = {
   standard: 1200,

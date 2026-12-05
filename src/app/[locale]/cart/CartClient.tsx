@@ -194,6 +194,7 @@ export default function CartClient() {
             paymentMethod: payload.paymentMethod,
             paymentDetails: payload.paymentDetails,
             promoCode: payload.promoCode ?? appliedPromo?.code,
+            giftOptions: payload.giftOptions,
           }),
         }
       )

@@ -2,7 +2,24 @@
   "nav": {
     "profile": "Profile",
     "inventory": "Inventory",
+    "orders": "Orders",
     "payoutHistory": "Payout History"
+  },
+  "orders": {
+    "title": "Orders to Ship",
+    "description": "Pack handmade pieces and enter shipping tracking numbers.",
+    "empty": "No orders to fulfill yet.",
+    "statusLabel": "Fulfillment Status",
+    "trackingPlaceholder": "Tracking number (e.g. Yamato / EMS)",
+    "save": "Update",
+    "saving": "Saving...",
+    "saveSuccess": "Fulfillment status updated",
+    "saveError": "Could not update order",
+    "statuses": {
+      "processing": "Processing",
+      "packed": "Packed",
+      "shipped": "Shipped"
+    }
   },
   "profile": {
     "title": "Profile",

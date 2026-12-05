@@ -27,6 +27,10 @@ jest.mock('@/lib/supabase/server', () => ({
   }),
 }))
 
+jest.mock('@/lib/catalog/revalidate', () => ({
+  revalidateCatalog: jest.fn(),
+}))
+
 import { POST as postInquiry } from '@/app/api/inquiries/route'
 import { POST as postNewsletter } from '@/app/api/newsletter/route'
 import { POST as postStripeWebhook } from '@/app/api/webhooks/stripe/route'

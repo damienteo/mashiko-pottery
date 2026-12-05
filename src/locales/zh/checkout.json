@@ -17,6 +17,16 @@
     "discountLabel": "优惠折扣",
     "invalid": "优惠码无效或已过期"
   },
+  "gift": {
+    "sectionTitle": "礼品包装与桐木盒",
+    "giftWrap": "日式和纸礼品包装（熨斗）",
+    "giftWrapDesc": "采用传统和纸与水引绳结精致包装",
+    "tomobako": "签名共箱（定制桐木收纳盒）",
+    "tomobakoDesc": "由工作室署名的定制桐木盒，适合收藏与赠礼",
+    "messageLabel": "礼品留言（选填）",
+    "messagePlaceholder": "写下随作品附带的祝福语",
+    "feeLabel": "礼品与包装"
+  },
   "shipping": {
     "title": "收货地址",
     "fullName": "收件人姓名",
