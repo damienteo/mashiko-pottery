@@ -173,7 +173,7 @@ export default async function ProductDetails({
                   {t('inStock', { count: product.stock })}
                 </span>
                 {product.stock === 1 && (
-                  <span className="text-xs font-medium text-[#9A4D2A] dark:text-[#d47b52]">
+                  <span className="text-xs font-medium text-[#9A4D2A] dark:text-[#e39169]">
                     {t('oneOfAKind')}
                   </span>
                 )}

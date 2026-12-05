@@ -96,7 +96,7 @@ export default function AddToCartControls({
   }
 
   return (
-    <div className="flex-1 flex flex-wrap items-stretch gap-3 min-w-[240px]">
+    <div className="flex-1 flex flex-wrap items-stretch gap-3 min-w-[300px]">
       <div
         className="inline-flex h-12 items-center rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#1f1c19]"
         aria-label={t('quantity')}
@@ -129,7 +129,7 @@ export default function AddToCartControls({
         variant="primary"
         disabled={soldOut}
         onClick={handleAddToCart}
-        className="flex-1 h-12 px-6 text-sm sm:text-base font-medium gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="flex-1 min-w-[160px] whitespace-nowrap h-12 px-6 text-sm sm:text-base font-medium gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         <svg
           aria-hidden="true"
