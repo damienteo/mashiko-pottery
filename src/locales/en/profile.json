@@ -12,5 +12,12 @@
   },
   "create": {
     "error": "Profile creation failed"
+  },
+  "savedPieces": {
+    "title": "Saved Pieces",
+    "empty": "You haven't saved any pieces yet.",
+    "browseCta": "Browse Collection",
+    "remove": "Remove from wishlist",
+    "removed": "Removed from wishlist"
   }
 }

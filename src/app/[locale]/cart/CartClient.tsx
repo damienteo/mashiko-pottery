@@ -77,6 +77,15 @@ export default function CartClient() {
   const [confirmedOrder, setConfirmedOrder] = useState<ConfirmedOrder | null>(
     null
   )
+  const [promoInput, setPromoInput] = useState('')
+  const [appliedPromo, setAppliedPromo] = useState<{
+    code: string
+    discount: number
+    isPercent: boolean
+    discountAmount: number
+  } | null>(null)
+  const [promoError, setPromoError] = useState<string | null>(null)
+  const [isApplyingPromo, setIsApplyingPromo] = useState(false)
 
   const hasTrackedCartView = useRef(false)
 
@@ -113,6 +122,48 @@ export default function CartClient() {
     }
   }, [dispatch, user, locale, fetchedLocale])
 
+  const handleApplyPromo = async (e: React.FormEvent) => {
+    e.preventDefault()
+    const code = promoInput.trim()
+    if (!code || isApplyingPromo) return
+    setPromoError(null)
+    setIsApplyingPromo(true)
+    try {
+      const res = await fetch('/api/promo/validate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code, subtotal: cartTotal }),
+      })
+      if (!res.ok) {
+        setAppliedPromo(null)
+        setPromoError(t('checkout.promo.invalid'))
+        return
+      }
+      const data = (await res.json()) as {
+        code: string
+        discount: number
+        isPercent: boolean
+        discountAmount: number
+      }
+      setAppliedPromo(data)
+      setPromoInput('')
+    } catch {
+      setPromoError(t('checkout.promo.invalid'))
+    } finally {
+      setIsApplyingPromo(false)
+    }
+  }
+
+  const effectiveDiscount = appliedPromo
+    ? Math.min(
+        cartTotal,
+        appliedPromo.isPercent
+          ? Math.round((cartTotal * appliedPromo.discount) / 100)
+          : Math.round(appliedPromo.discount)
+      )
+    : 0
+  const discountedCartTotal = Math.max(0, cartTotal - effectiveDiscount)
+
   const handlePurchase = async (payload: CheckoutSubmitPayload) => {
     if (isSubmitting || items.length === 0) return
     setIsSubmitting(true)
@@ -141,6 +192,7 @@ export default function CartClient() {
             shippingMethod: payload.shippingMethod,
             paymentMethod: payload.paymentMethod,
             paymentDetails: payload.paymentDetails,
+            promoCode: payload.promoCode ?? appliedPromo?.code,
           }),
         }
       )
@@ -353,6 +405,8 @@ export default function CartClient() {
             {isCheckingOut && user ? (
               <CheckoutForm
                 subtotal={cartTotal}
+                discountAmount={effectiveDiscount}
+                promoCode={appliedPromo?.code}
                 defaultEmail={user.email ?? ''}
                 userProfile={userProfile}
                 isSubmitting={isSubmitting}
@@ -485,11 +539,86 @@ export default function CartClient() {
                 <dt>{t('cart.quantity')}</dt>
                 <dd className="tabular-nums">{cartCount}</dd>
               </div>
+              {effectiveDiscount > 0 && appliedPromo ? (
+                <div className="flex justify-between text-emerald-700 dark:text-emerald-400">
+                  <dt>
+                    {t('checkout.promo.discountLabel')} ({appliedPromo.code})
+                  </dt>
+                  <dd className="tabular-nums">
+                    −{formatYen(effectiveDiscount)}
+                  </dd>
+                </div>
+              ) : null}
               <div className="flex justify-between text-base font-semibold text-stone-900 dark:text-stone-100">
                 <dt>{t('cart.total')}</dt>
-                <dd className="tabular-nums">{formatYen(cartTotal)}</dd>
+                <dd className="tabular-nums">
+                  {formatYen(discountedCartTotal)}
+                </dd>
               </div>
             </dl>
+
+            {appliedPromo ? (
+              <div className="flex items-center justify-between gap-2 rounded-md border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/70 dark:bg-emerald-950/30 px-3 py-2 text-xs">
+                <span className="font-mono font-semibold text-emerald-800 dark:text-emerald-300">
+                  {appliedPromo.code}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAppliedPromo(null)
+                    setPromoError(null)
+                  }}
+                  className="font-medium text-stone-600 dark:text-stone-300 hover:underline cursor-pointer"
+                >
+                  {t('checkout.promo.remove')}
+                </button>
+              </div>
+            ) : (
+              <form
+                onSubmit={(e) => {
+                  void handleApplyPromo(e)
+                }}
+                className="space-y-1.5"
+              >
+                <label
+                  htmlFor="cart-promo-input"
+                  className="block text-xs font-medium text-stone-700 dark:text-stone-300"
+                >
+                  {t('checkout.promo.label')}
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    id="cart-promo-input"
+                    type="text"
+                    value={promoInput}
+                    onChange={(e) => {
+                      setPromoInput(e.target.value)
+                      if (promoError) setPromoError(null)
+                    }}
+                    placeholder={t('checkout.promo.placeholder')}
+                    className="flex-1 min-w-0 h-9 px-3 rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
+                  />
+                  <Button
+                    type="submit"
+                    variant="secondary"
+                    disabled={isApplyingPromo || !promoInput.trim()}
+                    className="h-9 px-3 text-xs shrink-0"
+                  >
+                    {isApplyingPromo
+                      ? t('checkout.promo.applying')
+                      : t('checkout.promo.apply')}
+                  </Button>
+                </div>
+                {promoError ? (
+                  <p
+                    role="alert"
+                    className="text-xs text-red-700 dark:text-red-400"
+                  >
+                    {promoError}
+                  </p>
+                ) : null}
+              </form>
+            )}
 
             <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
               {t('cart.shippingNote')}

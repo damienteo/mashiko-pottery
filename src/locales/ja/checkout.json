@@ -8,6 +8,15 @@
   "error": "注文の処理に失敗しました。もう一度お試しください。",
   "loginRequired": "チェックアウトに進むにはログインしてください。",
   "processing": "決済を処理中…",
+  "promo": {
+    "label": "プロモーションコード",
+    "placeholder": "コードを入力",
+    "apply": "適用",
+    "applying": "確認中...",
+    "remove": "削除",
+    "discountLabel": "割引",
+    "invalid": "無効または期限切れのコードです"
+  },
   "shipping": {
     "title": "お届け先住所",
     "fullName": "お名前",

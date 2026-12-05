@@ -11,6 +11,7 @@ import {
   formatShippingAddress,
   parseCheckoutBody,
 } from '@/lib/orders/checkoutValidation'
+import { computePromoDiscount, isPromoValidNow } from '@/lib/orders/promo'
 import { revalidateCatalog } from '@/lib/catalog/revalidate'
 
 export async function GET(req: NextRequest) {
@@ -110,8 +111,30 @@ export async function POST(req: NextRequest) {
       (sum, item) => sum + item.unitPrice * item.quantity,
       0
     )
+
+    let appliedPromo: {
+      id: number
+      code: string
+      usageLimit: number | null
+    } | null = null
+    let discountAmount = 0
+    if (parsed.promoCode) {
+      const promo = await prisma.promoCode.findUnique({
+        where: { code: parsed.promoCode },
+      })
+      if (!isPromoValidNow(promo)) {
+        return jsonErrorResponse('Invalid or expired promo code', 400)
+      }
+      discountAmount = computePromoDiscount(promo, subtotal)
+      appliedPromo = {
+        id: promo.id,
+        code: promo.code,
+        usageLimit: promo.usageLimit,
+      }
+    }
+
     const shippingFee = calculateShippingFee(subtotal, parsed.shippingMethod)
-    const totalAmount = subtotal + shippingFee
+    const totalAmount = Math.max(0, subtotal - discountAmount + shippingFee)
 
     const gateway = getPaymentGateway()
     const payment = await gateway.createAndConfirmPayment({
@@ -129,6 +152,21 @@ export async function POST(req: NextRequest) {
       payment.status === 'succeeded' ? 'Processing' : 'Pending'
 
     const created = await prisma.$transaction(async (tx) => {
+      if (appliedPromo) {
+        const promoUpdate = await tx.promoCode.updateMany({
+          where: {
+            id: appliedPromo.id,
+            ...(typeof appliedPromo.usageLimit === 'number'
+              ? { usedCount: { lt: appliedPromo.usageLimit } }
+              : {}),
+          },
+          data: { usedCount: { increment: 1 } },
+        })
+        if (promoUpdate.count === 0) {
+          throw new Error('PROMO_USAGE_EXCEEDED')
+        }
+      }
+
       const order = await tx.order.create({
         data: {
           userId: user.id,
@@ -177,6 +215,8 @@ export async function POST(req: NextRequest) {
         shippingAddress: parsed.shippingAddress,
         items: verifiedItems,
         subtotal,
+        discountAmount,
+        promoCode: appliedPromo?.code ?? null,
         shippingFee,
         totalAmount,
         createdAt: new Date().toISOString(),
@@ -184,6 +224,9 @@ export async function POST(req: NextRequest) {
       { status: 201 }
     )
   } catch (err) {
+    if (err instanceof Error && err.message === 'PROMO_USAGE_EXCEEDED') {
+      return jsonErrorResponse('Invalid or expired promo code', 400)
+    }
     return handleApiError(err, 'Failed to place order', 'Error placing order:')
   }
 }

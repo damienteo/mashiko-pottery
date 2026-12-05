@@ -1,5 +1,6 @@
 /* globals.css */
 @import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   /* next/font sets --font-inter and --font-playfair on <html>. Locale CJK
@@ -18,17 +19,16 @@
 /* 3) Wire them up at the root: */
 @layer base {
   :root {
-    color-scheme: light dark;
+    color-scheme: light;
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --color-bg: #161412;
-      --color-surface: #201d1a;
-      --color-text: #f5f2ed;
-      --color-primary: #e7e2da;
-      --color-accent: #d47b52;
-    }
+  :root.dark {
+    color-scheme: dark;
+    --color-bg: #161412;
+    --color-surface: #201d1a;
+    --color-text: #f5f2ed;
+    --color-primary: #e7e2da;
+    --color-accent: #d47b52;
   }
 
   html {

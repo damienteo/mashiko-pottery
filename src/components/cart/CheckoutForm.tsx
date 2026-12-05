@@ -23,10 +23,13 @@ export interface CheckoutSubmitPayload {
   shippingMethod: ShippingMethodId
   paymentMethod: PaymentMethodId
   paymentDetails?: PaymentDetailsInput
+  promoCode?: string
 }
 
 interface CheckoutFormProps {
   subtotal: number
+  discountAmount?: number
+  promoCode?: string
   defaultEmail: string
   userProfile: UserProfile | null
   isSubmitting: boolean
@@ -57,6 +60,8 @@ function formatExpiry(value: string): string {
 
 export default function CheckoutForm({
   subtotal,
+  discountAmount = 0,
+  promoCode,
   defaultEmail,
   userProfile,
   isSubmitting,
@@ -97,7 +102,8 @@ export default function CheckoutForm({
   const [formError, setFormError] = useState<string | null>(null)
 
   const shippingFee = calculateShippingFee(subtotal, shippingMethod)
-  const totalAmount = subtotal + shippingFee
+  const effectiveDiscount = Math.min(subtotal, Math.max(0, discountAmount))
+  const totalAmount = Math.max(0, subtotal - effectiveDiscount + shippingFee)
 
   const inputClass =
     'w-full px-3 py-2 border border-stone-300 dark:border-stone-700 rounded-md bg-white dark:bg-[#161412] text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 text-sm focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300'
@@ -161,6 +167,7 @@ export default function CheckoutForm({
       shippingMethod,
       paymentMethod,
       paymentDetails,
+      promoCode,
     })
   }
 
@@ -623,6 +630,17 @@ export default function CheckoutForm({
             <span>{t('delivery.subtotal')}</span>
             <span className="tabular-nums">{formatYen(subtotal)}</span>
           </div>
+          {effectiveDiscount > 0 ? (
+            <div className="flex justify-between text-emerald-700 dark:text-emerald-400">
+              <span>
+                {t('promo.discountLabel')}
+                {promoCode ? ` (${promoCode})` : ''}
+              </span>
+              <span className="tabular-nums">
+                −{formatYen(effectiveDiscount)}
+              </span>
+            </div>
+          ) : null}
           <div className="flex justify-between text-stone-600 dark:text-stone-400">
             <span>{t('delivery.shippingFee')}</span>
             <span className="tabular-nums">

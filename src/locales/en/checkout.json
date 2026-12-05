@@ -8,6 +8,15 @@
   "error": "Failed to place order. Please try again.",
   "loginRequired": "Please sign in to proceed to checkout.",
   "processing": "Processing payment…",
+  "promo": {
+    "label": "Promo Code",
+    "placeholder": "Enter code",
+    "apply": "Apply",
+    "applying": "Applying...",
+    "remove": "Remove",
+    "discountLabel": "Promo Discount",
+    "invalid": "Invalid or expired promo code"
+  },
   "shipping": {
     "title": "Shipping Address",
     "fullName": "Full Name",

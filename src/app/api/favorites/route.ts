@@ -4,10 +4,13 @@ import { createClient } from '@/lib/supabase/server'
 import { requireAuthUser } from '@/lib/auth/apiAuth'
 import { handleApiError, parseJsonBody } from '@/lib/api/apiRoute'
 import { jsonErrorResponse } from '@/lib/errors/jsonErrorResponse'
+import { serializeProduct } from '@/lib/catalog/serialize'
 
 export async function GET(req: NextRequest) {
   try {
     const productIdParam = req.nextUrl.searchParams.get('productId')
+    const includeProducts =
+      req.nextUrl.searchParams.get('include') === 'products'
     const supabase = await createClient()
     const {
       data: { user },
@@ -15,7 +18,23 @@ export async function GET(req: NextRequest) {
 
     if (!user) {
       return NextResponse.json(
-        productIdParam ? { favorited: false } : { productIds: [] },
+        productIdParam
+          ? { favorited: false }
+          : includeProducts
+            ? { products: [] }
+            : { productIds: [] },
+        { status: 200 }
+      )
+    }
+
+    if (includeProducts) {
+      const favorites = await prisma.favorite.findMany({
+        where: { userId: user.id, product: { isDraft: false } },
+        include: { product: true },
+        orderBy: { createdAt: 'desc' },
+      })
+      return NextResponse.json(
+        { products: favorites.map((f) => serializeProduct(f.product)) },
         { status: 200 }
       )
     }
