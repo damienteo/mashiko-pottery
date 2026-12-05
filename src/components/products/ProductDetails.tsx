@@ -14,6 +14,9 @@ import { productCategoryLabel } from '@/constants/productCategories'
 import AddToCartControls from '@/components/products/AddToCartControls'
 import CareAccordion from '@/components/products/CareAccordion'
 import FavoriteButton from '@/components/products/FavoriteButton'
+import FollowPotterCard from '@/components/potters/FollowPotterCard'
+import ScaleReference from '@/components/products/ScaleReference'
+import ApproxPrice from '@/components/currency/ApproxPrice'
 import ProductReviews, {
   type ReviewItem,
 } from '@/components/products/ProductReviews'
@@ -148,9 +151,12 @@ export default async function ProductDetails({
                 {t('byPotter', { name: potter.name[locale] })}
               </IntentLink>
               {isNonEmptyText(styleText) ? (
-                <span className="inline-block rounded-full bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-2.5 py-0.5 text-[11px] font-medium text-stone-600 dark:text-stone-300">
+                <IntentLink
+                  href={`/${locale}/products?style=${encodeURIComponent(styleText.trim())}`}
+                  className="inline-block rounded-full bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-2.5 py-0.5 text-[11px] font-medium text-stone-600 dark:text-stone-300 hover:border-[#9A4D2A] dark:hover:border-[#e39169] hover:text-[#9A4D2A] dark:hover:text-[#e39169] transition-colors"
+                >
                   {styleText.trim()}
-                </span>
+                </IntentLink>
               ) : null}
             </div>
           )}
@@ -163,6 +169,11 @@ export default async function ProductDetails({
             <span className="text-2xl font-semibold text-stone-900 dark:text-stone-100 tabular-nums">
               {formatYen(product.price)}
             </span>
+            <ApproxPrice
+              amountYen={product.price}
+              locale={locale}
+              className="text-sm text-stone-500 dark:text-stone-400 tabular-nums"
+            />
             {soldOut ? (
               <span className="inline-block rounded-full bg-stone-900 dark:bg-stone-100 px-3 py-0.5 text-xs font-medium text-white dark:text-stone-900">
                 {t('soldOut')}
@@ -191,6 +202,14 @@ export default async function ProductDetails({
             />
             <FavoriteButton productId={product.id} />
           </div>
+
+          {soldOut && potter ? (
+            <FollowPotterCard
+              potterId={potter.id}
+              potterName={potter.name[locale]}
+              compact
+            />
+          ) : null}
 
           {/* Buyer Assurance Box */}
           <div className="mb-6 rounded-lg border border-stone-200 dark:border-stone-800 bg-stone-50/80 dark:bg-[#201d1a] p-4 space-y-2.5 text-xs text-stone-700 dark:text-stone-300">
@@ -284,6 +303,11 @@ export default async function ProductDetails({
                       </div>
                     )}
                   </dl>
+                  <ScaleReference
+                    widthCm={product.widthCm ?? product.lengthCm}
+                    heightCm={product.heightCm}
+                    locale={locale}
+                  />
                 </section>
               )}
 

@@ -19,6 +19,15 @@
   "shippingLabel": "发货方式",
   "shippingValue": "益子町投保直发",
   "allPottersLink": "查看所有陶艺家 →",
+  "follow": {
+    "title": "订阅 {name} 的新窑出炉通知",
+    "subtitle": "当该工作室上线新的孤品陶瓷时，我们将第一时间通知您。",
+    "emailPlaceholder": "you@example.com",
+    "cta": "到货通知",
+    "submitting": "保存中...",
+    "success": "当 {name} 上线新作品时我们会通知您。",
+    "error": "订阅失败，请检查您的邮箱地址。"
+  },
   "yes": "是",
   "no": "否",
   "createdAt": "创建时间",

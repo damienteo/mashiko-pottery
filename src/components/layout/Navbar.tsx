@@ -4,6 +4,7 @@ import IntentLink from '@/components/ui/IntentLink'
 import { useLocale, useTranslations } from 'next-intl'
 import LanguageSelector from './LanguageSelector'
 import ThemeToggle from './ThemeToggle'
+import CurrencySelector from '@/components/currency/CurrencySelector'
 
 function Link(props: ComponentProps<typeof IntentLink>) {
   return <IntentLink {...props} />
@@ -242,6 +243,7 @@ export default function Navbar() {
               )}
               <li className="flex items-center gap-2">
                 <ThemeToggle />
+                <CurrencySelector />
                 <Suspense fallback={null}>
                   <LanguageSelector />
                 </Suspense>
@@ -404,6 +406,7 @@ export default function Navbar() {
             <div className="pt-4 mt-4 border-t border-stone-200 dark:border-stone-800 space-y-3 min-w-0">
               <div className="flex items-center gap-2 min-w-0">
                 <ThemeToggle className="min-h-11 min-w-11 shrink-0" />
+                <CurrencySelector className="min-h-11 text-sm shrink-0" />
                 <Suspense fallback={null}>
                   <LanguageSelector className="w-full max-w-full min-h-11 text-sm" />
                 </Suspense>

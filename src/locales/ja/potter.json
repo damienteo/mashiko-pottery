@@ -19,6 +19,15 @@
   "shippingLabel": "発送",
   "shippingValue": "益子より補償付き発送",
   "allPottersLink": "すべての陶芸家を見る →",
+  "follow": {
+    "title": "{name} の新作入荷通知",
+    "subtitle": "この工房から新しい一点物が入荷した際にお知らせします。",
+    "emailPlaceholder": "you@example.com",
+    "cta": "通知を受け取る",
+    "submitting": "登録中...",
+    "success": "{name} の新作入荷時にメールでお知らせします。",
+    "error": "登録に失敗しました。メールアドレスをご確認ください。"
+  },
   "yes": "はい",
   "no": "いいえ",
   "createdAt": "作成日",

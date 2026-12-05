@@ -8,6 +8,7 @@ import type { Product } from '@/types/product'
 import type { Locale } from '@/types/i18n'
 import { formatYen } from '@/utils/format'
 import { logSelectItem } from '@/lib/analytics'
+import ApproxPrice from '@/components/currency/ApproxPrice'
 
 export type ProductCardVariant = 'default' | 'compact'
 
@@ -98,6 +99,7 @@ export default function ProductCard({
             <p className="text-sm sm:text-base text-stone-800 dark:text-stone-200 font-medium tabular-nums">
               {formatYen(product.price)}
             </p>
+            <ApproxPrice amountYen={product.price} locale={locale} />
             {product.stock === 1 ? (
               <span className="text-xs font-medium text-[#9A4D2A] dark:text-[#e39169]">
                 {t('oneOfAKind')}
