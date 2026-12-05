@@ -1,9 +1,12 @@
 'use client'
 
-import { FormEvent, useState } from 'react'
+import { FormEvent, useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import Button from '@/components/ui/Button'
 import { formatYen } from '@/utils/format'
+import StripePaymentSection, {
+  type ConfirmStripeHandler,
+} from '@/components/cart/StripePaymentSection'
 import {
   calculateGiftFee,
   calculateShippingFee,
@@ -27,12 +30,15 @@ export interface CheckoutSubmitPayload {
   shippingMethod: ShippingMethodId
   paymentMethod: PaymentMethodId
   paymentDetails?: PaymentDetailsInput
+  stripePaymentIntentId?: string
   promoCode?: string
   giftOptions?: GiftOptionsInput
 }
 
 interface CheckoutFormProps {
   subtotal: number
+  items?: { id: number; quantity: number }[]
+  locale?: string
   discountAmount?: number
   promoCode?: string
   defaultEmail: string
@@ -65,6 +71,8 @@ function formatExpiry(value: string): string {
 
 export default function CheckoutForm({
   subtotal,
+  items = [],
+  locale = 'en',
   discountAmount = 0,
   promoCode,
   defaultEmail,
@@ -108,6 +116,67 @@ export default function CheckoutForm({
   const [tomobako, setTomobako] = useState(false)
   const [giftMessage, setGiftMessage] = useState('')
   const [formError, setFormError] = useState<string | null>(null)
+  const [stripeClientSecret, setStripeClientSecret] = useState<string | null>(
+    null
+  )
+  const [stripeConfirming, setStripeConfirming] = useState(false)
+  const confirmStripeRef = useRef<ConfirmStripeHandler | null>(null)
+  const registerStripeConfirm = useCallback(
+    (fn: ConfirmStripeHandler | null) => {
+      confirmStripeRef.current = fn
+    },
+    []
+  )
+
+  const hasStripePublishableKey = Boolean(
+    process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+  )
+
+  useEffect(() => {
+    if (
+      !hasStripePublishableKey ||
+      paymentMethod !== 'stripe_card' ||
+      items.length === 0
+    ) {
+      setStripeClientSecret(null)
+      return
+    }
+    let cancelled = false
+    fetch(`/api/payments/create-intent?locale=${encodeURIComponent(locale)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        items,
+        shippingMethod,
+        promoCode,
+        giftOptions: { giftWrap, tomobako },
+      }),
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { mode?: string; clientSecret?: string | null } | null) => {
+        if (cancelled) return
+        if (data?.mode === 'live' && data.clientSecret) {
+          setStripeClientSecret(data.clientSecret)
+        } else {
+          setStripeClientSecret(null)
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setStripeClientSecret(null)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [
+    hasStripePublishableKey,
+    paymentMethod,
+    items,
+    locale,
+    shippingMethod,
+    promoCode,
+    giftWrap,
+    tomobako,
+  ])
 
   const shippingFee = calculateShippingFee(subtotal, shippingMethod)
   const giftFee = calculateGiftFee({ giftWrap, tomobako })
@@ -140,22 +209,34 @@ export default function CheckoutForm({
     }
 
     let paymentDetails: PaymentDetailsInput | undefined
+    let stripePaymentIntentId: string | undefined
     if (paymentMethod === 'stripe_card') {
-      const digits = cardNumber.replace(/\D/g, '')
-      if (
-        !cardholderName.trim() ||
-        digits.length < 12 ||
-        !/^\d{2}\/\d{2}$/.test(cardExpiry) ||
-        !/^\d{3,4}$/.test(cardCvc.trim())
-      ) {
-        setFormError(t('payment.cardValidationError'))
-        return
-      }
-      paymentDetails = {
-        cardBrand: detectCardBrand(digits),
-        cardLast4: digits.slice(-4),
-        cardExpiry,
-        cardholderName: cardholderName.trim(),
+      if (stripeClientSecret && confirmStripeRef.current) {
+        setStripeConfirming(true)
+        const confirmed = await confirmStripeRef.current()
+        setStripeConfirming(false)
+        if (confirmed.error) {
+          setFormError(confirmed.error)
+          return
+        }
+        stripePaymentIntentId = confirmed.paymentIntentId
+      } else {
+        const digits = cardNumber.replace(/\D/g, '')
+        if (
+          !cardholderName.trim() ||
+          digits.length < 12 ||
+          !/^\d{2}\/\d{2}$/.test(cardExpiry) ||
+          !/^\d{3,4}$/.test(cardCvc.trim())
+        ) {
+          setFormError(t('payment.cardValidationError'))
+          return
+        }
+        paymentDetails = {
+          cardBrand: detectCardBrand(digits),
+          cardLast4: digits.slice(-4),
+          cardExpiry,
+          cardholderName: cardholderName.trim(),
+        }
       }
     } else if (paymentMethod === 'paypay') {
       paymentDetails = { paypayPhone: paypayPhone.trim() || undefined }
@@ -179,6 +260,7 @@ export default function CheckoutForm({
       shippingMethod,
       paymentMethod,
       paymentDetails,
+      stripePaymentIntentId,
       promoCode,
       giftOptions:
         giftWrap || tomobako || giftMessage.trim()
@@ -549,83 +631,91 @@ export default function CheckoutForm({
         </div>
 
         {/* Method-specific panel */}
-        {paymentMethod === 'stripe_card' && (
-          <div className="rounded-md border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-[#1a1714] p-4 space-y-3">
-            <div>
-              <label htmlFor="chk-cardholder" className={labelClass}>
-                {t('payment.cardholderName')} *
-              </label>
-              <input
-                id="chk-cardholder"
-                type="text"
-                autoComplete="cc-name"
-                value={cardholderName}
-                onChange={(e) => setCardholderName(e.target.value)}
-                placeholder="AIKO TANAKA"
-                className={inputClass}
-              />
-            </div>
-            <div>
-              <div className="flex items-center justify-between">
-                <label htmlFor="chk-cardnum" className={labelClass}>
-                  {t('payment.cardNumber')} *
-                </label>
-                {cardNumber.trim() ? (
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">
-                    {cardBrand}
-                  </span>
-                ) : null}
-              </div>
-              <input
-                id="chk-cardnum"
-                type="text"
-                inputMode="numeric"
-                autoComplete="cc-number"
-                value={cardNumber}
-                onChange={(e) =>
-                  setCardNumber(formatCardDigits(e.target.value))
-                }
-                placeholder="4242 4242 4242 4242"
-                className={`${inputClass} font-mono`}
-              />
-            </div>
-            <div className="grid grid-cols-2 gap-3">
+        {paymentMethod === 'stripe_card' &&
+          (stripeClientSecret ? (
+            <StripePaymentSection
+              clientSecret={stripeClientSecret}
+              onRegisterConfirm={registerStripeConfirm}
+            />
+          ) : (
+            <div className="rounded-md border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-[#1a1714] p-4 space-y-3">
               <div>
-                <label htmlFor="chk-expiry" className={labelClass}>
-                  {t('payment.cardExpiry')} *
+                <label htmlFor="chk-cardholder" className={labelClass}>
+                  {t('payment.cardholderName')} *
                 </label>
                 <input
-                  id="chk-expiry"
+                  id="chk-cardholder"
                   type="text"
-                  inputMode="numeric"
-                  autoComplete="cc-exp"
-                  value={cardExpiry}
-                  onChange={(e) => setCardExpiry(formatExpiry(e.target.value))}
-                  placeholder="12/28"
-                  className={`${inputClass} font-mono`}
+                  autoComplete="cc-name"
+                  value={cardholderName}
+                  onChange={(e) => setCardholderName(e.target.value)}
+                  placeholder="AIKO TANAKA"
+                  className={inputClass}
                 />
               </div>
               <div>
-                <label htmlFor="chk-cvc" className={labelClass}>
-                  {t('payment.cardCvc')} *
-                </label>
+                <div className="flex items-center justify-between">
+                  <label htmlFor="chk-cardnum" className={labelClass}>
+                    {t('payment.cardNumber')} *
+                  </label>
+                  {cardNumber.trim() ? (
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                      {cardBrand}
+                    </span>
+                  ) : null}
+                </div>
                 <input
-                  id="chk-cvc"
+                  id="chk-cardnum"
                   type="text"
                   inputMode="numeric"
-                  autoComplete="cc-csc"
-                  maxLength={4}
-                  value={cardCvc}
+                  autoComplete="cc-number"
+                  value={cardNumber}
                   onChange={(e) =>
-                    setCardCvc(e.target.value.replace(/\D/g, '').slice(0, 4))
+                    setCardNumber(formatCardDigits(e.target.value))
                   }
-                  placeholder="424"
+                  placeholder="4242 4242 4242 4242"
                   className={`${inputClass} font-mono`}
                 />
               </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor="chk-expiry" className={labelClass}>
+                    {t('payment.cardExpiry')} *
+                  </label>
+                  <input
+                    id="chk-expiry"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="cc-exp"
+                    value={cardExpiry}
+                    onChange={(e) =>
+                      setCardExpiry(formatExpiry(e.target.value))
+                    }
+                    placeholder="12/28"
+                    className={`${inputClass} font-mono`}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="chk-cvc" className={labelClass}>
+                    {t('payment.cardCvc')} *
+                  </label>
+                  <input
+                    id="chk-cvc"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="cc-csc"
+                    maxLength={4}
+                    value={cardCvc}
+                    onChange={(e) =>
+                      setCardCvc(e.target.value.replace(/\D/g, '').slice(0, 4))
+                    }
+                    placeholder="424"
+                    className={`${inputClass} font-mono`}
+                  />
+                </div>
+              </div>
             </div>
-          </div>
-        )}
+          ))}
 
         {paymentMethod === 'paypay' && (
           <div className="rounded-md border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-[#1a1714] p-4 space-y-2.5">
@@ -752,9 +842,9 @@ export default function CheckoutForm({
           type="submit"
           variant="primary"
           className="w-full"
-          disabled={isSubmitting}
+          disabled={isSubmitting || stripeConfirming}
         >
-          {isSubmitting
+          {isSubmitting || stripeConfirming
             ? t('processing')
             : t('payButton', { amount: formatYen(totalAmount) })}
         </Button>

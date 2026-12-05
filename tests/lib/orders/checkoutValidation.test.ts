@@ -33,6 +33,20 @@ describe('checkoutValidation', () => {
     expect(parsed?.paymentDetails?.cardLast4).toBe('4242')
   })
 
+  it('accepts valid stripePaymentIntentId and ignores malformed values', () => {
+    const validPi = parseCheckoutBody({
+      ...validPayload,
+      stripePaymentIntentId: 'pi_3abc123XYZ',
+    })
+    expect(validPi?.stripePaymentIntentId).toBe('pi_3abc123XYZ')
+
+    const invalidPi = parseCheckoutBody({
+      ...validPayload,
+      stripePaymentIntentId: 'invalid_id',
+    })
+    expect(invalidPi?.stripePaymentIntentId).toBeUndefined()
+  })
+
   it('rejects empty items or missing shipping fields', () => {
     expect(parseCheckoutBody({ ...validPayload, items: [] })).toBeNull()
     expect(
