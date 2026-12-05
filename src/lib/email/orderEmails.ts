@@ -1,4 +1,14 @@
 import { prisma } from '@/lib/prisma'
+import { getBaseUrl } from '@/lib/seo/alternates'
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
 
 interface SendEmailParams {
   to: string
@@ -45,10 +55,11 @@ export async function sendOrderConfirmationEmail(params: {
   totalYen: number
 }): Promise<void> {
   if (!params.to) return
+  const safeOrder = escapeHtml(params.orderNumber)
   await sendTransactionalEmail({
     to: params.to,
     subject: `Order Confirmed – ${params.orderNumber} | Mashiko Pottery`,
-    html: `<p>Thank you for your order <strong>${params.orderNumber}</strong>.</p><p>Total: ￥${params.totalYen.toLocaleString('en-US')}</p><p>We will notify you once your handmade pottery ships from Mashiko.</p>`,
+    html: `<p>Thank you for your order <strong>${safeOrder}</strong>.</p><p>Total: ￥${params.totalYen.toLocaleString('en-US')}</p><p>We will notify you once your handmade pottery ships from Mashiko.</p>`,
   })
 }
 
@@ -58,13 +69,14 @@ export async function sendOrderShippedEmail(params: {
   trackingNumber?: string | null
 }): Promise<void> {
   if (!params.to) return
+  const safeOrder = escapeHtml(params.orderNumber)
   const trackingLine = params.trackingNumber
-    ? `<p>Tracking number: <strong>${params.trackingNumber}</strong></p>`
+    ? `<p>Tracking number: <strong>${escapeHtml(params.trackingNumber)}</strong></p>`
     : ''
   await sendTransactionalEmail({
     to: params.to,
     subject: `Your Mashiko Pottery Order ${params.orderNumber} Has Shipped`,
-    html: `<p>Your order <strong>${params.orderNumber}</strong> is on its way from Mashiko.</p>${trackingLine}`,
+    html: `<p>Your order <strong>${safeOrder}</strong> is on its way from Mashiko.</p>${trackingLine}`,
   })
 }
 
@@ -83,17 +95,15 @@ export async function notifyPotterFollowers(params: {
   const uniqueEmails = [...new Set(followers.map((f) => f.email))]
   if (uniqueEmails.length === 0) return 0
 
-  const baseUrl =
-    process.env.NEXT_PUBLIC_BASE_URL?.replace(/\.+$/, '').replace(/\/+$/, '') ||
-    'https://www.mashiko-pottery.com'
-  const productUrl = `${baseUrl}/en/products/${params.productId}`
+  const productUrl = `${getBaseUrl()}/en/products/${params.productId}`
+  const safeTitle = escapeHtml(params.productTitle)
 
   let sentCount = 0
   for (const email of uniqueEmails) {
     const res = await sendTransactionalEmail({
       to: email,
       subject: `New Work Available: ${params.productTitle} | Mashiko Pottery`,
-      html: `<p>A new piece <strong>${params.productTitle}</strong> has just been added.</p><p><a href="${productUrl}">View piece →</a></p>`,
+      html: `<p>A new piece <strong>${safeTitle}</strong> has just been added.</p><p><a href="${productUrl}">View piece →</a></p>`,
     })
     if (res.sent) sentCount += 1
   }

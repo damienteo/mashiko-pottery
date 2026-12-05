@@ -68,7 +68,7 @@ export function parseCheckoutBody(body: unknown): ParsedCheckoutBody | null {
   const raw = body as Record<string, unknown>
 
   if (!Array.isArray(raw.items) || raw.items.length === 0) return null
-  const items: CheckoutItemInput[] = []
+  const itemQtyById = new Map<number, number>()
   for (const entry of raw.items) {
     if (!entry || typeof entry !== 'object') return null
     const row = entry as Record<string, unknown>
@@ -82,8 +82,12 @@ export function parseCheckoutBody(body: unknown): ParsedCheckoutBody | null {
     ) {
       return null
     }
-    items.push({ id, quantity })
+    itemQtyById.set(id, (itemQtyById.get(id) ?? 0) + quantity)
   }
+  const items: CheckoutItemInput[] = Array.from(
+    itemQtyById.entries(),
+    ([id, quantity]) => ({ id, quantity })
+  )
 
   const addrRaw = raw.shippingAddress
   if (!addrRaw || typeof addrRaw !== 'object') return null

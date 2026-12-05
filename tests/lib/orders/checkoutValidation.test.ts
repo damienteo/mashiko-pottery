@@ -52,6 +52,17 @@ describe('checkoutValidation', () => {
     ).toBeNull()
   })
 
+  it('merges duplicate product IDs to prevent stock-check bypass', () => {
+    const parsed = parseCheckoutBody({
+      ...validPayload,
+      items: [
+        { id: 7, quantity: 1 },
+        { id: 7, quantity: 2 },
+      ],
+    })
+    expect(parsed?.items).toEqual([{ id: 7, quantity: 3 }])
+  })
+
   it('formats shipping address and order number consistently', () => {
     expect(formatOrderNumber(42)).toBe('MSH-000042')
     expect(formatShippingAddress(validPayload.shippingAddress)).toContain(
