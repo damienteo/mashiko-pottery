@@ -1,3 +1,5 @@
+import { prisma } from '@/lib/prisma'
+
 interface SendEmailParams {
   to: string
   subject: string
@@ -64,4 +66,36 @@ export async function sendOrderShippedEmail(params: {
     subject: `Your Mashiko Pottery Order ${params.orderNumber} Has Shipped`,
     html: `<p>Your order <strong>${params.orderNumber}</strong> is on its way from Mashiko.</p>${trackingLine}`,
   })
+}
+
+export async function notifyPotterFollowers(params: {
+  potterId: number
+  productId: number
+  productTitle: string
+}): Promise<number> {
+  const apiKey = process.env.RESEND_API_KEY
+  if (!apiKey) return 0
+
+  const followers = await prisma.inquiry.findMany({
+    where: { subject: `potter_follow:${params.potterId}` },
+    select: { email: true },
+  })
+  const uniqueEmails = [...new Set(followers.map((f) => f.email))]
+  if (uniqueEmails.length === 0) return 0
+
+  const baseUrl =
+    process.env.NEXT_PUBLIC_BASE_URL?.replace(/\.+$/, '').replace(/\/+$/, '') ||
+    'https://www.mashiko-pottery.com'
+  const productUrl = `${baseUrl}/en/products/${params.productId}`
+
+  let sentCount = 0
+  for (const email of uniqueEmails) {
+    const res = await sendTransactionalEmail({
+      to: email,
+      subject: `New Work Available: ${params.productTitle} | Mashiko Pottery`,
+      html: `<p>A new piece <strong>${params.productTitle}</strong> has just been added.</p><p><a href="${productUrl}">View piece →</a></p>`,
+    })
+    if (res.sent) sentCount += 1
+  }
+  return sentCount
 }

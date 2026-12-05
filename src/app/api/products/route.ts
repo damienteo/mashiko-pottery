@@ -7,6 +7,8 @@ import { authorizeSellerForProduct } from '@/lib/auth/authorizeSellerProduct'
 import { handleApiError, parseJsonBody } from '@/lib/api/apiRoute'
 import { jsonErrorResponse } from '@/lib/errors/jsonErrorResponse'
 import { listProducts } from '@/lib/catalog/products'
+import { asLocalized, localizedText } from '@/lib/catalog/serialize'
+import { notifyPotterFollowers } from '@/lib/email/orderEmails'
 
 export async function GET(req: NextRequest) {
   try {
@@ -125,6 +127,17 @@ export async function POST(req: NextRequest) {
     const newProduct = await prisma.product.create({
       data: data as Parameters<typeof prisma.product.create>[0]['data'],
     })
+
+    if (!newProduct.isDraft) {
+      const title =
+        localizedText(asLocalized(newProduct.title), 'en') ||
+        `Piece #${newProduct.id}`
+      void notifyPotterFollowers({
+        potterId: newProduct.potterId,
+        productId: newProduct.id,
+        productTitle: title,
+      })
+    }
 
     return NextResponse.json(newProduct, { status: 201 })
   } catch (error) {

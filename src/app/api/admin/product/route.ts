@@ -8,6 +8,8 @@ import { jsonErrorResponse } from '@/lib/errors/jsonErrorResponse'
 import { validateProductExists } from '@/lib/validation/validateProductExists'
 import { validatePotterExists } from '@/lib/validation/validatePotterExists'
 import { revalidateCatalog } from '@/lib/catalog/revalidate'
+import { asLocalized, localizedText } from '@/lib/catalog/serialize'
+import { notifyPotterFollowers } from '@/lib/email/orderEmails'
 
 export async function POST(req: NextRequest) {
   try {
@@ -85,6 +87,17 @@ export async function POST(req: NextRequest) {
       productId: newProduct.id,
       potterId: newProduct.potterId,
     })
+
+    if (!newProduct.isDraft) {
+      const title =
+        localizedText(asLocalized(newProduct.title), 'en') ||
+        `Piece #${newProduct.id}`
+      void notifyPotterFollowers({
+        potterId: newProduct.potterId,
+        productId: newProduct.id,
+        productTitle: title,
+      })
+    }
 
     return NextResponse.json(newProduct, { status: 201 })
   } catch (error) {
