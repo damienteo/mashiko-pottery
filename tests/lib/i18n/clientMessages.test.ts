@@ -5,12 +5,12 @@ describe('buildClientMessages', () => {
     common: { ok: 'OK' },
     status: { active: 'Active' },
     cart: { title: 'Cart' },
-    checkout: { title: 'Checkout' },
+    checkout: { title: 'Checkout', history: { link: 'Orders', empty: 'None' } },
     product: { title: 'Product' },
     products: { title: 'Products' },
     potter: { title: 'Potter' },
     potters: { title: 'Potters' },
-    profile: { title: 'Profile' },
+    profile: { title: 'Profile', link: 'Profile' },
     register: { title: 'Register', entry: { heading: 'Join' } },
     newsletter: { title: 'Newsletter' },
     footer: { title: 'Footer' },
@@ -26,6 +26,7 @@ describe('buildClientMessages', () => {
       [
         'admin',
         'cart',
+        'checkout',
         'common',
         'footer',
         'newsletter',
@@ -33,14 +34,15 @@ describe('buildClientMessages', () => {
         'potters',
         'product',
         'products',
+        'profile',
         'register',
         'seller',
         'status',
       ].sort()
     )
-    expect(out.checkout).toBeUndefined()
+    expect(out.checkout).toEqual({ history: { link: 'Orders' } })
     expect(out.register).toEqual({ title: 'Register' })
-    expect(out.profile).toBeUndefined()
+    expect(out.profile).toEqual({ link: 'Profile' })
     expect(out.home).toBeUndefined()
     expect(out.pages).toBeUndefined()
     expect(out.admin).toEqual({ nav: { home: 'Home' } })
@@ -49,8 +51,11 @@ describe('buildClientMessages', () => {
 
   it('includes requested extra route namespaces when specified', () => {
     const out = buildClientMessages(sampleMessages, ['checkout', 'profile'])
-    expect(out.checkout).toEqual({ title: 'Checkout' })
-    expect(out.profile).toEqual({ title: 'Profile' })
+    expect(out.checkout).toEqual({
+      title: 'Checkout',
+      history: { link: 'Orders', empty: 'None' },
+    })
+    expect(out.profile).toEqual({ title: 'Profile', link: 'Profile' })
     expect(out.register).toEqual({ title: 'Register' })
   })
 })

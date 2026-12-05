@@ -36,6 +36,8 @@ export default function LoginClient({
 }: Props) {
   const t = useTranslations('common')
   const tRegister = useTranslations('register')
+  const tProducts = useTranslations('products')
+  const tProfile = useTranslations('profile')
   const locale = useLocale()
   const router = useRouter()
   const dispatch = useAppDispatch()
@@ -130,13 +132,13 @@ export default function LoginClient({
               href={`/${locale}/products`}
               className={buttonStyles({ variant: 'primary' })}
             >
-              {t('site.title')}
+              {tProducts('title')}
             </IntentLink>
             <IntentLink
               href={`/${locale}/profile`}
               className={buttonStyles({ variant: 'secondary' })}
             >
-              {t('login.title')}
+              {tProfile('link')}
             </IntentLink>
           </div>
         </div>

@@ -23,7 +23,7 @@
   "delivery": {
     "title": "配送方法",
     "standard": "通常配送（陶器補償梱包付き）",
-    "standardDesc": "3〜5営業日 • ¥20,000以上で送料無料",
+    "standardDesc": "3〜5営業日 • ￥20,000以上で送料無料",
     "express": "速達ワレモノ便",
     "expressDesc": "1〜2営業日 • 優先配送",
     "free": "無料",

@@ -287,7 +287,7 @@ export default function ProductsToolbar({
         noValidate
         className={filtersOpen ? 'block mt-4 md:mt-0' : 'hidden md:block'}
       >
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-6 gap-3 items-end">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-6 lg:grid-cols-8 gap-3 items-end">
           {/* Search */}
           <div className="md:col-span-2">
             <label
@@ -467,7 +467,7 @@ export default function ProductsToolbar({
           )}
 
           {/* Actions (Search/Clear) */}
-          <div className="md:col-start-5 md:col-span-2 flex md:justify-end md:self-end">
+          <div className="md:col-start-5 md:col-span-2 lg:col-start-auto lg:col-span-2 flex md:justify-end md:self-end">
             <div className="flex items-center gap-2 w-full md:w-auto">
               <button
                 type="submit"
