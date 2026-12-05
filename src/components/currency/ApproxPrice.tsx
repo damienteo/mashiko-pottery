@@ -12,8 +12,8 @@ export default function ApproxPrice({
   locale?: string
   className?: string
 }) {
-  const { currency } = useCurrency()
-  const formatted = formatApproxCurrency(amountYen, currency, locale)
+  const { currency, rates } = useCurrency()
+  const formatted = formatApproxCurrency(amountYen, currency, locale, rates)
   if (!formatted) return null
 
   return <span className={className}>({formatted})</span>

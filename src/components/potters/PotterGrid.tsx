@@ -32,7 +32,7 @@ export default function PotterGrid({
                 alt={potter.name[locale]}
                 fill
                 className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                sizes="(min-width: 768px) 33vw, 88vw"
+                sizes="(min-width: 768px) 30vw, 88vw"
                 priority={index === 0}
                 fetchPriority={index === 0 ? 'high' : undefined}
               />
@@ -58,7 +58,7 @@ export default function PotterGrid({
                 </span>
               ) : null}
             </div>
-            <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed line-clamp-3 mb-4">
+            <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed line-clamp-2 sm:line-clamp-3 mb-4">
               {potter.bio[locale]}
             </p>
             <div className="mt-auto pt-3 border-t border-stone-100 dark:border-stone-800 text-xs font-medium text-[#9A4D2A] dark:text-[#d47b52] group-hover:underline">

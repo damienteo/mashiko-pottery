@@ -21,10 +21,12 @@ export function isSupportedCurrency(value: unknown): value is CurrencyCode {
 export function formatApproxCurrency(
   amountYen: number,
   currency: CurrencyCode,
-  locale = 'en'
+  locale = 'en',
+  rates: Record<CurrencyCode, number> = APPROX_RATES_FROM_JPY
 ): string | null {
   if (currency === 'JPY' || !Number.isFinite(amountYen)) return null
-  const converted = Math.round(amountYen * APPROX_RATES_FROM_JPY[currency])
+  const rate = rates[currency] ?? APPROX_RATES_FROM_JPY[currency]
+  const converted = Math.round(amountYen * rate)
   const intlLocale =
     locale === 'ja' ? 'ja-JP' : locale === 'zh' ? 'zh-CN' : 'en-US'
   return `≈ ${new Intl.NumberFormat(intlLocale, {

@@ -1,5 +1,11 @@
 'use client'
-import { Suspense, useEffect, useState, type ComponentProps } from 'react'
+import {
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+} from 'react'
 import IntentLink from '@/components/ui/IntentLink'
 import { useLocale, useTranslations } from 'next-intl'
 import LanguageSelector from './LanguageSelector'
@@ -24,6 +30,8 @@ export default function Navbar() {
   const t = useTranslations()
   const locale = useLocale()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [accountOpen, setAccountOpen] = useState(false)
+  const accountMenuRef = useRef<HTMLLIElement>(null)
   const cartCount = useAppSelector(selectCartCount)
   const dispatch = useAppDispatch()
   const userProfile = useAppSelector(selectUserProfile)
@@ -33,6 +41,27 @@ export default function Navbar() {
   useEffect(() => {
     setHasMounted(true)
   }, [])
+
+  useEffect(() => {
+    if (!accountOpen) return
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        accountMenuRef.current &&
+        !accountMenuRef.current.contains(e.target as Node)
+      ) {
+        setAccountOpen(false)
+      }
+    }
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setAccountOpen(false)
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [accountOpen])
 
   return (
     <>
@@ -193,37 +222,64 @@ export default function Navbar() {
                 </>
               )}
               {authUser ? (
-                <>
-                  <li>
-                    <Link
-                      href={`/${locale}/orders`}
-                      className="hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4"
+                <li ref={accountMenuRef} className="relative">
+                  <button
+                    type="button"
+                    aria-expanded={accountOpen}
+                    aria-haspopup="menu"
+                    onClick={() => setAccountOpen((prev) => !prev)}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-stone-200 dark:border-stone-700 px-2.5 py-1 text-sm font-medium text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors cursor-pointer"
+                  >
+                    <span>{t('profile.link')}</span>
+                    <svg
+                      className={`h-3.5 w-3.5 transition-transform ${accountOpen ? 'rotate-180' : ''}`}
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                      aria-hidden="true"
                     >
-                      {t('checkout.history.link')}
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href={`/${locale}/profile`}
-                      className="hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4"
+                      <path
+                        fillRule="evenodd"
+                        d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                  </button>
+                  {accountOpen && (
+                    <div
+                      role="menu"
+                      className="absolute right-0 mt-2 w-44 rounded-lg border border-stone-200 dark:border-stone-700 bg-white dark:bg-[#201d1a] shadow-lg py-1.5 z-20"
                     >
-                      {t('profile.link')}
-                    </Link>
-                  </li>
-                  <li
-                    aria-hidden="true"
-                    className="h-4 w-px bg-stone-300 dark:bg-stone-700"
-                  />
-                  <li>
-                    <button
-                      type="button"
-                      onClick={() => void dispatch(logoutUser())}
-                      className="text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4 transition-colors cursor-pointer"
-                    >
-                      {t('common.logout.title')}
-                    </button>
-                  </li>
-                </>
+                      <Link
+                        href={`/${locale}/orders`}
+                        role="menuitem"
+                        onClick={() => setAccountOpen(false)}
+                        className="block px-3.5 py-2 text-sm text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
+                      >
+                        {t('checkout.history.link')}
+                      </Link>
+                      <Link
+                        href={`/${locale}/profile`}
+                        role="menuitem"
+                        onClick={() => setAccountOpen(false)}
+                        className="block px-3.5 py-2 text-sm text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
+                      >
+                        {t('profile.link')}
+                      </Link>
+                      <div className="my-1 border-t border-stone-200 dark:border-stone-800" />
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          setAccountOpen(false)
+                          void dispatch(logoutUser())
+                        }}
+                        className="block w-full text-left px-3.5 py-2 text-sm text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors cursor-pointer"
+                      >
+                        {t('common.logout.title')}
+                      </button>
+                    </div>
+                  )}
+                </li>
               ) : (
                 <>
                   <li>

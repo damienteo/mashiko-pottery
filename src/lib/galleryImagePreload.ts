@@ -2,7 +2,7 @@ import { getImageProps } from 'next/image'
 import { preload } from 'react-dom'
 import { resolveSmartImageLoader } from '@/lib/smartImageLoader'
 
-export const GALLERY_MAIN_SIZES = '(min-width: 768px) 50vw, 100vw'
+export const GALLERY_MAIN_SIZES = '(min-width: 1024px) 50vw, 92vw'
 
 const preloaded = new Set<string>()
 
