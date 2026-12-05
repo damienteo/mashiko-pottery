@@ -8,6 +8,7 @@ import {
   parsePositiveIntId,
 } from '@/lib/api/apiRoute'
 import { getProductById } from '@/lib/catalog/products'
+import { pickSellerProductFields } from '@/lib/catalog/productMutation'
 import { revalidateCatalog } from '@/lib/catalog/revalidate'
 
 export async function GET(
@@ -43,7 +44,7 @@ export async function PATCH(
 
     const updated = await prisma.product.update({
       where: { id: idNum },
-      data: data,
+      data: pickSellerProductFields(data),
     })
     revalidateCatalog({ productId: idNum, potterId: updated.potterId })
     return NextResponse.json(updated)

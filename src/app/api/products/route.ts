@@ -7,6 +7,8 @@ import { authorizeSellerForProduct } from '@/lib/auth/authorizeSellerProduct'
 import { handleApiError, parseJsonBody } from '@/lib/api/apiRoute'
 import { jsonErrorResponse } from '@/lib/errors/jsonErrorResponse'
 import { listProducts } from '@/lib/catalog/products'
+import { pickSellerProductFields } from '@/lib/catalog/productMutation'
+import { revalidateCatalog } from '@/lib/catalog/revalidate'
 import { asLocalized, localizedText } from '@/lib/catalog/serialize'
 import { notifyPotterFollowers } from '@/lib/email/orderEmails'
 
@@ -110,12 +112,18 @@ export async function POST(req: NextRequest) {
     const data = await parseJsonBody<Record<string, unknown>>(req)
     const { title, description, price, stock, potterId } = data
 
-    if (!title || !description || !price || !stock || !potterId) {
+    if (
+      !title ||
+      !description ||
+      typeof price !== 'number' ||
+      typeof stock !== 'number' ||
+      typeof potterId !== 'number'
+    ) {
       return jsonErrorResponse('Missing required fields', 400)
     }
 
     const potter = await prisma.potter.findUnique({
-      where: { id: potterId as number },
+      where: { id: potterId },
     })
 
     if (!potter || potter.userId !== user.id) {
@@ -124,18 +132,28 @@ export async function POST(req: NextRequest) {
 
     await assertSellerAccess(user.id)
 
+    const safeData = {
+      ...pickSellerProductFields(data),
+      potterId: potter.id,
+    }
+
     const newProduct = await prisma.product.create({
-      data: data as Parameters<typeof prisma.product.create>[0]['data'],
+      data: safeData,
+    })
+
+    revalidateCatalog({
+      productId: newProduct.id,
+      potterId: newProduct.potterId,
     })
 
     if (!newProduct.isDraft) {
-      const title =
+      const productTitle =
         localizedText(asLocalized(newProduct.title), 'en') ||
         `Piece #${newProduct.id}`
       void notifyPotterFollowers({
         potterId: newProduct.potterId,
         productId: newProduct.id,
-        productTitle: title,
+        productTitle,
       })
     }
 
@@ -163,9 +181,15 @@ export async function PATCH(req: NextRequest) {
     const productId = id as number
     await authorizeSellerForProduct(user.id, productId)
 
+    const safeUpdates = pickSellerProductFields(updates)
     const updatedProduct = await prisma.product.update({
       where: { id: productId },
-      data: updates,
+      data: safeUpdates,
+    })
+
+    revalidateCatalog({
+      productId: updatedProduct.id,
+      potterId: updatedProduct.potterId,
     })
 
     return NextResponse.json(updatedProduct)
@@ -189,7 +213,8 @@ export async function DELETE(req: NextRequest) {
 
     await authorizeSellerForProduct(user.id, id)
 
-    await prisma.product.delete({ where: { id } })
+    const deleted = await prisma.product.delete({ where: { id } })
+    revalidateCatalog({ productId: id, potterId: deleted.potterId })
 
     return NextResponse.json({ message: 'Product deleted successfully' })
   } catch (error) {

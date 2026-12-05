@@ -79,6 +79,17 @@ export async function POST(req: NextRequest) {
     if (comment.length < 3) {
       return jsonErrorResponse('Comment must be at least 3 characters', 400)
     }
+    if (comment.length > 2000) {
+      return jsonErrorResponse('Comment must be at most 2000 characters', 400)
+    }
+
+    const productExists = await prisma.product.findFirst({
+      where: { id: productId, isDraft: false },
+      select: { id: true },
+    })
+    if (!productExists) {
+      return jsonErrorResponse('Product not found', 404)
+    }
 
     const created = await prisma.review.create({
       data: {

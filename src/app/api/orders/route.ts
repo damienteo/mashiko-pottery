@@ -200,10 +200,13 @@ export async function POST(req: NextRequest) {
 
       if (payment.mode === 'live') {
         for (const item of verifiedItems) {
-          await tx.product.updateMany({
+          const stockUpdate = await tx.product.updateMany({
             where: { id: item.productId, stock: { gte: item.quantity } },
             data: { stock: { decrement: item.quantity } },
           })
+          if (stockUpdate.count === 0) {
+            throw new Error('INSUFFICIENT_STOCK')
+          }
         }
       }
 
@@ -247,6 +250,9 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     if (err instanceof Error && err.message === 'PROMO_USAGE_EXCEEDED') {
       return jsonErrorResponse('Invalid or expired promo code', 400)
+    }
+    if (err instanceof Error && err.message === 'INSUFFICIENT_STOCK') {
+      return jsonErrorResponse('Insufficient stock for one or more items', 409)
     }
     return handleApiError(err, 'Failed to place order', 'Error placing order:')
   }
