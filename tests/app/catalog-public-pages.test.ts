@@ -47,6 +47,12 @@ describe('potter works catalog', () => {
     expect(page).toMatch(/studioEyebrow/)
     expect(page).toMatch(/locationLabel/)
   })
+
+  it('scrolls to the works section instead of page top on pagination', () => {
+    expect(catalog).toMatch(/scrollIntoView/)
+    expect(catalog).toMatch(/scroll-mt-24/)
+    expect(catalog).not.toMatch(/window\.scrollTo/)
+  })
 })
 
 describe('product detail public copy', () => {
