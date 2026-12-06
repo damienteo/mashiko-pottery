@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useTransition } from 'react'
+import { useRef, useState, useTransition } from 'react'
 import { useTranslations } from 'next-intl'
 import ProductsToolbar from '@/components/products/ProductsToolbar'
 import ProductGrid from '@/components/products/ProductGrid'
@@ -31,6 +31,7 @@ export default function PotterProductsCatalog({
   const tPotter = useTranslations('potter')
   const tCommon = useTranslations('common')
   const tProducts = useTranslations('products')
+  const sectionRef = useRef<HTMLElement>(null)
   const [isPending, startTransition] = useTransition()
   const [data, setData] = useState<ProductListResult>(initialData)
   const [filtersLocal, setFiltersLocal] = useState<ProductFilters>({
@@ -74,7 +75,7 @@ export default function PotterProductsCatalog({
   }
 
   return (
-    <section className="mt-10">
+    <section ref={sectionRef} className="mt-10 scroll-mt-24">
       <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-6">
         <h2 className="text-2xl sm:text-3xl font-serif font-semibold text-stone-900 dark:text-stone-100">
           {worksHeading}
@@ -147,7 +148,10 @@ export default function PotterProductsCatalog({
               limit={pagination.limit || 12}
               onChangePage={(pageNum) => {
                 runLoad(pageNum, pagination.limit || 12, filtersLocal)
-                window.scrollTo({ top: 0, behavior: 'smooth' })
+                sectionRef.current?.scrollIntoView({
+                  behavior: 'smooth',
+                  block: 'start',
+                })
               }}
               prevLabel={tProducts('toolbar.pagination.prev')}
               nextLabel={tProducts('toolbar.pagination.next')}
