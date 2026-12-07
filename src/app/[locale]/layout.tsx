@@ -17,6 +17,7 @@ import { Inter, Playfair_Display } from 'next/font/google'
 import Analytics from './ClientAnalytics'
 import StoreProvider from './StoreProvider'
 import { CurrencyProvider } from '@/components/currency/CurrencyProvider'
+import { ThemeProvider } from '@/components/layout/ThemeProvider'
 import Navbar from '@/components/layout/Navbar'
 import DemoBanner from '@/components/layout/DemoBanner'
 import Footer from '@/components/layout/Footer'
@@ -118,23 +119,25 @@ export default async function RootLayout({
       </head>
       <body className="flex flex-col min-h-screen bg-[#faf7f2] text-stone-900 dark:bg-[#161412] dark:text-stone-100">
         <NextIntlClientProvider locale={locale} messages={clientMessages}>
-          <StoreProvider>
-            <CurrencyProvider>
-              <AuthLoader />
-              {process.env.NEXT_PUBLIC_GA_ID ? (
-                <Suspense fallback={null}>
-                  <Analytics />
-                </Suspense>
-              ) : null}
-              <NavigationPendingProvider>
-                <Navbar />
-                <DemoBanner />
-                <ToasterContainer />
-                <NavigationPendingMain>{children}</NavigationPendingMain>
-                <Footer />
-              </NavigationPendingProvider>
-            </CurrencyProvider>
-          </StoreProvider>
+          <ThemeProvider locale={locale}>
+            <StoreProvider>
+              <CurrencyProvider>
+                <AuthLoader />
+                {process.env.NEXT_PUBLIC_GA_ID ? (
+                  <Suspense fallback={null}>
+                    <Analytics />
+                  </Suspense>
+                ) : null}
+                <NavigationPendingProvider>
+                  <Navbar />
+                  <DemoBanner />
+                  <ToasterContainer />
+                  <NavigationPendingMain>{children}</NavigationPendingMain>
+                  <Footer />
+                </NavigationPendingProvider>
+              </CurrencyProvider>
+            </StoreProvider>
+          </ThemeProvider>
         </NextIntlClientProvider>
         {process.env.NODE_ENV === 'production' ? <SpeedInsights /> : null}
       </body>

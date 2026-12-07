@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useState, useTransition } from 'react'
+import { useCallback, useEffect, useRef, useState, useTransition } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import PottersToolbar from '@/components/potters/PottersToolbar'
@@ -33,6 +33,7 @@ export default function PottersCatalog({
   const [isPending, startTransition] = useTransition()
   const [data, setData] = useState<PotterListResult>(initialData)
   const [error, setError] = useState<string | null>(null)
+  const filtersRef = useRef<HTMLDivElement>(null)
 
   const load = useCallback(
     async (page: number, limit: number, filters: Partial<PotterFilters>) => {
@@ -102,22 +103,24 @@ export default function PottersCatalog({
 
   return (
     <>
-      <PottersToolbar
-        value={filters}
-        onSearch={(next) => {
-          pushQuery(1, pagination.limit, next)
-        }}
-        page={pagination.page}
-        totalPages={pagination.totalPages}
-        limit={pagination.limit}
-        showTopPagination={false}
-        onChangeLimit={(size) => {
-          pushQuery(1, size, filters)
-        }}
-        onChangePage={(pageNum) => {
-          pushQuery(pageNum, pagination.limit, filters)
-        }}
-      />
+      <div ref={filtersRef} className="scroll-mt-24">
+        <PottersToolbar
+          value={filters}
+          onSearch={(next) => {
+            pushQuery(1, pagination.limit, next)
+          }}
+          page={pagination.page}
+          totalPages={pagination.totalPages}
+          limit={pagination.limit}
+          showTopPagination={false}
+          onChangeLimit={(size) => {
+            pushQuery(1, size, filters)
+          }}
+          onChangePage={(pageNum) => {
+            pushQuery(pageNum, pagination.limit, filters)
+          }}
+        />
+      </div>
 
       <div className="mt-8">
         {error ? (
@@ -166,7 +169,10 @@ export default function PottersCatalog({
                 limit={pagination.limit}
                 onChangePage={(pageNum) => {
                   pushQuery(pageNum, pagination.limit, filters)
-                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                  filtersRef.current?.scrollIntoView?.({
+                    behavior: 'smooth',
+                    block: 'start',
+                  })
                 }}
                 prevLabel={t('products.toolbar.pagination.prev')}
                 nextLabel={t('products.toolbar.pagination.next')}

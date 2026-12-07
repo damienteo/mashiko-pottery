@@ -1,7 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
+import { useTheme } from './ThemeProvider'
 
 export default function ThemeToggle({
   className = '',
@@ -9,24 +9,7 @@ export default function ThemeToggle({
   className?: string
 }) {
   const t = useTranslations('common.theme')
-  const [hasMounted, setHasMounted] = useState(false)
-  const [isDark, setIsDark] = useState(false)
-
-  useEffect(() => {
-    setHasMounted(true)
-    setIsDark(document.documentElement.classList.contains('dark'))
-  }, [])
-
-  const toggleTheme = () => {
-    const nextDark = !isDark
-    setIsDark(nextDark)
-    document.documentElement.classList.toggle('dark', nextDark)
-    try {
-      localStorage.setItem('theme', nextDark ? 'dark' : 'light')
-    } catch {
-      // ignore storage errors in restricted contexts
-    }
-  }
+  const { isDark, hasMounted, toggleTheme } = useTheme()
 
   const label = hasMounted && isDark ? t('switchToLight') : t('switchToDark')
 

@@ -22,6 +22,12 @@ describe('public products catalog', () => {
     expect(catalog).toMatch(/products\.fetchError/)
     expect(catalog).not.toMatch(/Failed to fetch products/)
   })
+
+  it('scrolls to the filters section instead of page top on pagination', () => {
+    expect(catalog).toMatch(/scrollIntoView/)
+    expect(catalog).toMatch(/scroll-mt-24/)
+    expect(catalog).not.toMatch(/window\.scrollTo/)
+  })
 })
 
 describe('potter works catalog', () => {
@@ -80,6 +86,7 @@ describe('product detail public copy', () => {
 describe('potters list heading', () => {
   const page = read('src/app/[locale]/potters/page.tsx')
   const grid = read('src/components/potters/PotterGrid.tsx')
+  const catalog = read('src/app/[locale]/potters/PottersCatalog.tsx')
 
   it('uses potters.title and clamps bios on cards', () => {
     expect(page).toMatch(/t\('potters\.title'\)/)
@@ -91,5 +98,11 @@ describe('potters list heading', () => {
     expect(grid).toMatch(/inStockCount/)
     expect(grid).toMatch(/availableWorks/)
     expect(grid).toMatch(/viewStudio/)
+  })
+
+  it('scrolls to the filters section instead of page top on pagination', () => {
+    expect(catalog).toMatch(/scrollIntoView/)
+    expect(catalog).toMatch(/scroll-mt-24/)
+    expect(catalog).not.toMatch(/window\.scrollTo/)
   })
 })

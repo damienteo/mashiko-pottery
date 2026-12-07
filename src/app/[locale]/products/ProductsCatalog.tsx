@@ -41,6 +41,7 @@ export default function ProductsCatalog({
   const [data, setData] = useState<ProductListResult>(initialData)
   const [error, setError] = useState<string | null>(null)
   const lastTrackedListKey = useRef<string>('')
+  const filtersRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (data.products.length === 0) return
@@ -161,30 +162,32 @@ export default function ProductsCatalog({
           )}
         </div>
 
-        <ProductsToolbar
-          value={filters}
-          onSearch={(next) => {
-            if (next.q && next.q !== filters.q) {
-              logSearch(next.q)
-            }
-            pushQuery(1, pagination.limit, next)
-          }}
-          categories={[...PRODUCT_CATEGORIES]}
-          potters={potters}
-          showPotterId={false}
-          showStyle={false}
-          showActive={false}
-          page={pagination.page}
-          totalPages={pagination.totalPages}
-          limit={pagination.limit}
-          showTopPagination={false}
-          onChangeLimit={(size) => {
-            pushQuery(1, size, filters)
-          }}
-          onChangePage={(pageNum) => {
-            pushQuery(pageNum, pagination.limit, filters)
-          }}
-        />
+        <div ref={filtersRef} className="scroll-mt-24">
+          <ProductsToolbar
+            value={filters}
+            onSearch={(next) => {
+              if (next.q && next.q !== filters.q) {
+                logSearch(next.q)
+              }
+              pushQuery(1, pagination.limit, next)
+            }}
+            categories={[...PRODUCT_CATEGORIES]}
+            potters={potters}
+            showPotterId={false}
+            showStyle={false}
+            showActive={false}
+            page={pagination.page}
+            totalPages={pagination.totalPages}
+            limit={pagination.limit}
+            showTopPagination={false}
+            onChangeLimit={(size) => {
+              pushQuery(1, size, filters)
+            }}
+            onChangePage={(pageNum) => {
+              pushQuery(pageNum, pagination.limit, filters)
+            }}
+          />
+        </div>
 
         <div className="mt-8">
           {error ? (
@@ -238,7 +241,10 @@ export default function ProductsCatalog({
                   limit={pagination.limit}
                   onChangePage={(pageNum) => {
                     pushQuery(pageNum, pagination.limit, filters)
-                    window.scrollTo({ top: 0, behavior: 'smooth' })
+                    filtersRef.current?.scrollIntoView?.({
+                      behavior: 'smooth',
+                      block: 'start',
+                    })
                   }}
                   prevLabel={t('products.toolbar.pagination.prev')}
                   nextLabel={t('products.toolbar.pagination.next')}
