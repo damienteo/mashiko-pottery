@@ -6,17 +6,21 @@ import { jsonErrorResponse } from '@/lib/errors/jsonErrorResponse'
 import { asLocalized, localizedText } from '@/lib/catalog/serialize'
 import { parseCartLocale } from '@/lib/cart/cartValidation'
 import {
-  calculateGiftFee,
-  calculateShippingFee,
   getPaymentGateway,
+  getPaymentMode,
+  type PaymentIntentResult,
 } from '@/lib/payments'
+import { StripeLiveGateway } from '@/lib/payments/gateways/stripeLiveGateway'
 import { sendOrderConfirmationEmail } from '@/lib/email/orderEmails'
 import {
   formatOrderNumber,
   formatShippingAddress,
   parseCheckoutBody,
 } from '@/lib/orders/checkoutValidation'
-import { computePromoDiscount, isPromoValidNow } from '@/lib/orders/promo'
+import {
+  computeServerOrderQuote,
+  OrderQuoteError,
+} from '@/lib/orders/orderPricing'
 import { revalidateCatalog } from '@/lib/catalog/revalidate'
 
 export async function GET(req: NextRequest) {
@@ -76,86 +80,60 @@ export async function POST(req: NextRequest) {
     }
 
     const locale = parseCartLocale(req.nextUrl.searchParams.get('locale'))
-    const productIds = [...new Set(parsed.items.map((item) => item.id))]
-
-    const products = await prisma.product.findMany({
-      where: { id: { in: productIds }, isDraft: false },
-      select: { id: true, title: true, price: true, stock: true },
+    const {
+      verifiedItems,
+      subtotal,
+      discountAmount,
+      appliedPromo,
+      shippingFee,
+      giftFee,
+      totalAmount,
+    } = await computeServerOrderQuote({
+      items: parsed.items,
+      shippingMethod: parsed.shippingMethod,
+      promoCode: parsed.promoCode,
+      giftOptions: parsed.giftOptions,
+      locale,
     })
-    const productMap = new Map(products.map((p) => [p.id, p]))
 
-    const verifiedItems: {
-      productId: number
-      title: string
-      unitPrice: number
-      quantity: number
-    }[] = []
-
-    for (const item of parsed.items) {
-      const product = productMap.get(item.id)
-      if (!product || typeof product.price !== 'number') {
-        return jsonErrorResponse(`Product ${item.id} not found`, 404)
+    let payment: PaymentIntentResult
+    if (
+      getPaymentMode() === 'live' &&
+      parsed.stripePaymentIntentId &&
+      process.env.STRIPE_SECRET_KEY
+    ) {
+      const liveGateway = new StripeLiveGateway(process.env.STRIPE_SECRET_KEY)
+      const verified = await liveGateway.retrievePaymentIntent(
+        parsed.stripePaymentIntentId
+      )
+      if (verified.currency !== 'jpy' || verified.amount < totalAmount) {
+        return jsonErrorResponse('Payment amount mismatch', 400)
       }
-      if (typeof product.stock === 'number' && product.stock < item.quantity) {
-        return jsonErrorResponse(
-          `Insufficient stock for product ${item.id}`,
-          409
-        )
+      payment = {
+        provider: 'stripe',
+        mode: 'live',
+        method: parsed.paymentMethod,
+        status:
+          verified.status === 'succeeded'
+            ? 'succeeded'
+            : verified.status === 'requires_action'
+              ? 'requires_action'
+              : 'pending',
+        transactionId: verified.id,
       }
-      verifiedItems.push({
-        productId: product.id,
-        title:
-          localizedText(asLocalized(product.title), locale) ||
-          `Product #${product.id}`,
-        unitPrice: product.price,
-        quantity: item.quantity,
+    } else {
+      const gateway = getPaymentGateway()
+      payment = await gateway.createAndConfirmPayment({
+        orderReference: `TMP-${Date.now()}`,
+        amountYen: totalAmount,
+        currency: 'jpy',
+        method: parsed.paymentMethod,
+        customerEmail: user.email ?? '',
+        shippingAddress: parsed.shippingAddress,
+        paymentDetails: parsed.paymentDetails,
+        stripePaymentMethodId: parsed.stripePaymentMethodId,
       })
     }
-
-    const subtotal = verifiedItems.reduce(
-      (sum, item) => sum + item.unitPrice * item.quantity,
-      0
-    )
-
-    let appliedPromo: {
-      id: number
-      code: string
-      usageLimit: number | null
-    } | null = null
-    let discountAmount = 0
-    if (parsed.promoCode) {
-      const promo = await prisma.promoCode.findUnique({
-        where: { code: parsed.promoCode },
-      })
-      if (!isPromoValidNow(promo)) {
-        return jsonErrorResponse('Invalid or expired promo code', 400)
-      }
-      discountAmount = computePromoDiscount(promo, subtotal)
-      appliedPromo = {
-        id: promo.id,
-        code: promo.code,
-        usageLimit: promo.usageLimit,
-      }
-    }
-
-    const shippingFee = calculateShippingFee(subtotal, parsed.shippingMethod)
-    const giftFee = calculateGiftFee(parsed.giftOptions)
-    const totalAmount = Math.max(
-      0,
-      subtotal - discountAmount + shippingFee + giftFee
-    )
-
-    const gateway = getPaymentGateway()
-    const payment = await gateway.createAndConfirmPayment({
-      orderReference: `TMP-${Date.now()}`,
-      amountYen: totalAmount,
-      currency: 'jpy',
-      method: parsed.paymentMethod,
-      customerEmail: user.email ?? '',
-      shippingAddress: parsed.shippingAddress,
-      paymentDetails: parsed.paymentDetails,
-      stripePaymentMethodId: parsed.stripePaymentMethodId,
-    })
 
     const orderStatus =
       payment.status === 'succeeded' ? 'Processing' : 'Pending'
@@ -248,6 +226,9 @@ export async function POST(req: NextRequest) {
       { status: 201 }
     )
   } catch (err) {
+    if (err instanceof OrderQuoteError) {
+      return jsonErrorResponse(err.message, err.status)
+    }
     if (err instanceof Error && err.message === 'PROMO_USAGE_EXCEEDED') {
       return jsonErrorResponse('Invalid or expired promo code', 400)
     }
