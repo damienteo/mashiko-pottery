@@ -143,38 +143,6 @@ export default async function ProductPage({
   const baseUrl = getBaseUrl()
   const productUrl = `${baseUrl}/${typedLocale}/products/${product.id}`
   const productName = localizedText(product.title, typedLocale)
-  const productDescription = trimAtBoundary(
-    localizedText(product.description, typedLocale)
-  )
-  const potterName = potter
-    ? localizedText(potter.name, typedLocale)
-    : 'Mashiko Pottery'
-  const productImages = [product.mainImage, ...(product.photos ?? [])].filter(
-    (url): url is string => Boolean(url)
-  )
-
-  const productJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: productName,
-    description: productDescription,
-    image: productImages,
-    sku: `MP-${product.id}`,
-    brand: {
-      '@type': 'Brand',
-      name: potterName,
-    },
-    offers: {
-      '@type': 'Offer',
-      url: productUrl,
-      priceCurrency: 'JPY',
-      price: product.price,
-      availability:
-        typeof product.stock === 'number' && product.stock > 0
-          ? 'https://schema.org/InStock'
-          : 'https://schema.org/OutOfStock',
-    },
-  }
 
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
@@ -203,7 +171,6 @@ export default async function ProductPage({
 
   return (
     <>
-      <JsonLd data={productJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
       <ViewItemBeacon
         id={product.id}

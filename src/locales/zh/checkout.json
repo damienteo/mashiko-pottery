@@ -1,7 +1,7 @@
 {
   "button": "前往结账",
   "backToCart": "返回购物车",
-  "payButton": "支付 {amount}",
+  "payButton": "模拟支付（{amount} · 不实际扣款）",
   "demoBadge": "演示网关 — 不会实际扣款",
   "redirecting": "正在重定向到登录…",
   "success": "订单提交成功！",
@@ -22,7 +22,7 @@
     "giftWrap": "日式和纸礼品包装（熨斗）",
     "giftWrapDesc": "采用传统和纸与水引绳结精致包装",
     "tomobako": "签名共箱（定制桐木收纳盒）",
-    "tomobakoDesc": "由工作室署名的定制桐木盒，适合收藏与赠礼",
+    "tomobakoDesc": "示例礼品选项：桐木盒示意（仅限演示）",
     "messageLabel": "礼品留言（选填）",
     "messagePlaceholder": "写下随作品附带的祝福语",
     "feeLabel": "礼品与包装"
@@ -44,7 +44,7 @@
     "standard": "标准陶瓷保价配送",
     "standardDesc": "3–5 个工作日 • 满 ￥20,000 免运费",
     "express": "加急易碎专递",
-    "expressDesc": "1–2 个工作日 • 优先送达",
+    "expressDesc": "1–2 个工作日（演示模拟选项）",
     "free": "免运费",
     "subtotal": "商品小计",
     "shippingFee": "运费"

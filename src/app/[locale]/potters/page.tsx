@@ -70,7 +70,7 @@ export default async function PottersPage({
           className="mb-5"
         />
 
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10 pb-6 border-b border-stone-200 dark:border-stone-800">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6 pb-6 border-b border-stone-200 dark:border-stone-800">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9A4D2A] dark:text-[#d47b52] mb-2">
               {t('potters.eyebrow')}
@@ -89,6 +89,13 @@ export default async function PottersPage({
               })}
             </span>
           )}
+        </div>
+
+        <div
+          role="note"
+          className="mb-8 rounded-lg border border-amber-300/70 dark:border-amber-800/60 bg-amber-50/80 dark:bg-amber-950/30 px-4 py-3 text-sm text-amber-950 dark:text-amber-200 leading-relaxed"
+        >
+          {t('potters.sampleDataNotice')}
         </div>
 
         {initialData.potters.length === 0 ? (

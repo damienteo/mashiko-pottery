@@ -1,31 +1,31 @@
 {
   "home": {
-    "title": "首页 – Mashiko 陶艺",
-    "description": "探索我们精心挑选的当地艺人手工制作的 Mashiko 陶器。"
+    "title": "益子烧概念商店原型【非官方演示】",
+    "description": "使用虚构示例数据的非营利多语言电商技术原型，与益子烧协同组合无任何关联，不进行实际销售。"
   },
   "cart": {
-    "title": "您的购物车",
-    "description": "查看结账前购物车中的物品。"
+    "title": "演示购物车",
+    "description": "查看模拟演示购物车中的示例商品（无实际扣款）。"
   },
   "checkout": {
-    "title": "结账 – Mashiko 陶艺",
-    "description": "输入您的信息并安全完成购买。"
+    "title": "模拟结账【演示】 – Mashiko Concept Demo",
+    "description": "非营利技术原型的模拟结账预览，不会处理真实付款。"
   },
   "product": {
-    "title": "产品详情 – Mashiko 陶艺",
-    "description": "查看并购买这件手工陶器。"
+    "title": "示例作品详情【演示】 – Mashiko Concept Demo",
+    "description": "此非官方技术原型的虚构示例陶瓷作品详情。"
   },
   "potter": {
-    "title": "陶艺家简介 – Mashiko 陶艺",
-    "description": "了解艺术家及其作品。"
+    "title": "示例工作室简介【演示】 – Mashiko Concept Demo",
+    "description": "此非官方技术原型的虚构示例工作室简介。"
   },
   "products": {
-    "title": "产品 – Mashiko 陶艺",
-    "description": "浏览当地艺人手工制作的 Mashiko 陶器。"
+    "title": "示例目录【演示】 – Mashiko Concept Demo",
+    "description": "浏览此非官方技术原型的虚构示例陶瓷目录（不进行实际销售）。"
   },
   "potters": {
-    "title": "陶艺家 – Mashiko 陶艺",
-    "description": "认识那些为我们手工制作 Mashiko 陶器的才华横溢的艺术家。"
+    "title": "示例工作室【演示】 – Mashiko Concept Demo",
+    "description": "浏览此非官方技术原型的虚构示例工作室资料，与益子当地陶艺家无任何关联。"
   },
   "admin": {
     "pages": {

@@ -33,7 +33,7 @@ export function isNonEmptyText(value?: string | null): value is string {
 
 export function documentTitle(
   pageTitle: string,
-  brand = 'Mashiko Pottery'
+  brand = 'Mashiko Concept Demo'
 ): string {
   const title = pageTitle.trim()
   if (!title) return brand

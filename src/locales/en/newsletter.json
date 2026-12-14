@@ -1,9 +1,9 @@
 {
-  "title": "Be first to see new work",
-  "description": "Studio notes and new pieces from Mashiko, sent occasionally when we have something worth sharing.",
+  "title": "Newsletter Signup Preview (Demo)",
+  "description": "Interactive newsletter form preview—demo mode only, no real emails are sent.",
   "emailLabel": "Email address",
   "placeholder": "Your email address",
-  "button": "Subscribe",
+  "button": "Try Demo Subscribe",
   "invalidEmail": "Please enter a valid email address.",
-  "demoSuccess": "Subscribed (demo): {email} has been noted for studio updates."
+  "demoSuccess": "Demo submission recorded: {email} (no real emails will be sent)."
 }

@@ -135,7 +135,7 @@ const PAGE_COPY: Record<
   }
 > = {
   en: {
-    title: 'Mashiko Glaze Guide – Mashiko Pottery',
+    title: 'Mashiko Glaze Guide [Demo] – Mashiko Concept Demo',
     eyebrow: 'Materials & Firing',
     subtitle:
       'Mashiko ware is defined by local iron-bearing clay and natural mineral glazes derived from wood ash, rice husks, and stone.',
@@ -143,7 +143,7 @@ const PAGE_COPY: Record<
     breadcrumb: 'Glaze Guide',
   },
   ja: {
-    title: '益子焼 釉薬ガイド – Mashiko Pottery',
+    title: '益子焼 釉薬ガイド【デモ】 – Mashiko Concept Demo',
     eyebrow: '素材と焼成',
     subtitle:
       '益子焼の魅力は、地元で採れる鉄分の多い陶土と、木灰や籾殻、地元石から生まれる伝統的な天然釉薬にあります。',
@@ -151,7 +151,7 @@ const PAGE_COPY: Record<
     breadcrumb: '釉薬ガイド',
   },
   zh: {
-    title: '益子烧釉药指南 – Mashiko 陶艺',
+    title: '益子烧釉药指南【演示】 – Mashiko Concept Demo',
     eyebrow: '原料与烧成',
     subtitle:
       '益子烧的独特韵味源自当地富含铁质的粗陶土，以及由草木灰、稻壳和天然矿石调制的传统釉药。',

@@ -1,6 +1,7 @@
 {
-  "brandSummary": "Curated handmade stoneware and porcelain crafted by independent potters in Mashiko, Tochigi.",
-  "origin": "Mashiko, Tochigi, Japan",
+  "brandSummary": "Unofficial multilingual e-commerce concept prototype demonstrating a digital storefront for Mashiko-inspired ceramics using fictional sample data.",
+  "origin": "Concept Prototype · Fictional Sample Data",
+  "copyright": "© {year} Independent Technical Demo — Unofficial prototype, not affiliated with 益子焼協同組合 (Mashiko-yaki Cooperative Association)",
   "sections": {
     "explore": "Shop & Explore",
     "policies": "Care & Policies"
@@ -9,7 +10,7 @@
     "shop": "Shop",
     "potters": "Potters",
     "glazes": "Glaze Guide",
-    "about": "About",
+    "about": "About This Demo",
     "faq": "FAQ",
     "shipping": "Shipping & Returns",
     "contact": "Contact"

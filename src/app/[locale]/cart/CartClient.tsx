@@ -110,7 +110,7 @@ export default function CartClient() {
   }, [hasMounted, isLoading, items, cartTotal])
 
   useEffect(() => {
-    document.title = `${t('cart.title')} (${cartCount}) – Mashiko Pottery`
+    document.title = `${t('cart.title')} (${cartCount}) – Mashiko Concept Demo`
   }, [cartCount, t])
 
   useEffect(() => {
@@ -193,7 +193,6 @@ export default function CartClient() {
             shippingMethod: payload.shippingMethod,
             paymentMethod: payload.paymentMethod,
             paymentDetails: payload.paymentDetails,
-            stripePaymentIntentId: payload.stripePaymentIntentId,
             promoCode: payload.promoCode ?? appliedPromo?.code,
             giftOptions: payload.giftOptions,
           }),
@@ -408,11 +407,6 @@ export default function CartClient() {
             {isCheckingOut && user ? (
               <CheckoutForm
                 subtotal={cartTotal}
-                items={items.map((item) => ({
-                  id: item.id,
-                  quantity: item.quantity,
-                }))}
-                locale={locale}
                 discountAmount={effectiveDiscount}
                 promoCode={appliedPromo?.code}
                 defaultEmail={user.email ?? ''}

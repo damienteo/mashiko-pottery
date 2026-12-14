@@ -115,7 +115,7 @@ export class DemoPaymentGateway implements PaymentGateway {
           maskedDetails: `Furikomi • Ref ${refCode}`,
           instructions: [
             `Ashikaga Bank — Mashiko Branch (Demo)`,
-            `Account: Ordinary 1234567 • Mashiko Pottery Studio`,
+            `Account: Ordinary 0000000 • DEMO PROTOTYPE (DO NOT TRANSFER)`,
             `Transfer Reference: ${refCode} (demo — no transfer required)`,
           ],
         }

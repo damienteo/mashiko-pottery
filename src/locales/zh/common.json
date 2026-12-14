@@ -1,7 +1,7 @@
 {
   "login": {
     "title": "登录",
-    "description": "请登录以继续。",
+    "description": "登录以体验此非官方技术原型的交互功能。",
     "username": "用户名",
     "password": "密码",
     "submit": "登录",
@@ -29,7 +29,7 @@
   },
   "register": {
     "title": "注册",
-    "description": "创建一个新账户开始使用。",
+    "description": "创建演示账户以体验此非官方技术原型的功能。",
     "username": "用户名",
     "password": "密码",
     "submit": "注册",
@@ -45,7 +45,7 @@
   "error": "发生错误",
   "menu": "菜单",
   "closeMenu": "关闭菜单",
-  "demoBanner": "演示商店 — 本网站为益子烧在线商店演示版，不会处理真实订单或付款。",
+  "demoBanner": "非官方技术原型 — 本网站为使用虚构示例数据的非营利技术原型，与益子烧协同组合（益子焼協同組合）及当地陶艺家无任何关联或背书，不处理真实订单或付款。",
   "notFound": {
     "code": "404",
     "title": "页面未找到",
@@ -60,7 +60,7 @@
     "backHome": "返回首页"
   },
   "site": {
-    "title": "Mashiko Pottery"
+    "title": "Mashiko Concept Demo"
   },
   "validation": {
     "username": {

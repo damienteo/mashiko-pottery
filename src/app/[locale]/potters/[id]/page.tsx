@@ -147,8 +147,14 @@ export default async function PotterPage({
           { label: tPotters('title'), href: `/${typedLocale}/potters` },
           { label: potter.name[typedLocale] },
         ]}
-        className="mb-6"
+        className="mb-4"
       />
+      <div
+        role="note"
+        className="mb-6 rounded-lg border border-amber-300/70 dark:border-amber-800/60 bg-amber-50/80 dark:bg-amber-950/30 px-4 py-3 text-sm text-amber-950 dark:text-amber-200 leading-relaxed"
+      >
+        {tPotters('sampleDataNotice')}
+      </div>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pb-12 border-b border-stone-200 dark:border-stone-800">
         <div className="lg:col-span-5 w-full">
           <Gallery

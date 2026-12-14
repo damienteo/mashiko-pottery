@@ -1,7 +1,7 @@
 {
   "login": {
     "title": "ログイン",
-    "description": "続行するにはサインインしてください。",
+    "description": "この非公式技術プロトタイプの各種機能をお試しいただくためのログイン画面です。",
     "username": "ユーザー名",
     "password": "パスワード",
     "submit": "サインイン",
@@ -29,7 +29,7 @@
   },
   "register": {
     "title": "登録",
-    "description": "新しいアカウントを作成して始めましょう。",
+    "description": "非公式技術プロトタイプの機能をお試しいただくためのデモ用アカウントを作成します。",
     "username": "ユーザー名",
     "password": "パスワード",
     "submit": "登録する",
@@ -45,7 +45,7 @@
   "error": "エラーが発生しました",
   "menu": "メニュー",
   "closeMenu": "メニューを閉じる",
-  "demoBanner": "デモストア — 本サイトは益子焼ストアフロントのデモです。実際の注文や決済は行われません。",
+  "demoBanner": "非公式技術プロトタイプ — 架空のサンプルデータを用いた非営利の技術プロトタイプです。益子焼協同組合および益子の陶芸家・窯元とは一切関係ありません。実際の注文・決済・発送は行われません。",
   "notFound": {
     "code": "404",
     "title": "ページが見つかりません",
@@ -60,7 +60,7 @@
     "backHome": "ホームに戻る"
   },
   "site": {
-    "title": "Mashiko Pottery"
+    "title": "Mashiko Concept Demo"
   },
   "validation": {
     "username": {

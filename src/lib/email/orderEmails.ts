@@ -31,7 +31,7 @@ export async function sendTransactionalEmail({
   }
 
   const from =
-    process.env.EMAIL_FROM || 'Mashiko Pottery <orders@mashiko-pottery.com>'
+    process.env.EMAIL_FROM || 'Mashiko Concept Demo <demo@mashiko-pottery.com>'
 
   try {
     const res = await fetch('https://api.resend.com/emails', {
@@ -58,7 +58,7 @@ export async function sendOrderConfirmationEmail(params: {
   const safeOrder = escapeHtml(params.orderNumber)
   await sendTransactionalEmail({
     to: params.to,
-    subject: `Order Confirmed – ${params.orderNumber} | Mashiko Pottery`,
+    subject: `[Demo] Simulated Order Confirmed – ${params.orderNumber} | Mashiko Concept Demo`,
     html: `<p>Thank you for your order <strong>${safeOrder}</strong>.</p><p>Total: ￥${params.totalYen.toLocaleString('en-US')}</p><p>We will notify you once your handmade pottery ships from Mashiko.</p>`,
   })
 }
@@ -75,7 +75,7 @@ export async function sendOrderShippedEmail(params: {
     : ''
   await sendTransactionalEmail({
     to: params.to,
-    subject: `Your Mashiko Pottery Order ${params.orderNumber} Has Shipped`,
+    subject: `[Demo] Simulated Order ${params.orderNumber} Shipped | Mashiko Concept Demo`,
     html: `<p>Your order <strong>${safeOrder}</strong> is on its way from Mashiko.</p>${trackingLine}`,
   })
 }
@@ -102,7 +102,7 @@ export async function notifyPotterFollowers(params: {
   for (const email of uniqueEmails) {
     const res = await sendTransactionalEmail({
       to: email,
-      subject: `New Work Available: ${params.productTitle} | Mashiko Pottery`,
+      subject: `[Demo] Sample Work Added: ${params.productTitle} | Mashiko Concept Demo`,
       html: `<p>A new piece <strong>${safeTitle}</strong> has just been added.</p><p><a href="${productUrl}">View piece →</a></p>`,
     })
     if (res.sent) sentCount += 1

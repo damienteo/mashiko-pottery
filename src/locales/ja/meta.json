@@ -1,31 +1,31 @@
 {
   "home": {
-    "title": "ホーム – Mashiko Pottery",
-    "description": "地元の職人による手作り益子焼のセレクトコレクションをご覧ください。"
+    "title": "益子焼ストアフロント・コンセプト試作【非公式デモ】",
+    "description": "架空のサンプルデータを用いた非営利の多言語EC技術プロトタイプです。益子焼協同組合とは無関係で、実際の販売は行っていません。"
   },
   "cart": {
-    "title": "あなたのカート",
-    "description": "チェックアウト前にカート内の商品を確認してください。"
+    "title": "デモカート",
+    "description": "デモ用カート内のサンプル商品を確認できます（実決済なし）。"
   },
   "checkout": {
-    "title": "チェックアウト – Mashiko Pottery",
-    "description": "必要事項を入力して安全にご購入を完了してください。"
+    "title": "デモ決済【非公式デモ】 – Mashiko Concept Demo",
+    "description": "非公式技術プロトタイプの決済シミュレーション画面です。実際の請求は発生しません。"
   },
   "product": {
-    "title": "商品詳細 – Mashiko Pottery",
-    "description": "この手作り陶器の詳細を見て購入できます。"
+    "title": "サンプル作品詳細【デモ】 – Mashiko Concept Demo",
+    "description": "非公式技術プロトタイプ用の架空サンプル作品詳細ページです。"
   },
   "potter": {
-    "title": "陶芸家プロフィール – Mashiko Pottery",
-    "description": "アーティストとその作品について詳しく知りましょう。"
+    "title": "サンプル工房プロフィール【デモ】 – Mashiko Concept Demo",
+    "description": "非公式技術プロトタイプ用の架空サンプル工房プロフィールです。"
   },
   "products": {
-    "title": "商品 – Mashiko Pottery",
-    "description": "地元の職人による手作り益子焼をご覧ください。"
+    "title": "サンプル作品一覧【デモ】 – Mashiko Concept Demo",
+    "description": "架空のサンプル陶器カタログをご覧いただけます（実際の販売は行っていません）。"
   },
   "potters": {
-    "title": "陶芸家 – Mashiko Pottery",
-    "description": "手作り益子焼を支える才能あふれる陶芸家たちを紹介します。"
+    "title": "サンプル工房一覧【デモ】 – Mashiko Concept Demo",
+    "description": "非公式技術プロトタイプ用の架空サンプル工房一覧です。実在の陶芸家・益子焼協同組合とは無関係です。"
   },
   "admin": {
     "pages": {
