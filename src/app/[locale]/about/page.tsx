@@ -57,9 +57,16 @@ export default async function AboutPage({
         <h1 className="text-3xl sm:text-4xl font-serif font-semibold text-stone-900 dark:text-stone-100 mb-4">
           {t('title')}
         </h1>
-        <p className="text-lg text-stone-600 dark:text-stone-400 leading-relaxed mb-10">
+        <p className="text-lg text-stone-600 dark:text-stone-400 leading-relaxed mb-6">
           {t('subtitle')}
         </p>
+
+        <div
+          role="note"
+          className="mb-10 rounded-lg border border-amber-300/70 dark:border-amber-800/60 bg-amber-50/80 dark:bg-amber-950/30 px-4 py-3.5 text-sm text-amber-950 dark:text-amber-200 leading-relaxed"
+        >
+          {t('sampleDataNotice')}
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-12">
           <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-800">

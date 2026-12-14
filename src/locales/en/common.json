@@ -1,7 +1,7 @@
 {
   "login": {
     "title": "Login",
-    "description": "Please sign in to continue.",
+    "description": "Sign in to test interactive features of this unofficial technical prototype.",
     "username": "Username",
     "password": "Password",
     "submit": "Sign In",
@@ -29,7 +29,7 @@
   },
   "register": {
     "title": "Register",
-    "description": "Create a new account to get started.",
+    "description": "Create a demo account to test interactive features of this unofficial prototype.",
     "username": "Username",
     "password": "Password",
     "submit": "Sign Up",
@@ -45,7 +45,7 @@
   "error": "An error occurred",
   "menu": "Menu",
   "closeMenu": "Close menu",
-  "demoBanner": "Demo Storefront — This site is a demonstration of Mashiko Pottery. No real orders or payments are processed.",
+  "demoBanner": "Unofficial Technical Prototype — Non-commercial technical prototype using fictional sample data. Not affiliated with or endorsed by 益子焼協同組合 (Mashiko-yaki Cooperative Association) or Mashiko artisans. No real orders or payments are processed.",
   "notFound": {
     "code": "404",
     "title": "Page not found",
@@ -60,7 +60,7 @@
     "backHome": "Return Home"
   },
   "site": {
-    "title": "Mashiko Pottery"
+    "title": "Mashiko Concept Demo"
   },
   "validation": {
     "username": {

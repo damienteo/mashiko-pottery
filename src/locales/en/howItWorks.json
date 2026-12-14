@@ -1,19 +1,19 @@
 {
-  "title": "How It Works",
+  "title": "How This Concept Works (Demo)",
   "step1": {
-    "title": "Direct from Mashiko potters",
-    "description": "We partner with independent makers in Mashiko, so each piece comes from the kiln that formed it."
+    "title": "Illustrative studio catalog",
+    "description": "In a live marketplace model, independent makers could list works directly alongside their studio story. Profiles shown here are fictional sample data."
   },
   "step2": {
-    "title": "Photographed and recorded",
-    "description": "Every work is photographed in natural light and noted for size and weight before it is listed."
+    "title": "Structured piece metadata",
+    "description": "Demonstrates how dimensions, weight, glaze style, and multilingual descriptions can be presented consistently."
   },
   "step3": {
-    "title": "Packed by hand in Mashiko",
-    "description": "Pieces leave the studio in custom padding, packed with the same care with which they were made."
+    "title": "Packaging & gift UX preview",
+    "description": "Showcases optional gift-wrap and shipping-policy layouts tailored for fragile ceramics (illustrative only)."
   },
   "step4": {
-    "title": "Shipped worldwide",
-    "description": "Orders go out with tracking, from the studio to your door, without extra hands in between."
+    "title": "Simulated international checkout",
+    "description": "Tests multi-currency display and demo checkout flows—no real payments are charged and no parcels are shipped."
   }
 }

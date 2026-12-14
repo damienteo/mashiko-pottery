@@ -24,6 +24,7 @@ export type ProductListQuery = {
   priceMax?: number | null
   potterId?: number | null
   sort?: ProductSortOption | null
+  includeDrafts?: boolean
 }
 
 export type ProductListResult = {
@@ -112,7 +113,13 @@ function buildWhere(query: ProductListQuery): Prisma.ProductWhereInput {
     priceFilter.lte = query.priceMax
   }
 
+  const potterFilter: Prisma.PotterWhereInput = {
+    ...(!query.includeDrafts ? { isDraft: false } : {}),
+    ...(query.style ? whereJsonLocaleContains('style', query.style) : {}),
+  }
+
   return {
+    ...(!query.includeDrafts ? { isDraft: false } : {}),
     ...(Object.keys(priceFilter).length ? { price: priceFilter } : {}),
     ...(query.category ? { category: query.category } : {}),
     ...textFilter,
@@ -120,9 +127,7 @@ function buildWhere(query: ProductListQuery): Prisma.ProductWhereInput {
     ...(typeof query.potterId === 'number' && !Number.isNaN(query.potterId)
       ? { potterId: query.potterId }
       : {}),
-    ...(query.style
-      ? { potter: whereJsonLocaleContains('style', query.style) }
-      : {}),
+    ...(Object.keys(potterFilter).length ? { potter: potterFilter } : {}),
   }
 }
 
@@ -209,14 +214,21 @@ export async function listProducts(
   }
 }
 
-export async function getProductById(id: number): Promise<Product | null> {
+export async function getProductById(
+  id: number,
+  options?: { includeDrafts?: boolean }
+): Promise<Product | null> {
+  const includeDrafts = options?.includeDrafts === true
   const row = await prisma.product.findUnique({
     where: { id },
     include: { potter: true },
   })
   if (!row) return null
-  const product = serializeProduct(row)
   const potterRow = (row as { potter?: Record<string, unknown> }).potter
+  if (!includeDrafts && (row.isDraft || potterRow?.isDraft === true)) {
+    return null
+  }
+  const product = serializeProduct(row)
   return potterRow
     ? ({ ...product, potter: serializePotter(potterRow) } as Product)
     : product
@@ -224,6 +236,7 @@ export async function getProductById(id: number): Promise<Product | null> {
 
 export async function listProductIds(): Promise<number[]> {
   const rows = await prisma.product.findMany({
+    where: { isDraft: false, potter: { isDraft: false } },
     select: { id: true },
     orderBy: { id: 'asc' },
   })

@@ -15,6 +15,7 @@ export type PotterListQuery = {
   style?: string | null
   active?: boolean | null
   includeProducts?: boolean
+  includeDrafts?: boolean
 }
 
 export type PotterListResult = {
@@ -25,6 +26,9 @@ export type PotterListResult = {
 
 function buildWhere(query: PotterListQuery): Prisma.PotterWhereInput {
   const whereClause: Prisma.PotterWhereInput = {}
+  if (!query.includeDrafts) {
+    whereClause.isDraft = false
+  }
   if (query.name) {
     whereClause.name = {
       path: ['en'],
@@ -76,7 +80,13 @@ export async function listPotters(
       take: limit,
       orderBy: { createdAt: 'desc' },
       include: {
-        ...(query.includeProducts === false ? {} : { products: true }),
+        ...(query.includeProducts === false
+          ? {}
+          : {
+              products: query.includeDrafts
+                ? true
+                : { where: { isDraft: false } },
+            }),
         _count: {
           select: {
             products: { where: { isDraft: false, stock: { gt: 0 } } },
@@ -115,12 +125,18 @@ export async function listPotters(
   }
 }
 
-export async function getPotterById(id: number): Promise<Potter | null> {
+export async function getPotterById(
+  id: number,
+  options?: { includeDrafts?: boolean }
+): Promise<Potter | null> {
+  const includeDrafts = options?.includeDrafts === true
   const row = await prisma.potter.findUnique({
     where: { id },
-    include: { products: true },
+    include: {
+      products: includeDrafts ? true : { where: { isDraft: false } },
+    },
   })
-  if (!row) return null
+  if (!row || (!includeDrafts && row.isDraft)) return null
   const potter = serializePotter(row)
   const productRows = (row as { products?: Record<string, unknown>[] }).products
   if (!productRows) return potter
@@ -132,6 +148,7 @@ export async function getPotterById(id: number): Promise<Potter | null> {
 
 export async function listPotterIds(): Promise<number[]> {
   const rows = await prisma.potter.findMany({
+    where: { isDraft: false },
     select: { id: true },
     orderBy: { id: 'asc' },
   })

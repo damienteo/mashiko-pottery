@@ -6,7 +6,6 @@ import HowItWorks from '@/components/home/HowItWorks'
 import PotterSpotlights from '@/components/home/PotterSpotlights'
 import HeritageBanner from '@/components/home/HeritageBanner'
 import ShippingGuarantee from '@/components/home/ShippingGuarantee'
-import Testimonials from '@/components/home/Testimonials'
 import NewsletterSignup from '@/components/home/NewsletterSignup'
 import type { Potter } from '@/types/potter'
 import type { Product } from '@/types/product'
@@ -28,7 +27,6 @@ export default function HomeClient({
       <PotterSpotlights potters={initialPotters} />
       <HeritageBanner />
       <ShippingGuarantee />
-      <Testimonials />
       <NewsletterSignup />
     </>
   )

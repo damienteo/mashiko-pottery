@@ -1,31 +1,31 @@
 {
   "home": {
-    "title": "Home – Mashiko Pottery",
-    "description": "Explore our curated collection of handmade Mashiko pottery from local artisans."
+    "title": "Mashiko Ceramics Storefront Concept Prototype [Demo]",
+    "description": "Unofficial non-commercial technical prototype using fictional sample ceramic listings. Not affiliated with 益子焼協同組合 (Mashiko-yaki Cooperative Association)."
   },
   "cart": {
-    "title": "Your Cart",
-    "description": "Review the items in your shopping cart before checkout."
+    "title": "Demo Cart",
+    "description": "Review sample items in your simulated demo cart."
   },
   "checkout": {
-    "title": "Checkout – Mashiko Pottery",
-    "description": "Enter your details and complete your purchase securely."
+    "title": "Simulated Checkout [Demo] – Mashiko Concept Demo",
+    "description": "Simulated checkout preview for this non-commercial technical prototype. No real payments are processed."
   },
   "product": {
-    "title": "Product Details – Mashiko Pottery",
-    "description": "View details and purchase this handmade pottery."
+    "title": "Sample Piece Details [Demo] – Mashiko Concept Demo",
+    "description": "Fictional sample ceramic listing for this unofficial technical prototype."
   },
   "potter": {
-    "title": "Potter Profile – Mashiko Pottery",
-    "description": "Learn about the artisan and their work."
+    "title": "Sample Studio Profile [Demo] – Mashiko Concept Demo",
+    "description": "Fictional sample studio profile created for this unofficial technical prototype."
   },
   "products": {
-    "title": "Products – Mashiko Pottery",
-    "description": "Browse handmade Mashiko pottery from local artisans."
+    "title": "Sample Catalog [Demo] – Mashiko Concept Demo",
+    "description": "Browse fictional sample ceramic listings in this unofficial technical prototype. No real items are for sale."
   },
   "potters": {
-    "title": "Potters – Mashiko Pottery",
-    "description": "Meet the talented potters behind our handmade Mashiko ceramics."
+    "title": "Sample Studios [Demo] – Mashiko Concept Demo",
+    "description": "Browse fictional sample studio profiles in this unofficial technical prototype. Not affiliated with Mashiko artisans."
   },
   "admin": {
     "pages": {

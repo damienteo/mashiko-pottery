@@ -1,7 +1,7 @@
 {
   "button": "Proceed to Checkout",
   "backToCart": "Back to Cart",
-  "payButton": "Pay {amount}",
+  "payButton": "Simulate Payment ({amount} — Demo)",
   "demoBadge": "Demo Gateway — No real charge",
   "redirecting": "Redirecting to login…",
   "success": "Order placed successfully!",
@@ -22,7 +22,7 @@
     "giftWrap": "Japanese Noshi Gift Wrap",
     "giftWrapDesc": "Washi paper wrap with traditional mizuhiki cord",
     "tomobako": "Signed Tomobako (Paulownia Wood Box)",
-    "tomobakoDesc": "Custom fitted paulownia storage box signed by the studio",
+    "tomobakoDesc": "Sample gift option: illustrative paulownia box add-on (demo only)",
     "messageLabel": "Gift Message (Optional)",
     "messagePlaceholder": "Write a note to include with the piece",
     "feeLabel": "Gift & Packaging"
@@ -44,7 +44,7 @@
     "standard": "Standard Insured Packaging",
     "standardDesc": "3–5 business days • Free over ￥20,000",
     "express": "Express Fragile Courier",
-    "expressDesc": "1–2 business days • Priority kiln-to-door",
+    "expressDesc": "1–2 business days (simulated option)",
     "free": "Free",
     "subtotal": "Subtotal",
     "shippingFee": "Shipping"

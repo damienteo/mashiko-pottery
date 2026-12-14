@@ -1,7 +1,8 @@
 {
-  "eyebrow": "Mashiko Artisan Studios",
-  "title": "Potters",
-  "subtitle": "Independent ceramicists keeping Mashiko's clay and kiln traditions alive.",
+  "eyebrow": "Sample Studio Directory (Demo)",
+  "title": "Sample Studios",
+  "subtitle": "Fictional artisan profiles created to demonstrate multilingual studio pages and catalog filtering.",
+  "sampleDataNotice": "Sample Data Notice: All potter profiles, studio biographies, and works shown here are fictional placeholder data created solely for this non-commercial technical prototype. This site has no affiliation with Mashiko artisans or 益子焼協同組合 (Mashiko-yaki Cooperative Association).",
   "totalStudios": "{count} studios",
   "viewStudio": "View studio →",
   "browseProducts": "Browse all pieces →",
