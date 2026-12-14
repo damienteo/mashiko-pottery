@@ -1,0 +1,77 @@
+import type { Metadata } from 'next'
+import { NextIntlClientProvider } from 'next-intl'
+import {
+  getMessages,
+  getTranslations,
+  setRequestLocale,
+} from 'next-intl/server'
+import { routing } from '@/i18n/routing'
+import { buildClientMessages } from '@/lib/i18n/clientMessages'
+import { buildLocaleAlternates } from '@/lib/seo/alternates'
+import { catalogForStaticPage } from '@/lib/catalog/guard'
+import { getCachedFairStalls } from '@/lib/catalog/fairStalls'
+import PrototypeDisclaimerBanner from '@/components/fair-map/PrototypeDisclaimerBanner'
+import FairMapExplorer from '@/components/fair-map/FairMapExplorer'
+import type { Locale } from '@/types/i18n'
+
+export const revalidate = 3600
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }))
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  const typedLocale = (
+    routing.locales.includes(locale as Locale) ? locale : routing.defaultLocale
+  ) as Locale
+  const t = await getTranslations({
+    locale: typedLocale,
+    namespace: 'meta.fairMap',
+  })
+  const title = t('title')
+  const description = t('description')
+
+  return {
+    title,
+    description,
+    alternates: buildLocaleAlternates(typedLocale, '/fair-map'),
+    openGraph: {
+      title,
+      description,
+    },
+  }
+}
+
+export default async function FairMapPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}) {
+  const { locale } = await params
+  const typedLocale = (
+    routing.locales.includes(locale as Locale) ? locale : routing.defaultLocale
+  ) as Locale
+  setRequestLocale(typedLocale)
+
+  const [messages, stalls] = await Promise.all([
+    getMessages() as Promise<Record<string, unknown>>,
+    catalogForStaticPage(() => getCachedFairStalls(), []),
+  ])
+
+  return (
+    <NextIntlClientProvider
+      locale={typedLocale}
+      messages={buildClientMessages(messages, ['fairMap'])}
+    >
+      <link rel="preconnect" href="https://tile.openstreetmap.org" />
+      <link rel="dns-prefetch" href="https://tile.openstreetmap.org" />
+      <PrototypeDisclaimerBanner />
+      <FairMapExplorer stalls={stalls} locale={typedLocale} />
+    </NextIntlClientProvider>
+  )
+}

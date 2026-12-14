@@ -1,0 +1,48 @@
+{
+  "disclaimer": "以下展示的摊位位置、窑元及作品信息均为虚构示例数据，与益子烧协同组合及益子町观光协会无关。不会处理真实订单或付款。",
+  "disclaimerBadge": "非官方技术原型",
+  "eyebrow": "益子陶器市导览地图（示例）",
+  "title": "益子陶器市交互地图",
+  "subtitle": "连接春秋季益子陶器市漫步探索与全年线上选购的技术原型。点击任意示例摊位标记，即可预览虚构窑元作品并跳转线上商店。",
+  "breadcrumb": "陶器市地图",
+  "seasonBadge": "春秋示例布局",
+  "viewToggle": {
+    "map": "地图视图",
+    "list": "区域列表"
+  },
+  "filters": {
+    "allZones": "全部区域",
+    "zoneLabel": "区域",
+    "glazeLabel": "釉药・风格",
+    "allGlazes": "全部釉药与风格",
+    "formLabel": "器型分类",
+    "allForms": "全部器型",
+    "reset": "重置筛选",
+    "showingCount": "当前显示 {filtered} / {total} 处示例窑元",
+    "resetView": "返回益子全景"
+  },
+  "card": {
+    "emptyTitle": "请选择地图上的摊位标记",
+    "emptyDescription": "点击任意示例摊位图标，即可查看竖版陶器作品预览、釉色标签，并直达窑元主页与全年在线商店。",
+    "quickPickHeading": "当前区域示例窑元",
+    "glazeHeading": "釉药与风格（查看釉药指南）",
+    "formsHeading": "常见器型",
+    "inStockBadge": "全年在售 {count} 件",
+    "viewProfile": "查看窑元资料",
+    "shopYearRound": "全年在线选购",
+    "showOnMap": "在地图中查看",
+    "closePreview": "关闭预览",
+    "sampleWorks": "窑元作品",
+    "loadMore": "加载更多作品（剩余 {remaining} 件）",
+    "loadingWorks": "正在加载作品…",
+    "allCategories": "全部",
+    "noResultsTitle": "未找到符合条件的示例窑元",
+    "noResultsDescription": "请尝试调整区域、釉药或器型筛选条件，或重置全部筛选。"
+  },
+  "map": {
+    "loading": "正在加载益子区域地图…",
+    "zoomIn": "放大",
+    "zoomOut": "缩小",
+    "ariaLabel": "益子陶器市示例布局交互地图"
+  }
+}

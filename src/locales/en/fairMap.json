@@ -1,0 +1,48 @@
+{
+  "disclaimer": "All tent locations, studio profiles, and listings shown below are fictional sample data with no affiliation to the Mashiko-yaki Cooperative Association or Mashiko Tourism Association. No real orders or payments are processed.",
+  "disclaimerBadge": "Unofficial Prototype",
+  "eyebrow": "Mashiko Pottery Fair Companion (Sample)",
+  "title": "Interactive Pottery Fair Map",
+  "subtitle": "A technical prototype bridging seasonal fair discovery in Mashiko with year-round online collecting. Select any sample pin to preview fictional studio works and shop online.",
+  "breadcrumb": "Fair Map",
+  "seasonBadge": "Spring / Autumn Sample Layout",
+  "viewToggle": {
+    "map": "Map View",
+    "list": "Zone List"
+  },
+  "filters": {
+    "allZones": "All Zones",
+    "zoneLabel": "Zone",
+    "glazeLabel": "Glaze / Style",
+    "allGlazes": "All Glazes & Styles",
+    "formLabel": "Pottery Form",
+    "allForms": "All Forms",
+    "reset": "Reset Filters",
+    "showingCount": "Showing {filtered} of {total} sample studios",
+    "resetView": "Reset Map View"
+  },
+  "card": {
+    "emptyTitle": "Select a pin on the map",
+    "emptyDescription": "Click any sample tent marker to preview vertical pottery photography, glaze notes, and direct links to the fictional studio and year-round catalog.",
+    "quickPickHeading": "Sample studios in this view",
+    "glazeHeading": "Glaze & Style (Explore Guide)",
+    "formsHeading": "Available Pottery Forms",
+    "inStockBadge": "{count} pieces year-round",
+    "viewProfile": "View Potter Profile",
+    "shopYearRound": "Shop Year-Round",
+    "showOnMap": "Show on Map",
+    "closePreview": "Close preview",
+    "sampleWorks": "Studio Works",
+    "loadMore": "Load more ({remaining} left)",
+    "loadingWorks": "Loading works…",
+    "allCategories": "All",
+    "noResultsTitle": "No sample studios match these filters",
+    "noResultsDescription": "Try adjusting the zone, glaze, or pottery form filters, or reset all filters."
+  },
+  "map": {
+    "loading": "Loading Mashiko area map…",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "ariaLabel": "Mashiko Pottery Fair sample layout interactive map"
+  }
+}

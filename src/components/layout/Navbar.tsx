@@ -71,7 +71,7 @@ export default function Navbar() {
             {/* Logo / Site Title */}
             <Link
               href={`/${locale}`}
-              className="text-xl sm:text-2xl font-serif font-semibold tracking-tight text-stone-900 dark:text-stone-100"
+              className="text-xl sm:text-2xl font-serif font-semibold tracking-tight text-stone-900 dark:text-stone-100 whitespace-nowrap shrink-0"
             >
               {t('common.site.title')}
             </Link>
@@ -147,7 +147,7 @@ export default function Navbar() {
               </button>
             </div>
             {/* Desktop menu items */}
-            <ul className="hidden sm:flex sm:space-x-6 items-center text-sm font-medium text-stone-700 dark:text-stone-300">
+            <ul className="hidden sm:flex sm:space-x-3.5 md:space-x-4 lg:space-x-6 items-center text-sm font-medium text-stone-700 dark:text-stone-300 whitespace-nowrap">
               <li>
                 <Link
                   href={`/${locale}/products`}
@@ -162,6 +162,14 @@ export default function Navbar() {
                   className="hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4"
                 >
                   {t('potters.title')}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={`/${locale}/fair-map`}
+                  className="hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4"
+                >
+                  {t('footer.nav.fairMap')}
                 </Link>
               </li>
               <li>
@@ -373,6 +381,15 @@ export default function Navbar() {
                   className="flex items-center min-h-11 px-3 rounded-md text-base font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors"
                 >
                   {t('potters.title')}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={`/${locale}/fair-map`}
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center min-h-11 px-3 rounded-md text-base font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors"
+                >
+                  {t('footer.nav.fairMap')}
                 </Link>
               </li>
               <li>
