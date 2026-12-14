@@ -332,5 +332,14 @@ CREATE POLICY "Anyone can view promo codes"
   TO anon, authenticated
   USING (true);
 
+-- FairStall (public read-only sample fair map stalls)
+ALTER TABLE public.fair_stalls ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Anyone can view fair stalls" ON public.fair_stalls;
+CREATE POLICY "Anyone can view fair stalls"
+  ON public.fair_stalls
+  FOR SELECT
+  TO anon, authenticated
+  USING (true);
+
 -- Lock down Prisma's migration history table from PostgREST Data API access
 ALTER TABLE public."_prisma_migrations" ENABLE ROW LEVEL SECURITY;

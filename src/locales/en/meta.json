@@ -27,6 +27,10 @@
     "title": "Sample Studios [Demo] – Mashiko Concept Demo",
     "description": "Browse fictional sample studio profiles in this unofficial technical prototype. Not affiliated with Mashiko artisans."
   },
+  "fairMap": {
+    "title": "Mashiko Pottery Fair Map (Unofficial Prototype / Sample) – Mashiko Concept Demo",
+    "description": "Unofficial technical prototype and sample fair map layout featuring fictional Mashiko pottery studios across five local zones."
+  },
   "admin": {
     "pages": {
       "products": {

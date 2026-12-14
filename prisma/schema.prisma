@@ -60,11 +60,32 @@ model Potter {
   imageUrl  String?
   photos    String[]
   payouts   Payout[]
-  user      User?     @relation(fields: [userId], references: [id])
+  user      User?      @relation(fields: [userId], references: [id])
   products  Product[]
-  isDraft   Boolean   @default(false)
+  fairStall FairStall?
+  isDraft   Boolean    @default(false)
 
   @@index([active, isDraft, createdAt(sort: Desc)])
+}
+
+model FairStall {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  potterId        Int      @unique @map("potter_id")
+  zoneKey         String   @map("zone_key")
+  zoneNameJa      String   @map("zone_name_ja")
+  zoneNameEn      String   @map("zone_name_en")
+  zoneNameZh      String   @map("zone_name_zh")
+  sampleBoothCode String   @unique @map("sample_booth_code")
+  lat             Float
+  lng             Float
+  fairSeasonLabel String   @default("Spring / Autumn Sample Layout") @map("fair_season_label")
+  isSample        Boolean  @default(true) @map("is_sample")
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  potter          Potter   @relation(fields: [potterId], references: [id], onDelete: Cascade)
+
+  @@index([zoneKey])
+  @@map("fair_stalls")
 }
 
 model Product {

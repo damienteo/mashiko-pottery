@@ -1,0 +1,48 @@
+{
+  "disclaimer": "掲載されているテント配置・窯元・商品情報はすべて架空のサンプルデータであり、益子焼協同組合および益子町観光協会とは一切関係ありません。実際の注文や決済は行われません。",
+  "disclaimerBadge": "非公式プロトタイプ",
+  "eyebrow": "益子陶器市 コンパニオンマップ（サンプル）",
+  "title": "益子陶器市インタラクティブマップ",
+  "subtitle": "春・秋の陶器市エリア散策と、通年オンライン購入をつなぐ技術プロトタイプ。各ピンから架空の窯元プロフィールと作品をプレビューできます。",
+  "breadcrumb": "陶器市マップ",
+  "seasonBadge": "春・秋 サンプル配置",
+  "viewToggle": {
+    "map": "マップ表示",
+    "list": "エリア一覧"
+  },
+  "filters": {
+    "allZones": "すべてのエリア",
+    "zoneLabel": "エリア",
+    "glazeLabel": "釉薬・作風",
+    "allGlazes": "すべての釉薬・作風",
+    "formLabel": "器の種類",
+    "allForms": "すべての器",
+    "reset": "絞り込みを解除",
+    "showingCount": "{filtered} / {total} 窯元を表示中",
+    "resetView": "益子全体に戻る"
+  },
+  "card": {
+    "emptyTitle": "マップ上のピンを選択してください",
+    "emptyDescription": "各エリアのサンプルテントピンをクリックすると、窯元の作品写真とプロフィール・通年ショップへのリンクが表示されます。",
+    "quickPickHeading": "このエリアのサンプル窯元",
+    "glazeHeading": "釉薬・作風（釉薬ガイドへ）",
+    "formsHeading": "主な取り扱い器種",
+    "inStockBadge": "通年購入可能 {count}点",
+    "viewProfile": "窯元プロフィールを見る",
+    "shopYearRound": "通年ショップで購入",
+    "showOnMap": "マップで見る",
+    "closePreview": "プレビューを閉じる",
+    "sampleWorks": "作品一覧",
+    "loadMore": "さらに作品を見る（残り{remaining}点）",
+    "loadingWorks": "作品を読み込み中…",
+    "allCategories": "すべて",
+    "noResultsTitle": "条件に一致するサンプル窯元が見つかりませんでした",
+    "noResultsDescription": "エリア・釉薬・器の絞り込み条件を変更するか、リセットしてお試しください。"
+  },
+  "map": {
+    "loading": "益子エリアマップを読み込み中…",
+    "zoomIn": "拡大",
+    "zoomOut": "縮小",
+    "ariaLabel": "益子陶器市 サンプル配置インタラクティブマップ"
+  }
+}

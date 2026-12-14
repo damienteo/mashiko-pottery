@@ -9,6 +9,7 @@ const PUBLIC_ROUTES = [
   { path: '', changeFrequency: 'weekly' as const, priority: 1 },
   { path: '/products', changeFrequency: 'daily' as const, priority: 0.9 },
   { path: '/potters', changeFrequency: 'weekly' as const, priority: 0.8 },
+  { path: '/fair-map', changeFrequency: 'monthly' as const, priority: 0.5 },
   { path: '/about', changeFrequency: 'monthly' as const, priority: 0.6 },
   { path: '/faq', changeFrequency: 'monthly' as const, priority: 0.6 },
   { path: '/shipping', changeFrequency: 'monthly' as const, priority: 0.5 },

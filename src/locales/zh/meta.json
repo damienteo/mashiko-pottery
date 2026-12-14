@@ -27,6 +27,10 @@
     "title": "示例工作室【演示】 – Mashiko Concept Demo",
     "description": "浏览此非官方技术原型的虚构示例工作室资料，与益子当地陶艺家无任何关联。"
   },
+  "fairMap": {
+    "title": "益子陶器市交互地图（非官方技术原型・示例） – Mashiko Concept Demo",
+    "description": "非官方技术原型与示例布局：在益子五个公共区域展示虚构示例窑元与作品预览的交互式陶器市地图。"
+  },
   "admin": {
     "pages": {
       "products": {

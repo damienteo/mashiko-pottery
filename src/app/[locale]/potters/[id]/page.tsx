@@ -229,19 +229,21 @@ export default async function PotterPage({
         </div>
       </div>
 
-      <PotterProductsCatalog
-        potterId={potter.id}
-        potterName={potter.name[typedLocale]}
-        locale={typedLocale}
-        initialData={products}
-        serverGrid={
-          <ProductGrid
-            products={products.products}
-            locale={typedLocale}
-            variant="compact"
-          />
-        }
-      />
+      <div id="works" className="scroll-mt-24">
+        <PotterProductsCatalog
+          potterId={potter.id}
+          potterName={potter.name[typedLocale]}
+          locale={typedLocale}
+          initialData={products}
+          serverGrid={
+            <ProductGrid
+              products={products.products}
+              locale={typedLocale}
+              variant="compact"
+            />
+          }
+        />
+      </div>
     </div>
   )
 }

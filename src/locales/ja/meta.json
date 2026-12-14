@@ -27,6 +27,10 @@
     "title": "サンプル工房一覧【デモ】 – Mashiko Concept Demo",
     "description": "非公式技術プロトタイプ用の架空サンプル工房一覧です。実在の陶芸家・益子焼協同組合とは無関係です。"
   },
+  "fairMap": {
+    "title": "益子陶器市マップ（非公式プロトタイプ・サンプル） – Mashiko Concept Demo",
+    "description": "非公式の技術プロトタイプです。益子陶器市の5エリアに架空のサンプル窯元を配置したインタラクティブマップ（サンプルデータ）。"
+  },
   "admin": {
     "pages": {
       "products": {

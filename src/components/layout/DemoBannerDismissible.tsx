@@ -1,6 +1,12 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
+
 export default function DemoBannerDismissible({ text }: { text: string }) {
+  const pathname = usePathname()
+
+  // /fair-map renders a unified non-dismissible banner that merges both notices.
+  if (/\/fair-map(\/|$)/.test(pathname ?? '')) return null
   return (
     <div
       role="note"

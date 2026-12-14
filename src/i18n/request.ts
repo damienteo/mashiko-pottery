@@ -44,6 +44,7 @@ export default getRequestConfig(async (params) => {
       .default,
     footer: (await import(`../locales/${locale}/footer.json`)).default,
     pages: (await import(`../locales/${locale}/pages.json`)).default,
+    fairMap: (await import(`../locales/${locale}/fairMap.json`)).default,
   }
 
   return {
