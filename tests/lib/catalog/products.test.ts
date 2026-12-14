@@ -1,11 +1,13 @@
 const productFindMany = jest.fn()
 const productCount = jest.fn()
+const productFindUnique = jest.fn()
 
 jest.mock('@/lib/prisma', () => ({
   prisma: {
     product: {
       findMany: (...args: unknown[]) => productFindMany(...args),
       count: (...args: unknown[]) => productCount(...args),
+      findUnique: (...args: unknown[]) => productFindUnique(...args),
     },
   },
 }))
@@ -14,7 +16,7 @@ jest.mock('next/cache', () => ({
   unstable_cache: <T extends (...args: never[]) => unknown>(fn: T) => fn,
 }))
 
-import { listProducts } from '@/lib/catalog/products'
+import { getProductById, listProducts } from '@/lib/catalog/products'
 
 function lastWhere() {
   return productFindMany.mock.calls[0][0] as {
@@ -29,6 +31,7 @@ describe('listProducts query parity with the former GET /api/products handler', 
   beforeEach(() => {
     productFindMany.mockReset()
     productCount.mockReset()
+    productFindUnique.mockReset()
     productFindMany.mockResolvedValue([])
     productCount.mockResolvedValue(0)
   })
@@ -115,10 +118,40 @@ describe('listProducts query parity with the former GET /api/products handler', 
     })
   })
 
-  it('still lists drafts when active is not set', async () => {
+  it('hides draft products and products of draft potters by default', async () => {
     await listProducts({})
-    expect(lastWhere().where).not.toHaveProperty('isDraft')
+    expect(lastWhere().where).toMatchObject({
+      isDraft: false,
+      potter: { isDraft: false },
+    })
     expect(lastWhere().where).not.toHaveProperty('stock')
+  })
+
+  it('includes drafts only when includeDrafts is true', async () => {
+    await listProducts({ includeDrafts: true })
+    expect(lastWhere().where).not.toHaveProperty('isDraft')
+    expect(lastWhere().where).not.toHaveProperty('potter')
+  })
+
+  it('returns null from getProductById when product or its potter is a draft', async () => {
+    productFindUnique.mockResolvedValueOnce({
+      id: 10,
+      potterId: 1,
+      isDraft: false,
+      photos: [],
+      tags: [],
+      createdAt: new Date(),
+      updatedAt: new Date(),
+      potter: {
+        id: 1,
+        isDraft: true,
+        active: false,
+        photos: [],
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+    })
+    expect(await getProductById(10)).toBeNull()
   })
 
   it('filters by potterId', async () => {
