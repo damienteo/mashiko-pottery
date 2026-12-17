@@ -10,7 +10,7 @@ import IntentLink from '@/components/ui/IntentLink'
 import Breadcrumb from '@/components/ui/Breadcrumb'
 import type { Locale } from '@/types/i18n'
 
-export const revalidate = 3600
+export const revalidate = 604800
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))

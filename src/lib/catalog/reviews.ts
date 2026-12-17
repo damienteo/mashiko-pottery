@@ -50,5 +50,5 @@ export async function listPublishedProductReviews(
 export const getCachedProductReviews = unstable_cache(
   async (productId: number) => listPublishedProductReviews(productId),
   ['public-product-reviews'],
-  { revalidate: 3600, tags: ['catalog', 'catalog-reviews'] }
+  { revalidate: 604800, tags: ['catalog', 'catalog-reviews'] }
 )

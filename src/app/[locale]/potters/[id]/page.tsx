@@ -25,7 +25,7 @@ import FollowPotterCard from '@/components/potters/FollowPotterCard'
 import PotterProductsCatalog from './PotterProductsCatalog'
 import type { Locale } from '@/types/i18n'
 
-export const revalidate = 3600
+export const revalidate = 604800
 
 export async function generateStaticParams() {
   const ids = await safeListPotterIds()

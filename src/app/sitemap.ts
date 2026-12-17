@@ -3,7 +3,7 @@ import { routing } from '@/i18n/routing'
 import { safeListProductIds } from '@/lib/catalog/products'
 import { safeListPotterIds } from '@/lib/catalog/potters'
 
-export const revalidate = 3600
+export const revalidate = 604800
 
 const PUBLIC_ROUTES = [
   { path: '', changeFrequency: 'weekly' as const, priority: 1 },
@@ -22,8 +22,7 @@ function localizedEntries(
   baseUrl: string,
   path: string,
   changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'],
-  priority: number,
-  lastModified: Date
+  priority: number
 ): MetadataRoute.Sitemap {
   const languages = Object.fromEntries(
     routing.locales.map((locale) => [locale, `${baseUrl}/${locale}${path}`])
@@ -31,7 +30,6 @@ function localizedEntries(
 
   return routing.locales.map((locale) => ({
     url: `${baseUrl}/${locale}${path}`,
-    lastModified,
     changeFrequency,
     priority,
     alternates: { languages },
@@ -42,7 +40,6 @@ import { getBaseUrl } from '@/lib/seo/alternates'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = getBaseUrl()
-  const lastModified = new Date()
 
   const [productIds, potterIds] = await Promise.all([
     safeListProductIds(),
@@ -51,15 +48,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticEntries = PUBLIC_ROUTES.flatMap(
     ({ path, changeFrequency, priority }) =>
-      localizedEntries(baseUrl, path, changeFrequency, priority, lastModified)
+      localizedEntries(baseUrl, path, changeFrequency, priority)
   )
 
   const productEntries = productIds.flatMap((id) =>
-    localizedEntries(baseUrl, `/products/${id}`, 'weekly', 0.7, lastModified)
+    localizedEntries(baseUrl, `/products/${id}`, 'weekly', 0.7)
   )
 
   const potterEntries = potterIds.flatMap((id) =>
-    localizedEntries(baseUrl, `/potters/${id}`, 'weekly', 0.7, lastModified)
+    localizedEntries(baseUrl, `/potters/${id}`, 'weekly', 0.7)
   )
 
   return [...staticEntries, ...productEntries, ...potterEntries]

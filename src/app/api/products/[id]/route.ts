@@ -24,7 +24,11 @@ export async function GET(
       return new NextResponse(null, { status: 404 })
     }
 
-    return NextResponse.json(product)
+    return NextResponse.json(product, {
+      headers: {
+        'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+      },
+    })
   } catch (err) {
     return handleApiError(err, 'Failed to fetch product')
   }

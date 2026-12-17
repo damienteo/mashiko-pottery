@@ -15,6 +15,7 @@ export function revalidateCatalog(
 ): void {
   try {
     revalidateTag('catalog', 'max')
+    revalidateTag('fair-map', 'max')
     if (options.productId !== undefined) {
       revalidateTag('catalog-products', 'max')
     }
@@ -26,6 +27,7 @@ export function revalidateCatalog(
       revalidatePath(`/${locale}`)
       revalidatePath(`/${locale}/products`)
       revalidatePath(`/${locale}/potters`)
+      revalidatePath(`/${locale}/fair-map`)
       if (options.productId !== undefined) {
         revalidatePath(`/${locale}/products/${options.productId}`)
       }

@@ -73,7 +73,7 @@ export async function listFairStalls(): Promise<FairStallItem[]> {
             const list =
               categoryThumbs[product.category] ??
               (categoryThumbs[product.category] = [])
-            if (list.length < 6 && !list.includes(product.mainImage)) {
+            if (list.length < 3 && !list.includes(product.mainImage)) {
               list.push(product.mainImage)
             }
           }
@@ -133,6 +133,6 @@ export async function listFairStalls(): Promise<FairStallItem[]> {
 
 export const getCachedFairStalls = unstable_cache(
   async () => listFairStalls(),
-  ['public-fair-stalls-v10'],
-  { revalidate: 3600, tags: ['catalog', 'catalog-potters', 'fair-map'] }
+  ['public-fair-stalls-v11'],
+  { revalidate: 604800, tags: ['catalog', 'catalog-potters', 'fair-map'] }
 )
