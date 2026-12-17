@@ -10,9 +10,21 @@ export default function robots(): MetadataRoute.Robots {
     '/api/',
     '/admin/',
     '/seller/',
+    '/login',
+    '/orders',
+    '/profile',
+    '/register/',
+    '/reset-password',
+    '/cart',
     ...routing.locales.flatMap((locale) => [
       `/${locale}/admin/`,
       `/${locale}/seller/`,
+      `/${locale}/login`,
+      `/${locale}/orders`,
+      `/${locale}/profile`,
+      `/${locale}/register/`,
+      `/${locale}/reset-password`,
+      `/${locale}/cart`,
     ]),
   ]
 

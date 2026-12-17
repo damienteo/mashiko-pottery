@@ -6,7 +6,6 @@ import {
   setRequestLocale,
 } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
-import { buildClientMessages } from '@/lib/i18n/clientMessages'
 import { buildLocaleAlternates } from '@/lib/seo/alternates'
 import { catalogForStaticPage } from '@/lib/catalog/guard'
 import { getCachedFairStalls } from '@/lib/catalog/fairStalls'
@@ -14,7 +13,7 @@ import PrototypeDisclaimerBanner from '@/components/fair-map/PrototypeDisclaimer
 import FairMapExplorer from '@/components/fair-map/FairMapExplorer'
 import type { Locale } from '@/types/i18n'
 
-export const revalidate = 3600
+export const revalidate = 604800
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -63,11 +62,17 @@ export default async function FairMapPage({
     catalogForStaticPage(() => getCachedFairStalls(), []),
   ])
 
+  const productsMsg = (messages.products ?? {}) as Record<string, unknown>
+  const fairMapMessages: Record<string, unknown> = {
+    fairMap: messages.fairMap,
+    product: messages.product,
+    products: { categories: productsMsg.categories },
+    common: messages.common,
+    status: messages.status,
+  }
+
   return (
-    <NextIntlClientProvider
-      locale={typedLocale}
-      messages={buildClientMessages(messages, ['fairMap'])}
-    >
+    <NextIntlClientProvider locale={typedLocale} messages={fairMapMessages}>
       <link rel="preconnect" href="https://tile.openstreetmap.org" />
       <link rel="dns-prefetch" href="https://tile.openstreetmap.org" />
       <PrototypeDisclaimerBanner />
