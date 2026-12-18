@@ -20,13 +20,13 @@ const newsletter = readFileSync(
 
 describe('Home page catalog fetch', () => {
   it('loads featured products server-side with the static-page guard', () => {
-    expect(page).toMatch(/export const revalidate = 604800/)
+    expect(page).toMatch(/export const revalidate = false/)
     expect(page).toMatch(/generateStaticParams/)
     expect(page).toMatch(/setRequestLocale\(locale\)/)
     expect(page).toMatch(/catalogForStaticPage/)
     expect(page).toMatch(/getCachedFeaturedProducts/)
     expect(page).toMatch(/getCachedFeaturedPotters/)
-    expect(page).toMatch(/featuredProducts=\{products\}/)
+    expect(page).toMatch(/featuredProducts=\{products/)
     expect(productsPage).toMatch(/const query = \{ page: 1, limit: 12 \}/)
     expect(productsPage).not.toMatch(/active:\s*true/)
   })

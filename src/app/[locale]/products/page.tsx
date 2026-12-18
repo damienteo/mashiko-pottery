@@ -6,11 +6,12 @@ import { catalogForStaticPage } from '@/lib/catalog/guard'
 import { emptyProductList, getCachedProductList } from '@/lib/catalog/products'
 import { emptyPotterList, getCachedPotterList } from '@/lib/catalog/potters'
 import { localizedText } from '@/lib/catalog/serialize'
+import { slimProductForLocale } from '@/lib/catalog/slimPayload'
 import ProductGrid from '@/components/products/ProductGrid'
 import ProductsCatalog from './ProductsCatalog'
 import type { Locale } from '@/types/i18n'
 
-export const revalidate = 604800
+export const revalidate = false
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -66,14 +67,21 @@ export default async function ProductsPage({
     name: localizedText(p.name, typedLocale) || `Studio #${p.id}`,
   }))
 
+  const slimInitialData = {
+    ...initialData,
+    products: initialData.products.map((p) =>
+      slimProductForLocale(p, typedLocale)
+    ),
+  }
+
   return (
     <ProductsCatalog
-      initialData={initialData}
+      initialData={slimInitialData}
       locale={typedLocale}
       potters={potterOptions}
       serverGrid={
         <ProductGrid
-          products={initialData.products}
+          products={slimInitialData.products}
           locale={typedLocale}
           variant="compact"
           prioritizeFirstRow

@@ -4,7 +4,7 @@ import { join } from 'path'
 const read = (rel: string) => readFileSync(join(process.cwd(), rel), 'utf8')
 
 describe('ISR revalidation and caching guardrails', () => {
-  it('uses a 7-day revalidate window on catalog ISR pages', () => {
+  it('uses pure on-demand ISR (revalidate = false) on catalog pages and sitemap', () => {
     const pages = [
       'src/app/[locale]/page.tsx',
       'src/app/[locale]/products/page.tsx',
@@ -15,11 +15,11 @@ describe('ISR revalidation and caching guardrails', () => {
       'src/app/sitemap.ts',
     ]
     for (const file of pages) {
-      expect(read(file)).toMatch(/export const revalidate = 604800/)
+      expect(read(file)).toMatch(/export const revalidate = false/)
     }
   })
 
-  it('uses a 7-day revalidate window on catalog unstable_cache helpers', () => {
+  it('uses on-demand tag revalidation (revalidate: false) on catalog unstable_cache helpers', () => {
     const helpers = [
       'src/lib/catalog/products.ts',
       'src/lib/catalog/potters.ts',
@@ -28,8 +28,8 @@ describe('ISR revalidation and caching guardrails', () => {
     ]
     for (const file of helpers) {
       const src = read(file)
-      expect(src).toMatch(/revalidate:\s*604800/)
-      expect(src).not.toMatch(/revalidate:\s*3600/)
+      expect(src).toMatch(/revalidate:\s*false/)
+      expect(src).not.toMatch(/revalidate:\s*\d+/)
     }
   })
 
@@ -49,7 +49,7 @@ describe('ISR revalidation and caching guardrails', () => {
     expect(proxySrc).toContain('sitemap\\\\.xml')
   })
 
-  it('disallows force-dynamic auth and account routes in robots.ts', () => {
+  it('disallows force-dynamic routes, product detail pages, and heavy scrapers in robots.ts', () => {
     const robotsSrc = read('src/app/robots.ts')
     for (const route of [
       '/login',
@@ -58,15 +58,21 @@ describe('ISR revalidation and caching guardrails', () => {
       '/register/',
       '/reset-password',
       '/cart',
+      '/products/',
     ]) {
       expect(robotsSrc).toContain(`'${route}'`)
       expect(robotsSrc).toContain(`/\${locale}${route}`)
     }
+    for (const bot of ['GPTBot', 'CCBot', 'Bytespider', 'AhrefsBot']) {
+      expect(robotsSrc).toContain(`'${bot}'`)
+    }
   })
 
-  it('does not stamp new Date() as lastModified on every sitemap regeneration', () => {
+  it('omits individual product URLs and synthetic new Date() lastModified from sitemap.ts', () => {
     const sitemapSrc = read('src/app/sitemap.ts')
     expect(sitemapSrc).not.toMatch(/new Date\(\)/)
+    expect(sitemapSrc).not.toMatch(/safeListProductIds/)
+    expect(sitemapSrc).not.toMatch(/\/products\/\$\{id\}/)
   })
 
   it('sets 1h CDN Cache-Control on public catalog GET API routes', () => {
@@ -84,8 +90,14 @@ describe('ISR revalidation and caching guardrails', () => {
     }
   })
 
-  it('revalidates fair-map tag and paths on catalog mutations', () => {
+  it('uses per-item tags and invalidates fair-map on catalog mutations', () => {
     const revalidateSrc = read('src/lib/catalog/revalidate.ts')
+    expect(revalidateSrc).toMatch(
+      /revalidateTag\(`product-\$\{options\.productId\}`/
+    )
+    expect(revalidateSrc).toMatch(
+      /revalidateTag\(`potter-\$\{options\.potterId\}`/
+    )
     expect(revalidateSrc).toMatch(/revalidateTag\('fair-map', 'max'\)/)
     expect(revalidateSrc).toMatch(
       /revalidatePath\(`\/\$\{locale\}\/fair-map`\)/

@@ -13,6 +13,7 @@ import {
   productCategoryLabel,
 } from '@/constants/productCategories'
 import { localizedText } from '@/lib/catalog/serialize'
+import { expandFairStalls } from '@/lib/catalog/slimPayload'
 import {
   extractCategoryOptions,
   extractStyleOptions,
@@ -48,15 +49,21 @@ function toCardThumbUrl(url: string): string {
 
 interface FairMapExplorerProps {
   stalls: FairStallItem[]
+  cloudinaryBase?: string
   locale: Locale
 }
 
 type ViewMode = 'map' | 'list'
 
 export default function FairMapExplorer({
-  stalls,
+  stalls: rawStalls,
+  cloudinaryBase,
   locale,
 }: FairMapExplorerProps) {
+  const stalls = useMemo(
+    () => expandFairStalls(rawStalls, cloudinaryBase),
+    [rawStalls, cloudinaryBase]
+  )
   const t = useTranslations('fairMap')
   const tProduct = useTranslations('product')
   const tCategory = useTranslations('products.categories')

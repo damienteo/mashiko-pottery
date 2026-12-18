@@ -258,14 +258,16 @@ export const getCachedProductList = unstable_cache(
     return listProducts(query)
   },
   ['public-product-list'],
-  { revalidate: 604800, tags: ['catalog', 'catalog-products'] }
+  { revalidate: false, tags: ['catalog', 'catalog-products'] }
 )
 
-export const getCachedProductById = unstable_cache(
-  async (id: number) => getProductById(id),
-  ['public-product-by-id'],
-  { revalidate: 604800, tags: ['catalog', 'catalog-products'] }
-)
+export function getCachedProductById(id: number): Promise<Product | null> {
+  return unstable_cache(
+    async () => getProductById(id),
+    ['public-product-by-id', String(id)],
+    { revalidate: false, tags: ['catalog', `product-${id}`] }
+  )()
+}
 
 export async function listFeaturedProducts(limit = 3): Promise<Product[]> {
   const rows = await prisma.product.findMany({
@@ -287,5 +289,5 @@ export async function listFeaturedProducts(limit = 3): Promise<Product[]> {
 export const getCachedFeaturedProducts = unstable_cache(
   async (limit = 3) => listFeaturedProducts(limit),
   ['public-featured-products'],
-  { revalidate: 604800, tags: ['catalog', 'catalog-products'] }
+  { revalidate: false, tags: ['catalog', 'catalog-products'] }
 )

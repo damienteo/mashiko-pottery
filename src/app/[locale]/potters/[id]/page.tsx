@@ -13,6 +13,7 @@ import { getCachedPotterById, safeListPotterIds } from '@/lib/catalog/potters'
 import { emptyProductList, getCachedProductList } from '@/lib/catalog/products'
 import { uniqueGalleryImages } from '@/lib/catalog/galleryImages'
 import { localizedText } from '@/lib/catalog/serialize'
+import { slimProductForLocale } from '@/lib/catalog/slimPayload'
 import {
   documentTitle,
   isNonEmptyText,
@@ -25,7 +26,7 @@ import FollowPotterCard from '@/components/potters/FollowPotterCard'
 import PotterProductsCatalog from './PotterProductsCatalog'
 import type { Locale } from '@/types/i18n'
 
-export const revalidate = 604800
+export const revalidate = false
 
 export async function generateStaticParams() {
   const ids = await safeListPotterIds()
@@ -139,6 +140,13 @@ export default async function PotterPage({
     images.length > 0 ? images : ['/images/potter-fallback.webp']
   const styleText = localizedText(potter.style, typedLocale)
 
+  const slimProducts = {
+    ...products,
+    products: products.products.map((p) =>
+      slimProductForLocale(p, typedLocale)
+    ),
+  }
+
   return (
     <div className="px-4 py-8 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <Breadcrumb
@@ -234,10 +242,10 @@ export default async function PotterPage({
           potterId={potter.id}
           potterName={potter.name[typedLocale]}
           locale={typedLocale}
-          initialData={products}
+          initialData={slimProducts}
           serverGrid={
             <ProductGrid
-              products={products.products}
+              products={slimProducts.products}
               locale={typedLocale}
               variant="compact"
             />

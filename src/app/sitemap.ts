@@ -1,9 +1,9 @@
 import type { MetadataRoute } from 'next'
 import { routing } from '@/i18n/routing'
-import { safeListProductIds } from '@/lib/catalog/products'
 import { safeListPotterIds } from '@/lib/catalog/potters'
+import { getBaseUrl } from '@/lib/seo/alternates'
 
-export const revalidate = 604800
+export const revalidate = false
 
 const PUBLIC_ROUTES = [
   { path: '', changeFrequency: 'weekly' as const, priority: 1 },
@@ -36,28 +36,21 @@ function localizedEntries(
   }))
 }
 
-import { getBaseUrl } from '@/lib/seo/alternates'
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = getBaseUrl()
-
-  const [productIds, potterIds] = await Promise.all([
-    safeListProductIds(),
-    safeListPotterIds(),
-  ])
+  const potterIds = await safeListPotterIds()
 
   const staticEntries = PUBLIC_ROUTES.flatMap(
     ({ path, changeFrequency, priority }) =>
       localizedEntries(baseUrl, path, changeFrequency, priority)
   )
 
-  const productEntries = productIds.flatMap((id) =>
-    localizedEntries(baseUrl, `/products/${id}`, 'weekly', 0.7)
-  )
-
   const potterEntries = potterIds.flatMap((id) =>
     localizedEntries(baseUrl, `/potters/${id}`, 'weekly', 0.7)
   )
 
-  return [...staticEntries, ...productEntries, ...potterEntries]
+  // Individual demo product detail URLs (~6,000+ localized routes) are
+  // intentionally omitted so fresh deploys do not trigger cold-cache ISR
+  // crawl bursts across the entire demo catalog.
+  return [...staticEntries, ...potterEntries]
 }

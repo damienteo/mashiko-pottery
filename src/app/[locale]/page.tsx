@@ -5,8 +5,13 @@ import { routing } from '@/i18n/routing'
 import { catalogForStaticPage } from '@/lib/catalog/guard'
 import { getCachedFeaturedPotters } from '@/lib/catalog/potters'
 import { getCachedFeaturedProducts } from '@/lib/catalog/products'
+import {
+  slimPotterForLocale,
+  slimProductForLocale,
+} from '@/lib/catalog/slimPayload'
+import type { Locale } from '@/types/i18n'
 
-export const revalidate = 604800
+export const revalidate = false
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -36,10 +41,18 @@ export default async function Page({
   const { locale } = await params
   setRequestLocale(locale)
 
+  const typedLocale = locale as Locale
   const [potters, products] = await Promise.all([
     catalogForStaticPage(() => getCachedFeaturedPotters(3), []),
     catalogForStaticPage(() => getCachedFeaturedProducts(3), []),
   ])
 
-  return <HomeClient initialPotters={potters} featuredProducts={products} />
+  return (
+    <HomeClient
+      initialPotters={potters.map((p) => slimPotterForLocale(p, typedLocale))}
+      featuredProducts={products.map((p) =>
+        slimProductForLocale(p, typedLocale)
+      )}
+    />
+  )
 }
