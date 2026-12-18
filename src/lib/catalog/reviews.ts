@@ -47,8 +47,12 @@ export async function listPublishedProductReviews(
   return { reviews, count, averageRating }
 }
 
-export const getCachedProductReviews = unstable_cache(
-  async (productId: number) => listPublishedProductReviews(productId),
-  ['public-product-reviews'],
-  { revalidate: 604800, tags: ['catalog', 'catalog-reviews'] }
-)
+export function getCachedProductReviews(
+  productId: number
+): Promise<ProductReviewsSummary> {
+  return unstable_cache(
+    async () => listPublishedProductReviews(productId),
+    ['public-product-reviews', String(productId)],
+    { revalidate: false, tags: ['catalog', `product-reviews-${productId}`] }
+  )()
+}

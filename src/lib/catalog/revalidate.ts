@@ -8,19 +8,36 @@ export interface RevalidateCatalogOptions {
 
 /**
  * Invalidates cached catalog data and ISR-prerendered pages across all locales
- * whenever products or potters are created, updated, deleted, or purchased.
+ * whenever products, potters, or reviews are created, updated, deleted, or purchased.
+ *
+ * Uses per-item tags (`product-${id}`, `potter-${id}`, `product-reviews-${id}`)
+ * when specific IDs are provided so single-item mutations do not bust unrelated
+ * cached detail pages.
  */
 export function revalidateCatalog(
   options: RevalidateCatalogOptions = {}
 ): void {
   try {
-    revalidateTag('catalog', 'max')
-    revalidateTag('fair-map', 'max')
-    if (options.productId !== undefined) {
-      revalidateTag('catalog-products', 'max')
-    }
-    if (options.potterId !== undefined) {
-      revalidateTag('catalog-potters', 'max')
+    const hasProduct = options.productId !== undefined
+    const hasPotter = options.potterId !== undefined
+
+    if (!hasProduct && !hasPotter) {
+      revalidateTag('catalog', 'max')
+      revalidateTag('fair-map', 'max')
+      revalidatePath('/sitemap.xml')
+    } else {
+      if (hasProduct) {
+        revalidateTag(`product-${options.productId}`, 'max')
+        revalidateTag(`product-reviews-${options.productId}`, 'max')
+        revalidateTag('catalog-products', 'max')
+        revalidateTag('fair-map', 'max')
+      }
+      if (hasPotter) {
+        revalidateTag(`potter-${options.potterId}`, 'max')
+        revalidateTag('catalog-potters', 'max')
+        revalidateTag('fair-map', 'max')
+        revalidatePath('/sitemap.xml')
+      }
     }
 
     for (const locale of routing.locales) {
@@ -28,10 +45,10 @@ export function revalidateCatalog(
       revalidatePath(`/${locale}/products`)
       revalidatePath(`/${locale}/potters`)
       revalidatePath(`/${locale}/fair-map`)
-      if (options.productId !== undefined) {
+      if (hasProduct) {
         revalidatePath(`/${locale}/products/${options.productId}`)
       }
-      if (options.potterId !== undefined) {
+      if (hasPotter) {
         revalidatePath(`/${locale}/potters/${options.potterId}`)
       }
     }

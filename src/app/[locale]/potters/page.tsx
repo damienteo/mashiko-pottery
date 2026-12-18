@@ -4,13 +4,14 @@ import { routing } from '@/i18n/routing'
 import { buildLocaleAlternates } from '@/lib/seo/alternates'
 import { catalogForStaticPage } from '@/lib/catalog/guard'
 import { emptyPotterList, getCachedPotterList } from '@/lib/catalog/potters'
+import { slimPotterForLocale } from '@/lib/catalog/slimPayload'
 import PotterGrid from '@/components/potters/PotterGrid'
 import PottersCatalog from './PottersCatalog'
 import IntentLink from '@/components/ui/IntentLink'
 import Breadcrumb from '@/components/ui/Breadcrumb'
 import type { Locale } from '@/types/i18n'
 
-export const revalidate = 604800
+export const revalidate = false
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -54,10 +55,16 @@ export default async function PottersPage({
     limit: 9,
     includeProducts: false as const,
   }
-  const initialData = await catalogForStaticPage(
+  const rawInitialData = await catalogForStaticPage(
     () => getCachedPotterList(JSON.stringify(query)),
     emptyPotterList(query)
   )
+  const initialData = {
+    ...rawInitialData,
+    potters: rawInitialData.potters.map((p) =>
+      slimPotterForLocale(p, typedLocale)
+    ),
+  }
 
   return (
     <section className="py-10 sm:py-12 bg-[#faf7f2] dark:bg-[#161412]">

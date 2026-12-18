@@ -23,7 +23,7 @@ import JsonLd from '@/components/seo/JsonLd'
 import { buildLocaleAlternates, getBaseUrl } from '@/lib/seo/alternates'
 import type { Locale } from '@/types/i18n'
 
-export const revalidate = 604800
+export const revalidate = false
 export const dynamicParams = true
 
 export function generateStaticParams() {

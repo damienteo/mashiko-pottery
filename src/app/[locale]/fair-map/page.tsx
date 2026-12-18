@@ -9,11 +9,12 @@ import { routing } from '@/i18n/routing'
 import { buildLocaleAlternates } from '@/lib/seo/alternates'
 import { catalogForStaticPage } from '@/lib/catalog/guard'
 import { getCachedFairStalls } from '@/lib/catalog/fairStalls'
+import { compactFairStalls } from '@/lib/catalog/slimPayload'
 import PrototypeDisclaimerBanner from '@/components/fair-map/PrototypeDisclaimerBanner'
 import FairMapExplorer from '@/components/fair-map/FairMapExplorer'
 import type { Locale } from '@/types/i18n'
 
-export const revalidate = 604800
+export const revalidate = false
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -71,12 +72,21 @@ export default async function FairMapPage({
     status: messages.status,
   }
 
+  const { cloudinaryBase, stalls: compactStalls } = compactFairStalls(
+    stalls,
+    typedLocale
+  )
+
   return (
     <NextIntlClientProvider locale={typedLocale} messages={fairMapMessages}>
       <link rel="preconnect" href="https://tile.openstreetmap.org" />
       <link rel="dns-prefetch" href="https://tile.openstreetmap.org" />
       <PrototypeDisclaimerBanner />
-      <FairMapExplorer stalls={stalls} locale={typedLocale} />
+      <FairMapExplorer
+        stalls={compactStalls}
+        cloudinaryBase={cloudinaryBase}
+        locale={typedLocale}
+      />
     </NextIntlClientProvider>
   )
 }

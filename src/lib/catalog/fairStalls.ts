@@ -134,5 +134,5 @@ export async function listFairStalls(): Promise<FairStallItem[]> {
 export const getCachedFairStalls = unstable_cache(
   async () => listFairStalls(),
   ['public-fair-stalls-v11'],
-  { revalidate: 604800, tags: ['catalog', 'catalog-potters', 'fair-map'] }
+  { revalidate: false, tags: ['catalog', 'catalog-potters', 'fair-map'] }
 )

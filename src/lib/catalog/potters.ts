@@ -170,14 +170,16 @@ export const getCachedPotterList = unstable_cache(
     return listPotters(query)
   },
   ['public-potter-list'],
-  { revalidate: 604800, tags: ['catalog', 'catalog-potters'] }
+  { revalidate: false, tags: ['catalog', 'catalog-potters'] }
 )
 
-export const getCachedPotterById = unstable_cache(
-  async (id: number) => getPotterById(id),
-  ['public-potter-by-id'],
-  { revalidate: 604800, tags: ['catalog', 'catalog-potters'] }
-)
+export function getCachedPotterById(id: number): Promise<Potter | null> {
+  return unstable_cache(
+    async () => getPotterById(id),
+    ['public-potter-by-id', String(id)],
+    { revalidate: false, tags: ['catalog', `potter-${id}`] }
+  )()
+}
 
 export async function listFeaturedPotters(limit = 3): Promise<Potter[]> {
   const rows = await prisma.potter.findMany({
@@ -208,5 +210,5 @@ export async function listFeaturedPotters(limit = 3): Promise<Potter[]> {
 export const getCachedFeaturedPotters = unstable_cache(
   async (limit = 3) => listFeaturedPotters(limit),
   ['public-featured-potters'],
-  { revalidate: 604800, tags: ['catalog', 'catalog-potters'] }
+  { revalidate: false, tags: ['catalog', 'catalog-potters'] }
 )
