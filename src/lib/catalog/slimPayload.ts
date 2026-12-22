@@ -5,8 +5,11 @@ import type { Product } from '@/types/product'
 
 type LocalizedText = Record<Locale, string>
 
-const CLOUDINARY_UPLOAD_RE =
-  /^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(.+)$/
+const MEDIA_BASE_PATTERNS = [
+  /^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(.+)$/,
+  /^(https:\/\/[^/]*damienteo\.com\/)(.+)$/,
+  /^(https:\/\/[^/]+\.r2\.dev\/)(.+)$/,
+]
 
 /**
  * Strips unused locale strings from a LocalizedText object before serializing
@@ -71,8 +74,10 @@ function detectCloudinaryBase(stalls: readonly FairStallItem[]): string {
     ]
     for (const url of candidates) {
       if (!url) continue
-      const match = CLOUDINARY_UPLOAD_RE.exec(url)
-      if (match) return match[1]
+      for (const pattern of MEDIA_BASE_PATTERNS) {
+        const match = pattern.exec(url)
+        if (match) return match[1]
+      }
     }
   }
   return ''

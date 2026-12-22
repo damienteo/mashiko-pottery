@@ -1,4 +1,5 @@
-import { v2 as cloudinary } from 'cloudinary'
+import { moveR2ImagePair } from '@/lib/r2/client'
+import { isR2MediaUrl } from '@/lib/r2/urls'
 
 function areStringArraysEqual(
   a: string[] | undefined,
@@ -9,13 +10,24 @@ function areStringArraysEqual(
   return a.every((val, idx) => val === b[idx])
 }
 
+function extractR2DraftBaseKey(
+  url: string,
+  folderType: 'products' | 'potters'
+): string | null {
+  if (!isR2MediaUrl(url)) return null
+  try {
+    const { pathname } = new URL(url)
+    const key = pathname.replace(/^\/+/, '').replace(/\.webp$/i, '')
+    if (!key.startsWith(`drafts/${folderType}/`)) return null
+    return key
+  } catch {
+    return null
+  }
+}
+
 /**
- * Moves images from a draft folder to a finalized folder.
- * @param imageUrl - Single Cloudinary image URL to process.
- * @param photos - Array of Cloudinary image URLs to process.
- * @param folderType - Either 'products' or 'potters'.
- * @param finalId - The ID to use in the final folder structure.
- * @returns Updated list of URLs (renamed if moved).
+ * Moves images from a draft R2 prefix (`drafts/<folderType>/...`) to a
+ * finalized prefix (`<folderType>/<finalId>/...`).
  */
 export async function finaliseDraftImages({
   imageUrl,
@@ -38,26 +50,16 @@ export async function finaliseDraftImages({
 
   const renameAsset = async (url: string): Promise<string> => {
     try {
-      const matches = url.match(/upload\/(?:v\d+\/)?(.+?)\.(jpg|jpeg|png|webp)/)
-      if (!matches) return url
+      const draftBaseKey = extractR2DraftBaseKey(url, folderType)
+      if (!draftBaseKey) return url
 
-      const originalPublicId = matches[1]
+      const fileName = draftBaseKey.split('/').pop()
+      if (!fileName) return url
 
-      // Only rename if from a draft folder
-      if (!originalPublicId.startsWith(`drafts/${folderType}/`)) return url
-
-      const newPublicId = `${folderType}/${finalId}/${originalPublicId.split('/').pop()}`
-      const result = await cloudinary.uploader.rename(
-        originalPublicId,
-        newPublicId,
-        {
-          overwrite: true,
-        }
-      )
-
-      return result.secure_url
+      const newBaseKey = `${folderType}/${finalId}/${fileName}`
+      return await moveR2ImagePair(draftBaseKey, newBaseKey)
     } catch (err) {
-      console.error('Cloudinary rename failed:', err)
+      console.error('R2 draft image move failed:', err)
       return url
     }
   }
@@ -74,7 +76,7 @@ export async function finaliseDraftImages({
 }
 
 /**
- * Promote draft Cloudinary images and return only fields whose URLs changed.
+ * Promote draft R2 images and return only fields whose URLs changed.
  */
 export async function getFinalisedImagePatch<
   TField extends 'mainImage' | 'imageUrl',

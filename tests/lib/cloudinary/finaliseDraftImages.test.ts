@@ -1,60 +1,54 @@
-const mockRename = jest.fn()
+const mockMovePair = jest.fn()
 
-jest.mock('cloudinary', () => ({
-  v2: {
-    uploader: {
-      rename: (...args: unknown[]) => mockRename(...args),
-    },
-  },
+jest.mock('@/lib/r2/client', () => ({
+  moveR2ImagePair: (...args: unknown[]) => mockMovePair(...args),
 }))
 
 import { getFinalisedImagePatch } from '@/lib/cloudinary/finaliseDraftImages'
 
+const BASE = 'https://pottery-media.damienteo.com'
+
 describe('getFinalisedImagePatch', () => {
   beforeEach(() => {
-    mockRename.mockReset()
+    mockMovePair.mockReset()
   })
 
-  it('returns only image and photo fields whose URLs changed after promoting drafts', async () => {
-    mockRename.mockResolvedValueOnce({
-      secure_url:
-        'https://res.cloudinary.com/demo/image/upload/products/5/hero.jpg',
-    })
-    mockRename.mockResolvedValueOnce({
-      secure_url:
-        'https://res.cloudinary.com/demo/image/upload/products/5/gal1.jpg',
-    })
+  it('returns only image and photo fields whose URLs changed after promoting R2 drafts', async () => {
+    mockMovePair.mockResolvedValueOnce(`${BASE}/products/5/hero.webp`)
+    mockMovePair.mockResolvedValueOnce(`${BASE}/products/5/gal1.webp`)
 
     const patch = await getFinalisedImagePatch({
-      imageUrl:
-        'https://res.cloudinary.com/demo/image/upload/drafts/products/hero.jpg',
+      imageUrl: `${BASE}/drafts/products/hero.webp`,
       imageField: 'mainImage',
-      photos: [
-        'https://res.cloudinary.com/demo/image/upload/drafts/products/gal1.jpg',
-      ],
+      photos: [`${BASE}/drafts/products/gal1.webp`],
       folderType: 'products',
       finalId: 5,
     })
 
+    expect(mockMovePair).toHaveBeenCalledWith(
+      'drafts/products/hero',
+      'products/5/hero'
+    )
+    expect(mockMovePair).toHaveBeenCalledWith(
+      'drafts/products/gal1',
+      'products/5/gal1'
+    )
     expect(patch).toEqual({
-      mainImage:
-        'https://res.cloudinary.com/demo/image/upload/products/5/hero.jpg',
-      photos: [
-        'https://res.cloudinary.com/demo/image/upload/products/5/gal1.jpg',
-      ],
+      mainImage: `${BASE}/products/5/hero.webp`,
+      photos: [`${BASE}/products/5/gal1.webp`],
     })
   })
 
   it('returns an empty patch when URLs are already finalized', async () => {
     const patch = await getFinalisedImagePatch({
-      imageUrl: 'https://res.cloudinary.com/demo/image/upload/potters/2/a.jpg',
+      imageUrl: `${BASE}/potters/2/a.webp`,
       imageField: 'imageUrl',
-      photos: ['https://res.cloudinary.com/demo/image/upload/potters/2/b.jpg'],
+      photos: [`${BASE}/potters/2/b.webp`],
       folderType: 'potters',
       finalId: 2,
     })
 
     expect(patch).toEqual({})
-    expect(mockRename).not.toHaveBeenCalled()
+    expect(mockMovePair).not.toHaveBeenCalled()
   })
 })

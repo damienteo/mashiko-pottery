@@ -1,38 +1,13 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useController, Control } from 'react-hook-form'
 import type { FieldValues, Path } from 'react-hook-form'
 import { useTranslations } from 'next-intl'
-import Image from 'next/image'
 
+import SmartImage from '@/components/ui/SmartImage'
 import { useToast } from '@/components/ui/Toast'
-
-// TODO: Button should go loading while widget is <opening />
-// TODO: Remove preview onyl remove from array. Should just delete straight?
-
-// Minimal Cloudinary Upload Widget types used in this component
-type CloudinaryUploadWidget = {
-  open: () => void
-  close: () => void
-  destroy: () => void
-  hide: () => void
-  show: () => void
-  update: (options: Record<string, unknown>) => void
-}
-
-type CloudinaryGlobal = {
-  createUploadWidget: (
-    options: Record<string, unknown>,
-    callback: (error: unknown, result: unknown) => void
-  ) => CloudinaryUploadWidget
-}
-
-declare global {
-  interface Window {
-    cloudinary: CloudinaryGlobal
-  }
-}
+import { toR2ThumbUrl } from '@/lib/r2/urls'
 
 interface PhotoUploadFieldProps<T extends FieldValues> {
   name: Path<T>
@@ -55,16 +30,15 @@ export default function PhotoUploadField<T extends FieldValues>({
   } = useController({ name, control })
   const { success, error: toastError } = useToast()
   const t = useTranslations('common')
+  const fileInputRef = useRef<HTMLInputElement | null>(null)
 
   const [previews, setPreviews] = useState<
     { url: string; public_id?: string }[]
   >(
     (() => {
       const v = field.value as unknown
-      // multiple -> expect string[]; single -> expect string
       if (multiple) {
         if (Array.isArray(v)) {
-          // v is string[] or possibly array of objects; normalize to { url }
           return (v as unknown[]).map((item) =>
             typeof item === 'string' ? { url: item } : (item as { url: string })
           )
@@ -79,139 +53,62 @@ export default function PhotoUploadField<T extends FieldValues>({
 
   const [isUploading, setIsUploading] = useState(false)
 
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-    if (window.cloudinary) return // already loaded
-    const script = document.createElement('script')
-    script.src = 'https://widget.cloudinary.com/v2.0/global/all.js'
-    script.async = true
-    document.body.appendChild(script)
-    return () => {
-      // do not remove the script on unmount to keep it cached across opens
-    }
-  }, [])
-
-  const openWidget = () => {
-    if (!window.cloudinary) {
-      toastError('Cloudinary widget failed to load. Please retry.')
-      return
-    }
+  const handleFilesSelected = async (files: FileList | null) => {
+    if (!files || files.length === 0) return
 
     const basePublicId = getPublicId?.()
     const folder =
-      basePublicId?.split('/')?.slice(0, -1)?.join('/') || undefined
+      basePublicId?.split('/')?.slice(0, -1)?.join('/') || 'drafts/uploads'
+    const baseName = basePublicId?.split('/').pop()
 
-    const widget = window.cloudinary.createUploadWidget(
-      {
-        cloudName: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
-        apiKey: process.env.NEXT_PUBLIC_CLOUDINARY_API_KEY,
-        multiple: multiple,
-        maxFiles: multiple ? undefined : 1,
-        sources: ['local', 'url', 'camera'],
-        clientAllowedFormats: ['jpg', 'jpeg', 'png', 'webp', 'heic', 'heif'],
-        prepareUploadParams: async (
-          cb: (params: Record<string, string | number | boolean>) => void
-        ) => {
-          // basePublicId is like "drafts/potters/some-base-name" when provided
-          const baseName = basePublicId?.split('/').pop()
+    setIsUploading(true)
+    try {
+      const selected = multiple ? Array.from(files) : [files[0]]
+      const uploaded: { url: string; public_id?: string }[] = []
 
-          const publicId = baseName
-            ? !multiple
-              ? baseName
-              : undefined
-            : undefined
-
-          const draftParams: Record<
-            string,
-            string | number | boolean | undefined
-          > = {
-            folder, // send folder separately
-            tags: basePublicId?.includes('drafts/') ? 'draft' : undefined,
-            source: 'uw',
-            timestamp: Math.floor(Date.now() / 1000),
-          }
-
-          if (multiple) {
-            draftParams.use_filename = true
-            draftParams.unique_filename = true
-          } else {
-            draftParams.public_id = publicId // basename only, no folder here
-          }
-
-          const params = Object.fromEntries(
-            Object.entries(draftParams).filter(([, v]) => v !== undefined)
-          ) as Record<string, string | number | boolean>
-
-          const res = await fetch('/api/upload/upload-signature', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(params),
-          })
-          const data = await res.json()
-          const { signature, apiKey } = data || {}
-
-          cb({
-            ...params,
-            api_key: apiKey || process.env.NEXT_PUBLIC_CLOUDINARY_API_KEY!,
-            signature,
-          })
-        },
-      },
-      (error: unknown, result: unknown) => {
-        if (error != null) {
-          setIsUploading(false)
-          toastError(t('photo-upload.uploadFail'))
-          return
+      for (const file of selected) {
+        const formData = new FormData()
+        formData.append('file', file)
+        formData.append('folder', folder)
+        if (!multiple && baseName) {
+          formData.append('publicId', baseName)
         }
-        if (!result || typeof result !== 'object') {
-          return
+
+        const res = await fetch('/api/upload', {
+          method: 'POST',
+          body: formData,
+        })
+        if (!res.ok) {
+          throw new Error(`Upload failed (${res.status})`)
         }
-        const r = result as { event?: string; info?: unknown }
-        if (r.event === 'queues-start') setIsUploading(true)
-        if (r.event === 'queues-end') setIsUploading(false)
-        if (r.event === 'success') {
-          const info = r.info
-          if (
-            info &&
-            typeof info === 'object' &&
-            'secure_url' in info &&
-            'public_id' in info
-          ) {
-            const newImage = {
-              url: (info as { secure_url: string }).secure_url,
-              public_id: (info as { public_id: string }).public_id,
-            }
-
-            // Use functional state update so concurrent success events do not
-            // overwrite each other when multiple uploads finish nearly at once.
-            setPreviews((prev) => {
-              const exists = newImage.public_id
-                ? prev.some((p) => p.public_id === newImage.public_id)
-                : prev.some((p) => p.url === newImage.url)
-              const next = exists
-                ? prev
-                : multiple
-                  ? [...prev, newImage]
-                  : [newImage]
-
-              // Write back to RHF in the expected shape: string or string[]
-              if (multiple) {
-                field.onChange(next.map((p) => p.url))
-              } else {
-                field.onChange(next[0]?.url ?? '')
-              }
-              return next
-            })
-
-            success(t('photo-upload.uploadSuccess'))
-          } else {
-            toastError(t('photo-upload.uploadFail'))
-          }
+        const data = (await res.json()) as {
+          url?: string
+          public_id?: string
         }
+        if (!data.url) {
+          throw new Error('Missing uploaded URL')
+        }
+        uploaded.push({ url: data.url, public_id: data.public_id })
       }
-    )
 
-    widget.open()
+      setPreviews((prev) => {
+        const next = multiple ? [...prev, ...uploaded] : uploaded.slice(0, 1)
+        if (multiple) {
+          field.onChange(next.map((p) => p.url))
+        } else {
+          field.onChange(next[0]?.url ?? '')
+        }
+        return next
+      })
+      success(t('photo-upload.uploadSuccess'))
+    } catch {
+      toastError(t('photo-upload.uploadFail'))
+    } finally {
+      setIsUploading(false)
+      if (fileInputRef.current) {
+        fileInputRef.current.value = ''
+      }
+    }
   }
 
   const removeImage = (index: number) => {
@@ -244,27 +141,35 @@ export default function PhotoUploadField<T extends FieldValues>({
   return (
     <div>
       <label className="block font-medium mb-2">{label}</label>
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+        multiple={multiple}
+        className="hidden"
+        onChange={(e) => void handleFilesSelected(e.target.files)}
+      />
       <button
         type="button"
-        onClick={openWidget}
+        onClick={() => fileInputRef.current?.click()}
         className={`px-4 py-2 rounded text-white ${rhfError ? 'bg-red-600' : 'bg-blue-600'}`}
         disabled={isUploading}
         aria-label={t('photo-upload.ariaAddImage')}
         title={t('photo-upload.ariaAddImage')}
       >
-        {label}
+        {isUploading ? '…' : label}
       </button>
       <div
         className={`flex flex-wrap gap-3 mt-3 ${rhfError ? 'ring-1 ring-red-500/60 rounded-md p-2' : ''}`}
       >
         {previews.map((img, index) => (
           <div key={index} className="relative w-24 h-24">
-            <Image
-              src={img.url}
+            <SmartImage
+              src={toR2ThumbUrl(img.url)}
               alt={`photo-${index}`}
-              layout="fill"
-              objectFit="cover"
-              className="rounded"
+              fill
+              sizes="96px"
+              className="rounded object-cover"
             />
             <button
               type="button"

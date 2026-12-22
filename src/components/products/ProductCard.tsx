@@ -8,6 +8,7 @@ import type { Product } from '@/types/product'
 import type { Locale } from '@/types/i18n'
 import { formatYen } from '@/utils/format'
 import { logSelectItem } from '@/lib/analytics'
+import { toR2ThumbUrl } from '@/lib/r2/urls'
 import ApproxPrice from '@/components/currency/ApproxPrice'
 
 export type ProductCardVariant = 'default' | 'compact'
@@ -36,7 +37,8 @@ export default function ProductCard({
   const compact = variant === 'compact'
   const soldOut = product.stock === 0
 
-  const imageSrc = product.mainImage || product.photos?.[0] || ''
+  const rawImageSrc = product.mainImage || product.photos?.[0] || ''
+  const imageSrc = rawImageSrc ? toR2ThumbUrl(rawImageSrc) : ''
   const productHref = href ?? `/${locale}/products/${product.id}`
 
   return (
