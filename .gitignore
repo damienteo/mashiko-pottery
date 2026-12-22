@@ -48,3 +48,6 @@ next-env.d.ts
 
 #misc files
 /backup
+
+# Local R2 DB migration rollback snapshot
+scripts/.r2-db-rollback.json

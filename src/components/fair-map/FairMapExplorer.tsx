@@ -14,6 +14,7 @@ import {
 } from '@/constants/productCategories'
 import { localizedText } from '@/lib/catalog/serialize'
 import { expandFairStalls } from '@/lib/catalog/slimPayload'
+import { isR2MediaUrl, toR2ThumbUrl } from '@/lib/r2/urls'
 import {
   extractCategoryOptions,
   extractStyleOptions,
@@ -38,6 +39,9 @@ const LeafletFairMap = dynamic(() => import('./LeafletFairMap'), {
 })
 
 function toCardThumbUrl(url: string): string {
+  if (isR2MediaUrl(url)) {
+    return toR2ThumbUrl(url)
+  }
   if (!url.includes('res.cloudinary.com') || !url.includes('/upload/')) {
     return url
   }

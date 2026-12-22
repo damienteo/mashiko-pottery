@@ -1,6 +1,15 @@
 import { NextConfig } from 'next'
 import createNextIntlPlugin from 'next-intl/plugin'
 
+const r2Hostname = (() => {
+  try {
+    const raw = process.env.NEXT_PUBLIC_R2_PUBLIC_URL?.trim()
+    return raw ? new URL(raw).hostname : 'pottery-media.damienteo.com'
+  } catch {
+    return 'pottery-media.damienteo.com'
+  }
+})()
+
 const nextConfig: NextConfig = {
   agentRules: false,
   poweredByHeader: false,
@@ -14,9 +23,18 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'res.cloudinary.com',
-        pathname: `/${process.env.CLOUDINARY_CLOUD_NAME}/**`,
+        hostname: r2Hostname,
+        pathname: '/**',
       },
+      ...(process.env.CLOUDINARY_CLOUD_NAME
+        ? [
+            {
+              protocol: 'https' as const,
+              hostname: 'res.cloudinary.com',
+              pathname: `/${process.env.CLOUDINARY_CLOUD_NAME}/**`,
+            },
+          ]
+        : []),
     ],
   },
   async headers() {

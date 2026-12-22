@@ -12,6 +12,7 @@ import {
   MASHIKO_FAIR_DEFAULT_ZOOM,
 } from '@/constants/fairZones'
 import { localizedText } from '@/lib/catalog/serialize'
+import { isR2MediaUrl, toR2ThumbUrl } from '@/lib/r2/urls'
 import {
   getStallPreviewThumbs,
   shortStyleLabel,
@@ -63,9 +64,14 @@ function escapeHtml(text: string): string {
 }
 
 /**
- * Generates a lightweight square Cloudinary thumbnail URL for map pins & hover peeks.
+ * Generates a lightweight thumbnail URL for map pins & hover peeks.
+ * Uses pre-generated R2 `__thumb.webp` siblings (zero on-the-fly transforms),
+ * with legacy Cloudinary fallback.
  */
 function toThumbUrl(url: string, size = 160): string {
+  if (isR2MediaUrl(url)) {
+    return toR2ThumbUrl(url)
+  }
   if (!url.includes('res.cloudinary.com') || !url.includes('/upload/')) {
     return url
   }
