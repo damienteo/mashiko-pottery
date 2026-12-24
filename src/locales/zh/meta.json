@@ -1,6 +1,7 @@
 {
+  "titleTemplate": "%s – 益子烧【非官方演示】",
   "home": {
-    "title": "益子烧概念商店原型【非官方演示】",
+    "title": "益子烧概念商店【非官方演示】",
     "description": "使用虚构示例数据的非营利多语言电商技术原型，与益子烧协同组合无任何关联，不进行实际销售。"
   },
   "cart": {
@@ -8,27 +9,27 @@
     "description": "查看模拟演示购物车中的示例商品（无实际扣款）。"
   },
   "checkout": {
-    "title": "模拟结账【演示】 – Mashiko Concept Demo",
+    "title": "模拟结账",
     "description": "非营利技术原型的模拟结账预览，不会处理真实付款。"
   },
   "product": {
-    "title": "示例作品详情【演示】 – Mashiko Concept Demo",
+    "title": "示例作品详情",
     "description": "此非官方技术原型的虚构示例陶瓷作品详情。"
   },
   "potter": {
-    "title": "示例工作室简介【演示】 – Mashiko Concept Demo",
+    "title": "示例工作室简介",
     "description": "此非官方技术原型的虚构示例工作室简介。"
   },
   "products": {
-    "title": "示例目录【演示】 – Mashiko Concept Demo",
+    "title": "示例目录",
     "description": "浏览此非官方技术原型的虚构示例陶瓷目录（不进行实际销售）。"
   },
   "potters": {
-    "title": "示例工作室【演示】 – Mashiko Concept Demo",
+    "title": "示例工作室",
     "description": "浏览此非官方技术原型的虚构示例工作室资料，与益子当地陶艺家无任何关联。"
   },
   "fairMap": {
-    "title": "益子陶器市交互地图（非官方技术原型・示例） – Mashiko Concept Demo",
+    "title": "益子陶器市交互地图（示例）",
     "description": "非官方技术原型与示例布局：在益子五个公共区域展示虚构示例窑元与作品预览的交互式陶器市地图。"
   },
   "admin": {
@@ -56,7 +57,7 @@
   },
   "seller": {
     "profile": {
-      "title": "个人资料 – Mashiko Pottery",
+      "title": "个人资料",
       "description": "编辑您的陶艺家个人资料和作品集。"
     }
   }

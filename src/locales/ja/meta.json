@@ -1,6 +1,7 @@
 {
+  "titleTemplate": "%s – 益子焼【非公式デモ】",
   "home": {
-    "title": "益子焼ストアフロント・コンセプト試作【非公式デモ】",
+    "title": "益子焼ストアフロント【非公式デモ】",
     "description": "架空のサンプルデータを用いた非営利の多言語EC技術プロトタイプです。益子焼協同組合とは無関係で、実際の販売は行っていません。"
   },
   "cart": {
@@ -8,27 +9,27 @@
     "description": "デモ用カート内のサンプル商品を確認できます（実決済なし）。"
   },
   "checkout": {
-    "title": "デモ決済【非公式デモ】 – Mashiko Concept Demo",
+    "title": "デモ決済",
     "description": "非公式技術プロトタイプの決済シミュレーション画面です。実際の請求は発生しません。"
   },
   "product": {
-    "title": "サンプル作品詳細【デモ】 – Mashiko Concept Demo",
+    "title": "サンプル作品詳細",
     "description": "非公式技術プロトタイプ用の架空サンプル作品詳細ページです。"
   },
   "potter": {
-    "title": "サンプル工房プロフィール【デモ】 – Mashiko Concept Demo",
+    "title": "サンプル工房プロフィール",
     "description": "非公式技術プロトタイプ用の架空サンプル工房プロフィールです。"
   },
   "products": {
-    "title": "サンプル作品一覧【デモ】 – Mashiko Concept Demo",
+    "title": "サンプル作品一覧",
     "description": "架空のサンプル陶器カタログをご覧いただけます（実際の販売は行っていません）。"
   },
   "potters": {
-    "title": "サンプル工房一覧【デモ】 – Mashiko Concept Demo",
+    "title": "サンプル工房一覧",
     "description": "非公式技術プロトタイプ用の架空サンプル工房一覧です。実在の陶芸家・益子焼協同組合とは無関係です。"
   },
   "fairMap": {
-    "title": "益子陶器市マップ（非公式プロトタイプ・サンプル） – Mashiko Concept Demo",
+    "title": "益子陶器市マップ（サンプル）",
     "description": "非公式の技術プロトタイプです。益子陶器市の5エリアに架空のサンプル窯元を配置したインタラクティブマップ（サンプルデータ）。"
   },
   "admin": {
@@ -53,7 +54,7 @@
   },
   "seller": {
     "profile": {
-      "title": "プロフィール – Mashiko Pottery",
+      "title": "プロフィール",
       "description": "職人プロフィールとポートフォリオを編集します。"
     }
   }

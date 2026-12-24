@@ -28,7 +28,7 @@ export async function generateMetadata({
     namespace: 'meta.home',
   })
   return {
-    title: t('title'),
+    title: { absolute: t('title') },
     description: t('description'),
   }
 }

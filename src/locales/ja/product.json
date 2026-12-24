@@ -15,7 +15,7 @@
   "specs": "仕様",
   "metadata": "詳細",
   "notFound": {
-    "title": "商品が見つかりません – Mashiko Concept Demo",
+    "title": "商品が見つかりません",
     "heading": "商品が見つかりません",
     "description": "指定された商品は存在しません。",
     "back": "商品一覧に戻る"

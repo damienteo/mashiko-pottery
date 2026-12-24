@@ -20,7 +20,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'meta.cart' })
-  const title = `${t('title')} – Mashiko Concept Demo`
+  const title = t('title')
 
   return {
     title,

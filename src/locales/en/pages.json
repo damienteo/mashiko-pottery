@@ -1,7 +1,7 @@
 {
   "about": {
     "meta": {
-      "title": "About This Demo [Demo] – Mashiko Concept Demo",
+      "title": "About This Demo",
       "description": "Learn about this non-commercial technical prototype exploring a multilingual storefront concept inspired by Mashiko ceramics using fictional sample data."
     },
     "eyebrow": "Unofficial Technical Prototype",
@@ -33,7 +33,7 @@
   },
   "faq": {
     "meta": {
-      "title": "FAQ [Demo] – Mashiko Concept Demo",
+      "title": "FAQ",
       "description": "Answers about this unofficial technical prototype, fictional sample data, and illustrative ceramic care and shipping layouts."
     },
     "eyebrow": "Demo Guide",
@@ -70,7 +70,7 @@
   },
   "shipping": {
     "meta": {
-      "title": "Sample Shipping Policy [Demo] – Mashiko Concept Demo",
+      "title": "Sample Shipping Policy",
       "description": "Illustrative shipping and packaging policy layout for this non-commercial technical prototype. No physical items are shipped."
     },
     "eyebrow": "Illustrative Policy Layout (Demo)",
@@ -98,7 +98,7 @@
   },
   "contact": {
     "meta": {
-      "title": "Contact [Demo] – Mashiko Concept Demo",
+      "title": "Contact",
       "description": "Interactive demo contact form for this unofficial technical prototype (no external emails are sent)."
     },
     "eyebrow": "Demo Form",
@@ -138,7 +138,7 @@
   },
   "privacy": {
     "meta": {
-      "title": "Privacy Policy [Demo] – Mashiko Concept Demo",
+      "title": "Privacy Policy",
       "description": "How this non-commercial technical prototype handles session, cart, and test form data."
     },
     "eyebrow": "Demo Information",
@@ -166,7 +166,7 @@
   },
   "terms": {
     "meta": {
-      "title": "Terms of Use [Demo] – Mashiko Concept Demo",
+      "title": "Terms of Use & Trademark Notice",
       "description": "Terms and trademark non-affiliation notice for this non-commercial technical prototype."
     },
     "eyebrow": "Demo Information",

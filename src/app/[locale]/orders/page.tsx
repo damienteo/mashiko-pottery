@@ -14,7 +14,7 @@ export async function generateMetadata({
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'checkout.history' })
   return {
-    title: `${t('title')} – Mashiko Concept Demo`,
+    title: t('title'),
     description: t('subtitle'),
   }
 }

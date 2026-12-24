@@ -1,7 +1,7 @@
 {
   "about": {
     "meta": {
-      "title": "关于本演示【非官方演示】 – Mashiko Concept Demo",
+      "title": "关于本演示",
       "description": "了解这个使用虚构示例数据展示多语言陶器电商前端的非营利技术原型。"
     },
     "eyebrow": "非官方技术原型",
@@ -33,7 +33,7 @@
   },
   "faq": {
     "meta": {
-      "title": "常见问题【演示】 – Mashiko Concept Demo",
+      "title": "常见问题",
       "description": "关于此非官方技术原型、虚构示例数据以及陶瓷养护与配送示意页面的常见问题。"
     },
     "eyebrow": "演示说明",
@@ -70,7 +70,7 @@
   },
   "shipping": {
     "meta": {
-      "title": "配送政策示例【演示】 – Mashiko Concept Demo",
+      "title": "配送政策示例",
       "description": "非营利技术原型的配送与包装政策页面布局示例（不实际发货）。"
     },
     "eyebrow": "政策页面布局示例（演示）",
@@ -98,7 +98,7 @@
   },
   "contact": {
     "meta": {
-      "title": "联系表单【演示】 – Mashiko Concept Demo",
+      "title": "联系表单",
       "description": "此非官方技术原型的交互式演示联系表单（不会发送外部邮件）。"
     },
     "eyebrow": "演示表单",
@@ -138,7 +138,7 @@
   },
   "privacy": {
     "meta": {
-      "title": "隐私政策【演示】 – Mashiko Concept Demo",
+      "title": "隐私政策",
       "description": "说明此非营利技术原型如何处理会话、演示购物车及测试表单信息。"
     },
     "eyebrow": "演示信息",
@@ -166,7 +166,7 @@
   },
   "terms": {
     "meta": {
-      "title": "使用条款与商标声明【演示】 – Mashiko Concept Demo",
+      "title": "使用条款与商标声明",
       "description": "本非营利技术原型的使用条款及“益子焼”地域团体商标无关联声明。"
     },
     "eyebrow": "演示信息",

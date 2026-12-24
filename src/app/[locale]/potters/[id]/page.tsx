@@ -14,11 +14,7 @@ import { emptyProductList, getCachedProductList } from '@/lib/catalog/products'
 import { uniqueGalleryImages } from '@/lib/catalog/galleryImages'
 import { localizedText } from '@/lib/catalog/serialize'
 import { slimProductForLocale } from '@/lib/catalog/slimPayload'
-import {
-  documentTitle,
-  isNonEmptyText,
-  trimAtBoundary,
-} from '@/lib/catalog/trimAtBoundary'
+import { isNonEmptyText, trimAtBoundary } from '@/lib/catalog/trimAtBoundary'
 import Gallery from '@/components/ui/Gallery'
 import Breadcrumb from '@/components/ui/Breadcrumb'
 import ProductGrid from '@/components/products/ProductGrid'
@@ -74,19 +70,21 @@ export async function generateMetadata({
     return potterNotFoundMetadata(locale)
   }
 
-  const tCommon = await getTranslations({ locale, namespace: 'common' })
+  const tMetaRoot = await getTranslations({ locale, namespace: 'meta' })
   const tMeta = await getTranslations({ locale, namespace: 'meta.potter' })
   const name = localizedText(potter.name, locale)
-  const title = documentTitle(name, tCommon('site.title'))
+  const ogTitle = name
+    ? tMetaRoot('titleTemplate').replace('%s', name)
+    : tMetaRoot('home.title')
   const description =
     trimAtBoundary(localizedText(potter.bio, locale)) || tMeta('description')
 
   return {
-    title,
+    title: name || undefined,
     description,
     alternates: buildLocaleAlternates(locale, `/potters/${potter.id}`),
     openGraph: {
-      title,
+      title: ogTitle,
       description,
     },
   }

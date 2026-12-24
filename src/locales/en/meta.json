@@ -1,6 +1,7 @@
 {
+  "titleTemplate": "%s – Mashiko Pottery [Demo]",
   "home": {
-    "title": "Mashiko Ceramics Storefront Concept Prototype [Demo]",
+    "title": "Mashiko Pottery [Demo]",
     "description": "Unofficial non-commercial technical prototype using fictional sample ceramic listings. Not affiliated with 益子焼協同組合 (Mashiko-yaki Cooperative Association)."
   },
   "cart": {
@@ -8,27 +9,27 @@
     "description": "Review sample items in your simulated demo cart."
   },
   "checkout": {
-    "title": "Simulated Checkout [Demo] – Mashiko Concept Demo",
+    "title": "Simulated Checkout",
     "description": "Simulated checkout preview for this non-commercial technical prototype. No real payments are processed."
   },
   "product": {
-    "title": "Sample Piece Details [Demo] – Mashiko Concept Demo",
+    "title": "Sample Piece Details",
     "description": "Fictional sample ceramic listing for this unofficial technical prototype."
   },
   "potter": {
-    "title": "Sample Studio Profile [Demo] – Mashiko Concept Demo",
+    "title": "Sample Studio Profile",
     "description": "Fictional sample studio profile created for this unofficial technical prototype."
   },
   "products": {
-    "title": "Sample Catalog [Demo] – Mashiko Concept Demo",
+    "title": "Sample Catalog",
     "description": "Browse fictional sample ceramic listings in this unofficial technical prototype. No real items are for sale."
   },
   "potters": {
-    "title": "Sample Studios [Demo] – Mashiko Concept Demo",
+    "title": "Sample Studios",
     "description": "Browse fictional sample studio profiles in this unofficial technical prototype. Not affiliated with Mashiko artisans."
   },
   "fairMap": {
-    "title": "Mashiko Pottery Fair Map (Unofficial Prototype / Sample) – Mashiko Concept Demo",
+    "title": "Mashiko Pottery Fair Map (Sample)",
     "description": "Unofficial technical prototype and sample fair map layout featuring fictional Mashiko pottery studios across five local zones."
   },
   "admin": {
@@ -61,7 +62,7 @@
   },
   "seller": {
     "profile": {
-      "title": "Profile – Mashiko Pottery",
+      "title": "Seller Profile",
       "description": "Edit your artisan profile and portfolio."
     }
   }
