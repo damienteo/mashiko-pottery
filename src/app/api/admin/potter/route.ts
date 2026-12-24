@@ -7,7 +7,7 @@ import { handleApiError, parseJsonBody } from '@/lib/api/apiRoute'
 import { jsonErrorResponse } from '@/lib/errors/jsonErrorResponse'
 import { validateUserExists } from '@/lib/validation/validateUserExists'
 import { updateUserRole } from '@/lib/user/updateUserRole'
-import { getFinalisedImagePatch } from '@/lib/cloudinary/finaliseDraftImages'
+import { getFinalisedImagePatch } from '@/lib/r2/finaliseDraftImages'
 import { revalidateCatalog } from '@/lib/catalog/revalidate'
 
 export async function POST(req: Request) {

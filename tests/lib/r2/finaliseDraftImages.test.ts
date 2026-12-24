@@ -4,7 +4,7 @@ jest.mock('@/lib/r2/client', () => ({
   moveR2ImagePair: (...args: unknown[]) => mockMovePair(...args),
 }))
 
-import { getFinalisedImagePatch } from '@/lib/cloudinary/finaliseDraftImages'
+import { getFinalisedImagePatch } from '@/lib/r2/finaliseDraftImages'
 
 const BASE = 'https://pottery-media.damienteo.com'
 

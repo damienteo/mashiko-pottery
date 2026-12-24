@@ -9,7 +9,7 @@ import AdminLayoutClient from './AdminLayoutClient'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Admin [Demo] – Mashiko Concept Demo',
+  title: 'Admin',
   description: 'Administration dashboard for Mashiko Concept Demo',
 }
 

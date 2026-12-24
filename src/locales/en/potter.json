@@ -1,7 +1,7 @@
 {
   "loading": "Loading potter details...",
   "notFound": {
-    "title": "No such studio – Mashiko Concept Demo",
+    "title": "No such studio",
     "heading": "No such potter",
     "description": "This potter could not be found.",
     "back": "Back to potters"

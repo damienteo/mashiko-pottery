@@ -15,7 +15,7 @@ import {
 import { getCachedPotterById } from '@/lib/catalog/potters'
 import { getCachedProductReviews } from '@/lib/catalog/reviews'
 import { localizedText } from '@/lib/catalog/serialize'
-import { documentTitle, trimAtBoundary } from '@/lib/catalog/trimAtBoundary'
+import { trimAtBoundary } from '@/lib/catalog/trimAtBoundary'
 import { pickRelatedProducts } from '@/lib/catalog/relatedProducts'
 import ProductDetails from '@/components/products/ProductDetails'
 import ViewItemBeacon from '@/components/analytics/ViewItemBeacon'
@@ -62,19 +62,22 @@ export async function generateMetadata({
     return { title: tNotFound('title'), description: tNotFound('description') }
   }
 
+  const tMetaRoot = await getTranslations({ locale, namespace: 'meta' })
   const titleText = localizedText(product.title, locale)
   const description = trimAtBoundary(localizedText(product.description, locale))
-  const title = documentTitle(titleText, brand)
+  const ogTitle = titleText
+    ? tMetaRoot('titleTemplate').replace('%s', titleText)
+    : tMetaRoot('home.title')
   const images = [product.mainImage, ...(product.photos ?? [])].filter(
     (url): url is string => Boolean(url)
   )
 
   return {
-    title,
+    title: titleText || undefined,
     description,
     alternates: buildLocaleAlternates(locale, `/products/${product.id}`),
     openGraph: {
-      title,
+      title: ogTitle,
       description,
       images: images.map((url) => ({ url })),
     },

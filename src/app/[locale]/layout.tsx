@@ -58,18 +58,21 @@ export async function generateMetadata({
   }
   const t = await getTranslations({
     locale,
-    namespace: 'meta.home',
+    namespace: 'meta',
   })
   const baseUrl = getBaseUrl()
 
   return {
     metadataBase: new URL(baseUrl),
-    title: t('title'),
-    description: t('description'),
+    title: {
+      default: t('home.title'),
+      template: t('titleTemplate'),
+    },
+    description: t('home.description'),
     alternates: buildLocaleAlternates(locale),
     openGraph: {
-      title: t('title'),
-      description: t('description'),
+      title: t('home.title'),
+      description: t('home.description'),
     },
   }
 }

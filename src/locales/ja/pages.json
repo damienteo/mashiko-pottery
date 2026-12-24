@@ -1,7 +1,7 @@
 {
   "about": {
     "meta": {
-      "title": "このデモについて【非公式デモ】 – Mashiko Concept Demo",
+      "title": "このデモについて",
       "description": "架空のサンプルデータを用いて多言語ECのUI/UXを検証する非営利の技術プロトタイプについての説明です。"
     },
     "eyebrow": "非公式技術プロトタイプ",
@@ -33,7 +33,7 @@
   },
   "faq": {
     "meta": {
-      "title": "よくある質問【デモ】 – Mashiko Concept Demo",
+      "title": "よくある質問",
       "description": "非公式技術プロトタイプ・架空サンプルデータの仕様および陶器お手入れ・配送見本に関するよくある質問。"
     },
     "eyebrow": "デモガイド",
@@ -70,7 +70,7 @@
   },
   "shipping": {
     "meta": {
-      "title": "配送ポリシー見本【デモ】 – Mashiko Concept Demo",
+      "title": "配送ポリシー見本",
       "description": "非営利の技術プロトタイプにおける配送・梱包ポリシーのサンプルレイアウト（実際の発送なし）。"
     },
     "eyebrow": "ポリシー画面の設計例（デモ）",
@@ -98,7 +98,7 @@
   },
   "contact": {
     "meta": {
-      "title": "お問い合わせ【デモ】 – Mashiko Concept Demo",
+      "title": "お問い合わせ",
       "description": "非公式技術プロトタイプ用のデモお問い合わせフォーム（外部メール送信なし）。"
     },
     "eyebrow": "デモフォーム",
@@ -138,7 +138,7 @@
   },
   "privacy": {
     "meta": {
-      "title": "プライバシーポリシー【デモ】 – Mashiko Concept Demo",
+      "title": "プライバシーポリシー",
       "description": "非営利の技術プロトタイプにおけるセッション・カート・テスト入力情報の取り扱いについて。"
     },
     "eyebrow": "デモ情報",
@@ -166,7 +166,7 @@
   },
   "terms": {
     "meta": {
-      "title": "利用規約・商標表記【デモ】 – Mashiko Concept Demo",
+      "title": "利用規約・商標表記",
       "description": "非営利の技術プロトタイプのご利用条件および地域団体商標「益子焼」に関する無関係表記。"
     },
     "eyebrow": "デモ情報",

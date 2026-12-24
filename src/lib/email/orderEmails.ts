@@ -44,6 +44,7 @@ export async function sendTransactionalEmail({
     })
     return { sent: res.ok }
   } catch (err) {
+    // eslint-disable-next-line no-console
     console.error('Transactional email failed:', err)
     return { sent: false }
   }
