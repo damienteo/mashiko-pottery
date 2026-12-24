@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 
 import { prisma } from '@/lib/prisma'
-import { getFinalisedImagePatch } from '@/lib/cloudinary/finaliseDraftImages'
+import { getFinalisedImagePatch } from '@/lib/r2/finaliseDraftImages'
 import { assertAdminAccess } from '@/lib/auth/assertAdminAccess'
 import { handleApiError, parseJsonBody } from '@/lib/api/apiRoute'
 import { jsonErrorResponse } from '@/lib/errors/jsonErrorResponse'

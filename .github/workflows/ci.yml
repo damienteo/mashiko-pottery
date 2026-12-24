@@ -40,6 +40,4 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-anon-key
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
-          CLOUDINARY_CLOUD_NAME: ci-placeholder
-          CLOUDINARY_API_KEY: ci-placeholder
-          CLOUDINARY_API_SECRET: ci-placeholder
+          NEXT_PUBLIC_R2_PUBLIC_URL: https://pottery-media.damienteo.com

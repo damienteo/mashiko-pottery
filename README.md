@@ -1,6 +1,8 @@
-# Mashiko Pottery E-Commerce Platform
+# Mashiko Pottery Concept Prototype (Demo)
 
-A multi-locale, multi-role storefront and marketplace demo for handmade Mashiko pottery, built with Next.js App Router, Supabase Auth + PostgreSQL, Prisma 7, Tailwind CSS v4, and Redux Toolkit.
+> **Unofficial Non-Commercial Technical Prototype:** This repository powers an independent, non-commercial e-commerce concept prototype using fictional sample data. It is **not** affiliated with, sponsored by, or endorsed by **益子焼協同組合** (Mashiko-yaki Cooperative Association, owner of Regional Collective Trademark "益子焼" No. 5595844) or any Mashiko artisans or kilns. No real orders, payments, or shipments are processed.
+
+A trilingual (`ja` / `en` / `zh`), multi-role storefront and marketplace concept prototype built with Next.js 16 App Router, Supabase Auth + PostgreSQL, Prisma 7, Cloudflare R2, Tailwind CSS v4, and Redux Toolkit.
 
 ---
 
@@ -30,33 +32,33 @@ A multi-locale, multi-role storefront and marketplace demo for handmade Mashiko 
 ## Features
 
 - **Multi-Role Storefront:**
-  - **Consumers:** Browse multilingual catalog & potter profiles (with sorting, studio filters, wishlist favorites, and collector reviews), manage cart (guest `localStorage` or authenticated PostgreSQL sync), demo checkout flow, order history (`/orders`), and profile management.
-  - **Admins:** Role-guarded `/admin` workspace and `/api/admin/*` endpoints for potters, products, orders, and payouts management.
-  - **Sellers (Potters):** Role-guarded `/seller` workspace for inventory, profile, portfolio, and payout history management.
-- **SEO & Performance:** On-Demand ISR for product detail pages with cross-locale `revalidateCatalog` invalidation, dynamic `sitemap.xml` across all products/potters/locales, and `Product` / `BreadcrumbList` JSON-LD structured data.
+  - **Consumers:** Browse trilingual sample catalog & studio profiles (with sorting, studio/glaze filters, multi-currency `JPY`/`USD`/`EUR`/`CNY` display, wishlist favorites, and collector reviews), explore the interactive **Mashiko Pottery Fair Map** (`/fair-map`) and **Glaze Guide** (`/glazes`), toggle Warm Wabi-Sabi light/dark mode, manage cart (guest `localStorage` or authenticated PostgreSQL sync), test simulated checkout (Demo Gateway or Stripe Elements), and view order history (`/orders`) and profile settings.
+  - **Admins:** Role-guarded `/admin` workspace and `/api/admin/*` endpoints for potters, products, orders, and monthly payouts management.
+  - **Sellers (Potters):** Role-guarded `/seller` workspace for profile, editable inventory, order fulfillment, and payout history management.
+- **SEO, Caching & Cost Efficiency:** On-demand + 7-day ISR with cross-locale `revalidateCatalog` invalidation, slimmed catalog payloads, bot-aware `robots.txt` / Vercel WAF, `BreadcrumbList` JSON-LD, and strict `isDraft: false` public catalog filtering.
 - **Multi-Locale (`en`, `ja`, `zh`):** Default locale `ja`, localized metadata, per-namespace JSON dictionaries with automated parity tests, and locale-prefixed App Router routes.
 - **Authentication Options:** Supabase Auth supporting **Email + Password**, **Magic Link OTP**, password registration, password reset (`/reset-password`), and PKCE/OTP callback handling (`/api/auth/callback`).
 - **Security Hardening:**
   - Open-redirect-safe callback parsing (`parseCallbackParam` / `isSafeRelativeCallback`)
   - Server-side page role guards (`requirePageRole`) and API role checks (`assertAdminAccess`, `assertSellerSession`)
-  - Allowlisted customer profile writes (`src/lib/user/profilePayload.ts`) preventing role mass-assignment
+  - Allowlisted customer profile & product mutation payloads (`src/lib/user/profilePayload.ts`, `src/lib/catalog/productMutation.ts`) and atomic live stock guards
   - PostgreSQL Row Level Security (`supabase/rls/rls-policies.sql`) with `(select auth.uid())` `InitPlan` optimization and locked-down internal tables
-- **Media & Observability:** Signed Cloudinary upload signatures, responsive image loader (`next/image`), Google Analytics 4 wrapper, and Vercel Speed Insights.
+- **Media & Observability:** **Cloudflare R2** (`@aws-sdk/client-s3` + `sharp`) direct uploads with pre-generated `.webp` and 400px `__thumb.webp` thumbnails served directly (`unoptimized` in `SmartImage`), deferred Google Analytics 4 funnel tracking, and Vercel Speed Insights.
 
 ---
 
 ## Tech Stack
 
-| Layer                | Technology                                                                                                     |
-| -------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Framework            | Next.js 16 (App Router), React 19, TypeScript                                                                  |
-| Styling & Fonts      | Tailwind CSS v4 (`@tailwindcss/postcss`), CSS-first `@theme`, `next/font/google` (`Inter`, `Playfair_Display`) |
-| Internationalization | `next-intl` v4 (`en`, `ja`, `zh`; default `ja`)                                                                |
-| State Management     | Redux Toolkit, `react-redux`                                                                                   |
-| Forms & Validation   | `react-hook-form`, `yup`, `@hookform/resolvers`                                                                |
-| Auth & Database      | Supabase Auth (`@supabase/ssr`, `@supabase/supabase-js`), PostgreSQL, Prisma 7 (`@prisma/adapter-pg`, `pg`)    |
-| Media & Rich Text    | Cloudinary, Lexical (`@lexical/react`), `isomorphic-dompurify`                                                 |
-| Testing & QA         | Jest, `ts-jest`, Testing Library, Playwright (E2E), ESLint, Prettier, Husky, `lint-staged`, GitHub Actions CI  |
+| Layer                   | Technology                                                                                                     |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Framework               | Next.js 16 (App Router), React 19, TypeScript                                                                  |
+| Styling & Fonts         | Tailwind CSS v4 (`@tailwindcss/postcss`), CSS-first `@theme`, `next/font/google` (`Inter`, `Playfair_Display`) |
+| Internationalization    | `next-intl` v4 (`en`, `ja`, `zh`; default `ja`)                                                                |
+| State Management        | Redux Toolkit, `react-redux`                                                                                   |
+| Forms & Validation      | `react-hook-form`, `yup`, `@hookform/resolvers`                                                                |
+| Auth & Database         | Supabase Auth (`@supabase/ssr`, `@supabase/supabase-js`), PostgreSQL, Prisma 7 (`@prisma/adapter-pg`, `pg`)    |
+| Media, Maps & Rich Text | Cloudflare R2 (`@aws-sdk/client-s3`, `sharp`), Leaflet, Lexical (`@lexical/react`), `isomorphic-dompurify`     |
+| Testing & QA            | Jest, `ts-jest`, Testing Library, Playwright (E2E), ESLint, Prettier, Husky, `lint-staged`, GitHub Actions CI  |
 
 ---
 
@@ -102,17 +104,19 @@ DATABASE_URL=postgresql://username:password@host:5432/database
 # Optional PEM certificate for verified TLS in production (see Deployment section)
 # DATABASE_CA_CERT=
 
-# Cloudinary
-CLOUDINARY_CLOUD_NAME=your_cloud_name
-CLOUDINARY_API_KEY=your_api_key
-CLOUDINARY_API_SECRET=your_api_secret
-CLOUDINARY_URL=cloudinary://api_key:api_secret@cloud_name
+# Cloudflare R2 Media Storage
+R2_ACCOUNT_ID=your_cloudflare_account_id
+R2_BUCKET_NAME=your_r2_bucket_name
+R2_ACCESS_KEY_ID=your_r2_access_key_id
+R2_SECRET_ACCESS_KEY=your_r2_secret_access_key
+NEXT_PUBLIC_R2_PUBLIC_URL=https://pottery-media.damienteo.com
 
-# Optional Payment Keys
+# Optional Payment & Email Keys
+PAYMENT_GATEWAY=demo
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=
 STRIPE_SECRET_KEY=
 STRIPE_WEBHOOK_SECRET=
-PAYPAL_CLIENT_ID=
-PAYPAL_SECRET=
+RESEND_API_KEY=
 ```
 
 > `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are intentionally public client keys; table access from browser clients is enforced by Supabase PostgreSQL Row Level Security.
@@ -172,13 +176,13 @@ Prisma schema and migrations live under `prisma/` (configured in `prisma.config.
 │   │   └── api/                  # Next.js Route Handlers (auth, cart, catalog, admin, seller, user)
 │   ├── components/               # UI, layout, form, catalog, and auth loader components
 │   ├── i18n/                     # next-intl routing configuration
-│   ├── lib/                      # Auth helpers, cart validation, catalog queries, Cloudinary, Prisma, Supabase
+│   ├── lib/                      # Auth helpers, cart validation, catalog queries, R2 media, Prisma, Supabase
 │   ├── locales/                  # Modular translation JSONs under en/, ja/, zh/
 │   ├── store/                    # Redux Toolkit store, slices, and localStorage helpers
 │   ├── types/                    # Shared TypeScript interfaces
 │   └── proxy.ts                  # Next.js 16 proxy entry point (auth cookie refresh + next-intl)
 ├── tests/                        # Jest unit, locale parity, middleware, auth, catalog, and store tests
-├── next.config.ts                # Next.js + next-intl + Cloudinary image configuration
+├── next.config.ts                # Next.js + next-intl + Cloudflare R2 image configuration
 ├── next-intl.config.ts           # next-intl request config
 ├── postcss.config.mjs            # Tailwind CSS v4 PostCSS config
 └── prisma.config.ts              # Prisma 7 CLI & datasource configuration

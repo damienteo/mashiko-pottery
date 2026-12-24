@@ -1,6 +1,6 @@
 # Mashiko Pottery — Next Steps & Prioritized Roadmap
 
-_Audited against repository state (`feat/google-analytics-ga4`) and live site walkthrough (`https://mashiko-pottery.com`, desktop & mobile) on 2026-12-01._
+_Originally audited on 2026-12-01. **Updated 2026-12-24:** Almost all Priority 1–4 items below have been shipped on `main` (PRs #35–#63), including GitHub Actions CI, customer order history, inquiries/newsletter APIs, Admin/Seller portals, Stripe Elements + webhooks, wishlists/reviews/promo codes, Glaze Guide, Fair Map, 7-day/on-demand ISR + bot protection, Cloudflare R2 media migration, and Legal/IP prototype copy hardening. Retained below as a historical reference._
 
 ---
 
