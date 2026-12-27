@@ -2,8 +2,11 @@
 
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import type { RootState, AppDispatch } from '@/store/store'
-import { fetchSellerInventory } from '@/store/seller/sellerInventorySlice'
+import type { AppDispatch } from '@/store/store'
+import {
+  fetchSellerInventory,
+  selectSellerInventory,
+} from '@/store/seller/sellerInventorySlice'
 import { useTranslations } from 'next-intl'
 import Button from '@/components/ui/Button'
 import { productCategoryLabel } from '@/constants/productCategories'
@@ -11,9 +14,7 @@ import EditableInventoryRow from './EditableInventoryRow'
 
 export default function SellerInventoryClient({ title }: { title: string }) {
   const dispatch = useDispatch<AppDispatch>()
-  const { items, isLoading, error } = useSelector(
-    (state: RootState) => state.sellerInventory
-  )
+  const { items, isLoading, error } = useSelector(selectSellerInventory)
   const t = useTranslations('seller.inventory')
   const tCategory = useTranslations('products.categories')
   // Per-item editing state: set of editing item IDs

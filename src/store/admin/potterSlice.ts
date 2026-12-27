@@ -1,5 +1,10 @@
-import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit'
-import type { RootState } from '../store'
+import {
+  createSlice,
+  createAsyncThunk,
+  type PayloadAction,
+  type WithSlice,
+} from '@reduxjs/toolkit'
+import { rootReducer, type RootState } from '../store'
 import type { Potter } from '@/types/potter'
 import { fetchPottersList } from '@/store/thunks/fetchPottersList'
 import type { PotterFilters, Pagination } from '@/types/common'
@@ -195,18 +200,29 @@ const adminPotterSlice = createSlice({
   },
 })
 
-export const selectAdminPotter = (state: RootState) => state.adminPotter.potter
-export const selectAdminPotterLoading = (state: RootState) =>
-  state.adminPotter.isLoading
-export const selectAdminPotterSuccess = (state: RootState) =>
-  state.adminPotter.isSuccess
-export const selectAdminPotterError = (state: RootState) =>
-  state.adminPotter.error
+const injectedAdminPotterSlice = adminPotterSlice.injectInto(rootReducer)
 
-export const selectAdminPotters = (state: RootState) => state.adminPotter.items
+declare module '../store' {
+  export interface LazyLoadedSlices extends WithSlice<
+    typeof adminPotterSlice
+  > {}
+}
+
+const selectSlice = (state: RootState) =>
+  injectedAdminPotterSlice.selectSlice(state)
+
+export const selectAdminPotter = (state: RootState) => selectSlice(state).potter
+export const selectAdminPotterLoading = (state: RootState) =>
+  selectSlice(state).isLoading
+export const selectAdminPotterSuccess = (state: RootState) =>
+  selectSlice(state).isSuccess
+export const selectAdminPotterError = (state: RootState) =>
+  selectSlice(state).error
+
+export const selectAdminPotters = (state: RootState) => selectSlice(state).items
 export const selectAdminPotterFilters = (state: RootState) =>
-  state.adminPotter.filters
+  selectSlice(state).filters
 export const selectAdminPotterPagination = (state: RootState) =>
-  state.adminPotter.pagination
+  selectSlice(state).pagination
 
 export default adminPotterSlice.reducer

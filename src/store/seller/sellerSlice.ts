@@ -1,7 +1,12 @@
 // src/store/sellerSlice.ts
 
-import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit'
-import type { RootState } from '../store'
+import {
+  createSlice,
+  createAsyncThunk,
+  type PayloadAction,
+  type WithSlice,
+} from '@reduxjs/toolkit'
+import { rootReducer, type RootState } from '../store'
 import type { SellerProfile } from '@/types/seller'
 
 // Async thunk: fetch the seller profile
@@ -65,11 +70,22 @@ const sellerSlice = createSlice({
   },
 })
 
+const injectedSellerSlice = sellerSlice.injectInto(rootReducer)
+
+declare module '../store' {
+  export interface LazyLoadedSlices extends WithSlice<typeof sellerSlice> {}
+}
+
+const selectSlice = (state: RootState) => injectedSellerSlice.selectSlice(state)
+
 export const { updateSellerProfile, clearSellerProfile } = sellerSlice.actions
 
-export const selectSellerProfile = (state: RootState) => state.seller.profile
-export const selectSellerLoading = (state: RootState) => state.seller.isLoading
-export const selectSellerSuccess = (state: RootState) => state.seller.isSuccess
-export const selectSellerError = (state: RootState) => state.seller.error
+export const selectSellerProfile = (state: RootState) =>
+  selectSlice(state).profile
+export const selectSellerLoading = (state: RootState) =>
+  selectSlice(state).isLoading
+export const selectSellerSuccess = (state: RootState) =>
+  selectSlice(state).isSuccess
+export const selectSellerError = (state: RootState) => selectSlice(state).error
 
 export default sellerSlice.reducer

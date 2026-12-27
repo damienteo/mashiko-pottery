@@ -80,7 +80,7 @@ export default async function AboutPage({
           </div>
           <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-800">
             <SmartImage
-              src="/pottery/vase1.png"
+              src="/pottery/vase1.webp"
               alt={t('storyTitle')}
               fill
               className="object-cover"

@@ -8,6 +8,7 @@ import { formatYen } from '@/utils/format'
 import { getTranslations } from 'next-intl/server'
 import Gallery from '@/components/ui/Gallery'
 import { uniqueGalleryImages } from '@/lib/catalog/galleryImages'
+import { toR2ThumbUrl } from '@/lib/r2/urls'
 import { localizedText } from '@/lib/catalog/serialize'
 import { isNonEmptyText } from '@/lib/catalog/trimAtBoundary'
 import { productCategoryLabel } from '@/constants/productCategories'
@@ -318,7 +319,7 @@ export default async function ProductDetails({
                 {potter.imageUrl && (
                   <div className="relative h-16 w-16 sm:h-20 sm:w-20 shrink-0 overflow-hidden rounded-lg bg-stone-200 dark:bg-stone-800 border border-stone-200 dark:border-stone-700">
                     <SmartImage
-                      src={potter.imageUrl}
+                      src={toR2ThumbUrl(potter.imageUrl)}
                       alt={potter.name[locale] || 'Potter'}
                       fill
                       className="object-cover"
@@ -384,7 +385,7 @@ export default async function ProductDetails({
                       <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-800">
                         {rpImg && (
                           <SmartImage
-                            src={rpImg}
+                            src={toR2ThumbUrl(rpImg)}
                             alt={rpTitle || 'Product image'}
                             fill
                             className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"

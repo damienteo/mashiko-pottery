@@ -1,7 +1,12 @@
 import type { ProductFilters, Pagination } from '@/types/common'
 import { fetchProductsList } from '@/store/thunks/fetchProductsList'
-import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit'
-import type { RootState } from '../store'
+import {
+  createSlice,
+  createAsyncThunk,
+  type PayloadAction,
+  type WithSlice,
+} from '@reduxjs/toolkit'
+import { rootReducer, type RootState } from '../store'
 import type { Product } from '@/types/product'
 
 const CREATE_ENDPOINT = '/api/admin/product'
@@ -259,34 +264,45 @@ const adminProductSlice = createSlice({
   },
 })
 
+const injectedAdminProductSlice = adminProductSlice.injectInto(rootReducer)
+
+declare module '../store' {
+  export interface LazyLoadedSlices extends WithSlice<
+    typeof adminProductSlice
+  > {}
+}
+
+const selectSlice = (state: RootState) =>
+  injectedAdminProductSlice.selectSlice(state)
+
 export const selectAdminProduct = (state: RootState) =>
-  state.adminProduct.product
+  selectSlice(state).product
 export const selectAdminProductLoading = (state: RootState) =>
-  state.adminProduct.isLoading
+  selectSlice(state).isLoading
 export const selectAdminProductSuccess = (state: RootState) =>
-  state.adminProduct.isSuccess
+  selectSlice(state).isSuccess
 export const selectAdminProductError = (state: RootState) =>
-  state.adminProduct.error
+  selectSlice(state).error
 export const selectAdminProductItems = (state: RootState) =>
-  state.adminProduct.products
+  selectSlice(state).products
 export const selectAdminProductFilters = (state: RootState) =>
-  state.adminProduct.filters
+  selectSlice(state).filters
 export const selectAdminProductPagination = (state: RootState) =>
-  state.adminProduct.pagination
+  selectSlice(state).pagination
 
 // Selectors for admin product list (fetchProductsList)
 export const selectAdminProductListLoading = (state: RootState) =>
-  state.adminProduct.isLoading
+  selectSlice(state).isLoading
 export const selectAdminProductListSuccess = (state: RootState) =>
-  state.adminProduct.isSuccess
+  selectSlice(state).isSuccess
 export const selectAdminProductListError = (state: RootState) =>
-  state.adminProduct.error
+  selectSlice(state).error
 export const selectAdminProductListItems = (state: RootState) =>
-  state.adminProduct.products
+  selectSlice(state).products
 export const selectAdminProductListFilters = (state: RootState) =>
-  state.adminProduct.filters
+  selectSlice(state).filters
 export const selectAdminProductListPagination = (state: RootState) =>
-  state.adminProduct.pagination
+  selectSlice(state).pagination
 
 export default adminProductSlice.reducer
 export const {
