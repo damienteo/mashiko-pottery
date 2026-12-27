@@ -94,6 +94,7 @@ export default function FairMapExplorer({
     }
     if (typeof saved.selectedStallId === 'string') {
       setSelectedStallId(saved.selectedStallId)
+      setMobileSheetOpen(true)
     }
     setHasHydratedState(true)
   }, [])
@@ -186,11 +187,27 @@ export default function FairMapExplorer({
     setMobileSheetOpen(true)
   }, [])
 
+  // Keep mobile bottom sheet open if a stall is selected when resizing down below lg
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return
+    const mq = window.matchMedia('(max-width: 1023px)')
+    const syncSheet = () => {
+      if (mq.matches && selectedStallId) {
+        setMobileSheetOpen(true)
+      }
+    }
+    mq.addEventListener('change', syncSheet)
+    return () => mq.removeEventListener('change', syncSheet)
+  }, [selectedStallId])
+
   // Close mobile bottom sheet on Escape key
   useEffect(() => {
     if (!mobileSheetOpen) return
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileSheetOpen(false)
+      if (e.key === 'Escape') {
+        setMobileSheetOpen(false)
+        setSelectedStallId(null)
+      }
     }
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
@@ -619,7 +636,10 @@ export default function FairMapExplorer({
         >
           <div
             className="fixed inset-0 bg-black/45 backdrop-blur-[2px]"
-            onClick={() => setMobileSheetOpen(false)}
+            onClick={() => {
+              setMobileSheetOpen(false)
+              setSelectedStallId(null)
+            }}
           />
           <div className="relative z-10 flex flex-col max-h-[88dvh] rounded-t-3xl bg-[#faf7f2] dark:bg-[#161412] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-2xl border-t border-stone-200 dark:border-stone-800">
             <div className="mx-auto mb-2.5 h-1.5 w-12 shrink-0 rounded-full bg-stone-300 dark:bg-stone-700" />
@@ -629,7 +649,10 @@ export default function FairMapExplorer({
               locale={locale}
               initialCategory={selectedCategory}
               compact
-              onClose={() => setMobileSheetOpen(false)}
+              onClose={() => {
+                setMobileSheetOpen(false)
+                setSelectedStallId(null)
+              }}
             />
           </div>
         </div>

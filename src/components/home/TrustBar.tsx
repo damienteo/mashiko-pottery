@@ -84,7 +84,7 @@ export default async function TrustBar() {
 
   return (
     <section
-      aria-label="Storefront guarantees"
+      aria-label={t('ariaLabel')}
       className="bg-white dark:bg-[#1b1815] border-b border-stone-200 dark:border-stone-800"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">

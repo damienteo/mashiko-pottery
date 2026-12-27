@@ -45,6 +45,8 @@
   "error": "An error occurred",
   "menu": "Menu",
   "closeMenu": "Close menu",
+  "selectLanguage": "Select language",
+  "selectCurrency": "Select display currency",
   "demoBanner": "Unofficial Technical Prototype — Non-commercial technical prototype using fictional sample data. Not affiliated with or endorsed by 益子焼協同組合 (Mashiko-yaki Cooperative Association) or Mashiko artisans. No real orders or payments are processed.",
   "notFound": {
     "code": "404",

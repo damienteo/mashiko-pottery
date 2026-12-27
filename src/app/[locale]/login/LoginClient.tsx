@@ -167,7 +167,7 @@ export default function LoginClient({
               role="tab"
               aria-selected={mode === 'password'}
               onClick={() => switchMode('password')}
-              className={`rounded px-3 py-2 text-sm font-medium transition-colors cursor-pointer ${
+              className={`min-h-10 rounded px-3 py-2 text-sm font-medium transition-colors cursor-pointer ${
                 mode === 'password'
                   ? 'bg-white dark:bg-[#2a2622] text-stone-900 dark:text-stone-100 shadow-sm'
                   : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200'
@@ -180,7 +180,7 @@ export default function LoginClient({
               role="tab"
               aria-selected={mode === 'magicLink'}
               onClick={() => switchMode('magicLink')}
-              className={`rounded px-3 py-2 text-sm font-medium transition-colors cursor-pointer ${
+              className={`min-h-10 rounded px-3 py-2 text-sm font-medium transition-colors cursor-pointer ${
                 mode === 'magicLink'
                   ? 'bg-white dark:bg-[#2a2622] text-stone-900 dark:text-stone-100 shadow-sm'
                   : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200'
