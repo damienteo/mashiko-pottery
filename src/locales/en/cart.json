@@ -12,10 +12,5 @@
   "increaseQuantity": "Increase quantity",
   "noImage": "No image",
   "orderSummary": "Order Summary",
-  "shippingNote": "Demo cart — checkout is simulated and no real charges or shipments occur.",
-  "closeDrawer": "Close cart",
-  "viewFullCart": "View Full Cart",
-  "proceedToCheckout": "Proceed to Demo Checkout",
-  "freeShippingRemaining": "Add {amount} more for free domestic shipping (sample)",
-  "freeShippingUnlocked": "Free domestic shipping unlocked! (sample)"
+  "shippingNote": "Demo cart — checkout is simulated and no real charges or shipments occur."
 }

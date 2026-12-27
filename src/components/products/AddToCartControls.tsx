@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { addToCart, selectCartItems } from '@/store/cartSlice'
-import { openCartDrawer } from '@/store/uiSlice'
 import Button, { buttonStyles } from '@/components/ui/Button'
 import IntentLink from '@/components/ui/IntentLink'
 import { useToast } from '@/components/ui/Toast'
@@ -72,7 +71,6 @@ export default function AddToCartControls({
     )
     logAddToCart({ id: productId, title, price }, clampedQuantity)
     success(t('addedToCart', { title, quantity: clampedQuantity }))
-    dispatch(openCartDrawer())
     setQuantity(1)
   }
 

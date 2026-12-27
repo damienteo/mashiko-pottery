@@ -274,18 +274,18 @@ export default function ProductSpecsPanel({
           {careItems.map(({ key, status, icon }) => (
             <li
               key={key}
-              className="flex items-center justify-between gap-2 rounded-md border border-stone-200/80 dark:border-stone-800 bg-white/80 dark:bg-[#221f1c] px-2.5 py-2"
+              className="flex flex-col items-start gap-1.5 rounded-md border border-stone-200/80 dark:border-stone-800 bg-white/80 dark:bg-[#221f1c] px-3 py-2.5"
             >
               <span
-                className={`flex items-center gap-1.5 text-xs font-medium text-stone-700 dark:text-stone-200 min-w-0 ${statusIconClass(status)}`}
+                className={`flex items-center gap-1.5 text-xs font-medium ${statusIconClass(status)}`}
               >
                 {icon}
-                <span className="text-stone-700 dark:text-stone-200 truncate">
+                <span className="text-stone-800 dark:text-stone-200">
                   {t(`compatibility.${key}`)}
                 </span>
               </span>
               <span
-                className={`inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[10px] font-medium leading-tight ${statusBadgeClass(status)}`}
+                className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-medium leading-tight ${statusBadgeClass(status)}`}
               >
                 {t(`compatibility.status.${status}`)}
               </span>

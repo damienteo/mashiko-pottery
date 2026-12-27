@@ -5,15 +5,12 @@ import {
   useRef,
   useState,
   type ComponentProps,
-  type MouseEvent as ReactMouseEvent,
 } from 'react'
-import { usePathname } from 'next/navigation'
 import IntentLink from '@/components/ui/IntentLink'
 import { useLocale, useTranslations } from 'next-intl'
 import LanguageSelector from './LanguageSelector'
 import ThemeToggle from './ThemeToggle'
 import CurrencySelector from '@/components/currency/CurrencySelector'
-import CartDrawer from '@/components/cart/CartDrawer'
 
 function Link(props: ComponentProps<typeof IntentLink>) {
   return <IntentLink {...props} />
@@ -21,7 +18,6 @@ function Link(props: ComponentProps<typeof IntentLink>) {
 import { useAppSelector, useAppDispatch } from '@/store/hooks'
 import { selectUserProfile } from '@/store/user/userSlice'
 import { selectCartCount } from '@/store/cartSlice'
-import { openCartDrawer } from '@/store/uiSlice'
 import { logoutUser, selectCurrentUser } from '@/store/user/authSlice'
 import { Role } from '@/generated/prisma/enums'
 
@@ -33,7 +29,6 @@ const sellerBadgeClass =
 export default function Navbar() {
   const t = useTranslations()
   const locale = useLocale()
-  const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
   const [accountOpen, setAccountOpen] = useState(false)
   const accountMenuRef = useRef<HTMLLIElement>(null)
@@ -62,31 +57,11 @@ export default function Navbar() {
     }
     document.addEventListener('mousedown', handleClickOutside)
     document.addEventListener('keydown', handleKeyDown)
-    const handleCartTriggerClick = (e: ReactMouseEvent<HTMLAnchorElement>) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
-        return
-      }
-      if (pathname?.endsWith('/cart')) return
-      e.preventDefault()
-      setMenuOpen(false)
-      dispatch(openCartDrawer())
-    }
-
     return () => {
       document.removeEventListener('mousedown', handleClickOutside)
       document.removeEventListener('keydown', handleKeyDown)
     }
   }, [accountOpen])
-
-  const handleCartTriggerClick = (e: ReactMouseEvent<HTMLAnchorElement>) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
-      return
-    }
-    if (pathname?.endsWith('/cart')) return
-    e.preventDefault()
-    setMenuOpen(false)
-    dispatch(openCartDrawer())
-  }
 
   return (
     <>
@@ -104,7 +79,6 @@ export default function Navbar() {
             <div className="flex items-center gap-1 sm:hidden">
               <Link
                 href={`/${locale}/cart`}
-                onClick={handleCartTriggerClick}
                 aria-label={
                   hasMounted
                     ? `${t('cart.title')} (${cartCount})`
@@ -201,7 +175,6 @@ export default function Navbar() {
               <li>
                 <Link
                   href={`/${locale}/cart`}
-                  onClick={handleCartTriggerClick}
                   className="inline-flex items-center gap-1.5 hover:text-stone-900 dark:hover:text-stone-100 hover:underline underline-offset-4 tabular-nums"
                 >
                   <svg
@@ -527,7 +500,6 @@ export default function Navbar() {
           </nav>
         </div>
       </div>
-      <CartDrawer />
     </>
   )
 }

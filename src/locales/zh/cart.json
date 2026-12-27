@@ -12,10 +12,5 @@
   "increaseQuantity": "增加数量",
   "noImage": "暂无图片",
   "orderSummary": "订单摘要",
-  "shippingNote": "演示购物车 — 结账流程仅为模拟，不会产生真实扣款或实际发货。",
-  "closeDrawer": "关闭购物车",
-  "viewFullCart": "查看完整购物车",
-  "proceedToCheckout": "前往模拟结账",
-  "freeShippingRemaining": "再添 {amount} 即可享日本国内免运费（示例条件）",
-  "freeShippingUnlocked": "已满日本国内免运费门槛！（示例条件）"
+  "shippingNote": "演示购物车 — 结账流程仅为模拟，不会产生真实扣款或实际发货。"
 }
