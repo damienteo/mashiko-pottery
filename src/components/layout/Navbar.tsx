@@ -67,7 +67,7 @@ export default function Navbar() {
     <>
       <header className="sticky top-0 bg-[#faf7f2]/95 dark:bg-[#161412]/95 backdrop-blur border-b border-stone-200 dark:border-stone-800 z-10">
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between py-4">
+          <div className="flex items-center justify-between gap-4 py-4">
             {/* Logo / Site Title */}
             <Link
               href={`/${locale}`}
@@ -76,7 +76,7 @@ export default function Navbar() {
               {t('common.site.title')}
             </Link>
             {/* Mobile utility actions: persistent Cart + Menu toggle */}
-            <div className="flex items-center gap-1 sm:hidden">
+            <div className="flex items-center gap-1 xl:hidden">
               <Link
                 href={`/${locale}/cart`}
                 aria-label={
@@ -147,7 +147,7 @@ export default function Navbar() {
               </button>
             </div>
             {/* Desktop menu items */}
-            <ul className="hidden sm:flex sm:space-x-3.5 md:space-x-4 lg:space-x-6 items-center text-sm font-medium text-stone-700 dark:text-stone-300 whitespace-nowrap">
+            <ul className="hidden xl:flex xl:space-x-5 2xl:space-x-6 items-center text-sm font-medium text-stone-700 dark:text-stone-300 whitespace-nowrap">
               <li>
                 <Link
                   href={`/${locale}/products`}
@@ -317,7 +317,7 @@ export default function Navbar() {
         </nav>
       </header>
       {/* Mobile slide-in menu (outside backdrop-blur header so fixed spans full viewport) */}
-      <div className="fixed inset-0 z-30 sm:hidden pointer-events-none">
+      <div className="fixed inset-0 z-30 xl:hidden pointer-events-none">
         {/* Overlay: click to close */}
         <div
           className={`fixed inset-0 bg-black/30 dark:bg-black/60 transition-opacity duration-300 ${

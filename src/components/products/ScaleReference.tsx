@@ -1,34 +1,42 @@
 import type { Locale } from '@/types/i18n'
+import { cmToInches, type MeasurementUnit } from '@/lib/catalog/ceramicCare'
 
 interface ScaleReferenceProps {
   widthCm?: number | null
   heightCm?: number | null
   locale: Locale
+  unit?: MeasurementUnit
 }
 
-const LABELS: Record<Locale, { heading: string; mug: string; piece: string }> =
-  {
-    en: {
-      heading: 'Scale Reference',
-      mug: 'Standard Mug (9 cm)',
-      piece: 'This Piece',
-    },
-    ja: {
-      heading: 'サイズ感の目安',
-      mug: '標準的なマグカップ (9 cm)',
-      piece: 'この作品',
-    },
-    zh: {
-      heading: '尺寸参考',
-      mug: '标准马克杯 (9 cm)',
-      piece: '本作品',
-    },
-  }
+const LABELS: Record<
+  Locale,
+  { heading: string; mugMetric: string; mugImperial: string; piece: string }
+> = {
+  en: {
+    heading: 'Scale Reference',
+    mugMetric: 'Standard Mug (9 cm)',
+    mugImperial: 'Standard Mug (3.5 in)',
+    piece: 'This Piece',
+  },
+  ja: {
+    heading: 'サイズ感の目安',
+    mugMetric: '標準的なマグカップ (9 cm)',
+    mugImperial: '標準的なマグカップ (3.5 in)',
+    piece: 'この作品',
+  },
+  zh: {
+    heading: '尺寸参考',
+    mugMetric: '标准马克杯 (9 cm)',
+    mugImperial: '标准马克杯 (3.5 in)',
+    piece: '本作品',
+  },
+}
 
 export default function ScaleReference({
   widthCm,
   heightCm,
   locale,
+  unit = 'metric',
 }: ScaleReferenceProps) {
   const h = typeof heightCm === 'number' && heightCm > 0 ? heightCm : null
   const w = typeof widthCm === 'number' && widthCm > 0 ? widthCm : null
@@ -44,6 +52,11 @@ export default function ScaleReference({
   const itemH = Math.max(12, Math.round(pieceH * scale))
   const itemW = Math.max(12, Math.round(pieceW * scale))
   const copy = LABELS[locale]
+  const mugLabel = unit === 'imperial' ? copy.mugImperial : copy.mugMetric
+  const pieceDims =
+    unit === 'imperial'
+      ? `${cmToInches(pieceW)} × ${cmToInches(pieceH)} in`
+      : `${pieceW} × ${pieceH} cm`
 
   return (
     <div className="mt-4 rounded-lg border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-[#1c1916] p-3.5">
@@ -78,7 +91,7 @@ export default function ScaleReference({
             />
           </svg>
           <span className="text-[11px] text-stone-500 dark:text-stone-400 text-center">
-            {copy.mug}
+            {mugLabel}
           </span>
         </div>
 
@@ -103,7 +116,7 @@ export default function ScaleReference({
             />
           </svg>
           <span className="text-[11px] font-medium text-stone-700 dark:text-stone-300 text-center tabular-nums">
-            {copy.piece} ({pieceW} × {pieceH} cm)
+            {copy.piece} ({pieceDims})
           </span>
         </div>
       </div>

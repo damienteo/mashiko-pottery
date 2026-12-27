@@ -28,7 +28,7 @@ test.describe('Product Detail, Tag Links, Care Accordion & Cart Funnel', () => {
     await expect(careSummary).toHaveAttribute('aria-expanded', 'true')
 
     // Add to Cart updates header badge and persists on /en/cart
-    const addToCart = page.getByRole('button', { name: /add to cart/i })
+    const addToCart = page.getByRole('button', { name: /add to (demo )?cart/i })
     await addToCart.click()
     await expect(page.locator('header a[href="/en/cart"]')).toContainText('(1)')
 

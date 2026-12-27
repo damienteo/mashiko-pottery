@@ -63,13 +63,15 @@ describe('potter works catalog', () => {
 
 describe('product detail public copy', () => {
   const details = read('src/components/products/ProductDetails.tsx')
+  const specsPanel = read('src/components/products/ProductSpecsPanel.tsx')
   const page = read('src/app/[locale]/products/[id]/page.tsx')
 
   it('links the potter block and matches heading ids', () => {
     expect(details).toMatch(
       /href=\{`\/\$\{locale\}\/potters\/\$\{potter\.id\}`\}/
     )
-    expect(details).toMatch(/id="specs-heading"/)
+    expect(details).toMatch(/ProductSpecsPanel/)
+    expect(specsPanel).toMatch(/id="specs-heading"/)
     expect(details).toMatch(/id="metadata-heading"/)
     expect(details).toMatch(/t\('soldOut'\)/)
     expect(details).toMatch(/productCategoryLabel/)
@@ -77,7 +79,7 @@ describe('product detail public copy', () => {
     expect(details).toMatch(/t\('careTitle'\)/)
     expect(details).toMatch(/t\('shippingPolicyLink'\)/)
     expect(details).toMatch(/leadTimeDays/)
-    expect(details).toMatch(/leadTimeValue/)
+    expect(specsPanel).toMatch(/leadTimeValue/)
     expect(details).not.toMatch(/onAddToCart/)
     expect(page).toMatch(/trimAtBoundary/)
   })

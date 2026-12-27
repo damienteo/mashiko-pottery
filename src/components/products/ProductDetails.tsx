@@ -15,17 +15,11 @@ import AddToCartControls from '@/components/products/AddToCartControls'
 import CareAccordion from '@/components/products/CareAccordion'
 import FavoriteButton from '@/components/products/FavoriteButton'
 import FollowPotterCard from '@/components/potters/FollowPotterCard'
-import ScaleReference from '@/components/products/ScaleReference'
+import ProductSpecsPanel from '@/components/products/ProductSpecsPanel'
 import ApproxPrice from '@/components/currency/ApproxPrice'
 import ProductReviews, {
   type ReviewItem,
 } from '@/components/products/ProductReviews'
-
-const formatNum = (n: number, locale: Locale) =>
-  new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(n)
-
-const compactNumber = (n?: number) =>
-  Number.isFinite(n) ? (n as number) : undefined
 
 interface ProductDetailsProps {
   product: Product
@@ -58,25 +52,6 @@ export default async function ProductDetails({
   const soldOut = product.stock === 0
   const styleText = localizedText(potter?.style, locale)
 
-  const L = compactNumber(product.lengthCm)
-  const W = compactNumber(product.widthCm)
-  const H = compactNumber(product.heightCm)
-  const dimParts = [L, W, H]
-    .filter((v): v is number => typeof v === 'number')
-    .map((v) => formatNum(v, locale))
-  const dimensionsStr = dimParts.length
-    ? `${dimParts.join(' × ')} ${t('unitCm')}`
-    : null
-  const weightStr =
-    typeof product.weight === 'number'
-      ? `${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(product.weight)} ${t('unitG')}`
-      : null
-  const leadTimeStr =
-    typeof product.leadTimeDays === 'number' && product.leadTimeDays > 0
-      ? t('leadTimeValue', { days: product.leadTimeDays })
-      : null
-
-  const hasSpecs = Boolean(dimensionsStr || weightStr || leadTimeStr)
   const hasMetadata = Boolean(
     product.category || (product.tags && product.tags.length > 0)
   )
@@ -260,103 +235,60 @@ export default async function ProductDetails({
           <p className="mb-6 text-stone-700 dark:text-stone-300 text-sm sm:text-base text-left leading-relaxed">
             {product.description[locale]}
           </p>
-          {(hasSpecs || hasMetadata) && (
-            <div className="border-t border-stone-200 dark:border-stone-800 pt-5 mb-2">
-              <p className="text-xs font-semibold uppercase tracking-widest text-stone-500 dark:text-stone-400 mb-2">
-                {t('specsAndDetails')}
-              </p>
+          <div className="border-t border-stone-200 dark:border-stone-800 pt-5 mb-2">
+            <ProductSpecsPanel
+              lengthCm={product.lengthCm}
+              widthCm={product.widthCm}
+              heightCm={product.heightCm}
+              weightG={product.weight}
+              leadTimeDays={product.leadTimeDays}
+              category={product.category}
+              locale={locale}
+            />
 
-              {hasSpecs && (
-                <section aria-labelledby="specs-heading">
-                  <h2 id="specs-heading" className="sr-only">
-                    {t('specs')}
-                  </h2>
-                  <dl className="divide-y divide-stone-200 dark:divide-stone-800 text-sm text-stone-700 dark:text-stone-300">
-                    {dimensionsStr && (
-                      <div className="py-2.5 flex justify-between gap-4">
-                        <dt className="text-stone-500 dark:text-stone-400">
-                          {t('dimensions')}
-                        </dt>
-                        <dd className="font-medium tabular-nums text-right">
-                          {dimensionsStr}
-                        </dd>
-                      </div>
-                    )}
-                    {weightStr && (
-                      <div className="py-2.5 flex justify-between gap-4">
-                        <dt className="text-stone-500 dark:text-stone-400">
-                          {t('weight')}
-                        </dt>
-                        <dd className="font-medium tabular-nums text-right">
-                          {weightStr}
-                        </dd>
-                      </div>
-                    )}
-                    {leadTimeStr && (
-                      <div className="py-2.5 flex justify-between gap-4">
-                        <dt className="text-stone-500 dark:text-stone-400">
-                          {t('leadTime')}
-                        </dt>
-                        <dd className="font-medium text-right">
-                          {leadTimeStr}
-                        </dd>
-                      </div>
-                    )}
-                  </dl>
-                  <ScaleReference
-                    widthCm={product.widthCm ?? product.lengthCm}
-                    heightCm={product.heightCm}
-                    locale={locale}
-                  />
-                </section>
-              )}
-
-              {hasMetadata && (
-                <section aria-labelledby="metadata-heading">
-                  <h2 id="metadata-heading" className="sr-only">
-                    {t('metadata')}
-                  </h2>
-                  <dl
-                    className={`divide-y divide-stone-200 dark:divide-stone-800 ${hasSpecs ? 'border-t border-stone-200 dark:border-stone-800' : ''} text-sm text-stone-700 dark:text-stone-300`}
-                  >
-                    {product.category && (
-                      <div className="py-2.5 flex justify-between gap-4">
-                        <dt className="text-stone-500 dark:text-stone-400">
-                          {t('category')}
-                        </dt>
-                        <dd className="font-medium text-right">
+            {hasMetadata && (
+              <section aria-labelledby="metadata-heading" className="mt-4">
+                <h2 id="metadata-heading" className="sr-only">
+                  {t('metadata')}
+                </h2>
+                <dl className="divide-y divide-stone-200 dark:divide-stone-800 border-t border-stone-200 dark:border-stone-800 text-sm text-stone-700 dark:text-stone-300">
+                  {product.category && (
+                    <div className="py-2.5 flex justify-between gap-4">
+                      <dt className="text-stone-500 dark:text-stone-400">
+                        {t('category')}
+                      </dt>
+                      <dd className="font-medium text-right">
+                        <IntentLink
+                          href={`/${locale}/products?category=${encodeURIComponent(product.category)}`}
+                          className="text-[#9A4D2A] dark:text-[#d47b52] hover:underline"
+                        >
+                          {productCategoryLabel(tCategory, product.category)}
+                        </IntentLink>
+                      </dd>
+                    </div>
+                  )}
+                  {product.tags && product.tags.length > 0 && (
+                    <div className="py-2.5 flex items-start justify-between gap-4">
+                      <dt className="text-stone-500 dark:text-stone-400 pt-0.5">
+                        {t('tags')}
+                      </dt>
+                      <dd className="flex flex-wrap justify-end gap-1.5">
+                        {product.tags.map((tag) => (
                           <IntentLink
-                            href={`/${locale}/products?category=${encodeURIComponent(product.category)}`}
-                            className="text-[#9A4D2A] dark:text-[#d47b52] hover:underline"
+                            key={tag}
+                            href={`/${locale}/products?q=${encodeURIComponent(tag)}`}
+                            className="inline-block rounded-full bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-2.5 py-0.5 text-xs text-stone-700 dark:text-stone-300 hover:border-[#9A4D2A] dark:hover:border-[#d47b52] transition-colors"
                           >
-                            {productCategoryLabel(tCategory, product.category)}
+                            {tag}
                           </IntentLink>
-                        </dd>
-                      </div>
-                    )}
-                    {product.tags && product.tags.length > 0 && (
-                      <div className="py-2.5 flex items-start justify-between gap-4">
-                        <dt className="text-stone-500 dark:text-stone-400 pt-0.5">
-                          {t('tags')}
-                        </dt>
-                        <dd className="flex flex-wrap justify-end gap-1.5">
-                          {product.tags.map((tag) => (
-                            <IntentLink
-                              key={tag}
-                              href={`/${locale}/products?q=${encodeURIComponent(tag)}`}
-                              className="inline-block rounded-full bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-2.5 py-0.5 text-xs text-stone-700 dark:text-stone-300 hover:border-[#9A4D2A] dark:hover:border-[#d47b52] transition-colors"
-                            >
-                              {tag}
-                            </IntentLink>
-                          ))}
-                        </dd>
-                      </div>
-                    )}
-                  </dl>
-                </section>
-              )}
-            </div>
-          )}
+                        ))}
+                      </dd>
+                    </div>
+                  )}
+                </dl>
+              </section>
+            )}
+          </div>
 
           {/* Care & Handling Accordion */}
           <CareAccordion

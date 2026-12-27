@@ -1,6 +1,23 @@
 {
   "unitCm": "厘米",
   "unitG": "克",
+  "unitIn": "英寸",
+  "unitOz": "盎司",
+  "unitToggleLabel": "切换计量单位",
+  "unitMetric": "cm · g",
+  "unitImperial": "in · oz",
+  "compatibility": {
+    "heading": "器具适用说明",
+    "microwave": "微波炉",
+    "dishwasher": "洗碗机",
+    "oven": "烤箱",
+    "directFlame": "明火直烧",
+    "status": {
+      "yes": "可用",
+      "caution": "建议手洗",
+      "no": "不可用"
+    }
+  },
   "dimensions": "尺寸",
   "weight": "重量",
   "leadTime": "发货时间",

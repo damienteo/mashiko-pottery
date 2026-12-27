@@ -1,6 +1,23 @@
 {
   "unitCm": "cm",
   "unitG": "g",
+  "unitIn": "in",
+  "unitOz": "oz",
+  "unitToggleLabel": "単位の切り替え",
+  "unitMetric": "cm · g",
+  "unitImperial": "in · oz",
+  "compatibility": {
+    "heading": "対応機器・ご使用の目安",
+    "microwave": "電子レンジ",
+    "dishwasher": "食洗機",
+    "oven": "オーブン",
+    "directFlame": "直火",
+    "status": {
+      "yes": "使用可",
+      "caution": "手洗い推奨",
+      "no": "不可"
+    }
+  },
   "dimensions": "寸法",
   "weight": "重さ",
   "leadTime": "発送目安",

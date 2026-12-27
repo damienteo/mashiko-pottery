@@ -1,6 +1,23 @@
 {
   "unitCm": "cm",
   "unitG": "g",
+  "unitIn": "in",
+  "unitOz": "oz",
+  "unitToggleLabel": "Measurement units",
+  "unitMetric": "cm · g",
+  "unitImperial": "in · oz",
+  "compatibility": {
+    "heading": "Use & Care Compatibility",
+    "microwave": "Microwave",
+    "dishwasher": "Dishwasher",
+    "oven": "Oven",
+    "directFlame": "Direct Flame",
+    "status": {
+      "yes": "Safe",
+      "caution": "Hand wash rec.",
+      "no": "Not suitable"
+    }
+  },
   "dimensions": "Dimensions",
   "weight": "Weight",
   "leadTime": "Dispatch",
