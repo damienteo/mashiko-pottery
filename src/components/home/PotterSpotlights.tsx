@@ -2,6 +2,7 @@ import IntentLink from '@/components/ui/IntentLink'
 import { getLocale, getTranslations } from 'next-intl/server'
 import SmartImage from '@/components/ui/SmartImage'
 import { localizedText } from '@/lib/catalog/serialize'
+import { toR2ThumbUrl } from '@/lib/r2/urls'
 import type { Potter } from '@/types/potter'
 
 export default async function PotterSpotlights({
@@ -57,7 +58,11 @@ export default async function PotterSpotlights({
               >
                 <div className="w-full aspect-square mb-4 relative rounded-lg overflow-hidden bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-800">
                   <SmartImage
-                    src={potter.imageUrl ?? '/images/potter-fallback.webp'}
+                    src={
+                      potter.imageUrl
+                        ? toR2ThumbUrl(potter.imageUrl)
+                        : '/images/potter-fallback.webp'
+                    }
                     alt={potter.name[locale as keyof typeof potter.name]}
                     fill
                     className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"

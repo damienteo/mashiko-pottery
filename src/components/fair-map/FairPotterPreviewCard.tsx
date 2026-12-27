@@ -9,6 +9,7 @@ import { FAIR_ZONE_MAP } from '@/constants/fairZones'
 import { productCategoryLabel } from '@/constants/productCategories'
 import { localizedText } from '@/lib/catalog/serialize'
 import { shortStyleLabel } from '@/lib/fairMap/filterStalls'
+import { toR2ThumbUrl } from '@/lib/r2/urls'
 import type { FairStallItem } from '@/types/fairMap'
 import type { Locale } from '@/types/i18n'
 import type { Product } from '@/types/product'
@@ -199,7 +200,7 @@ export default function FairPotterPreviewCard({
           >
             {stall.potter.imageUrl ? (
               <SmartImage
-                src={stall.potter.imageUrl}
+                src={toR2ThumbUrl(stall.potter.imageUrl)}
                 alt={potterName}
                 fill
                 sizes="56px"

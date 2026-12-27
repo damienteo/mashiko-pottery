@@ -7,6 +7,7 @@ import SmartImage from '@/components/ui/SmartImage'
 import { FAIR_ZONES } from '@/constants/fairZones'
 import { localizedText } from '@/lib/catalog/serialize'
 import { shortStyleLabel } from '@/lib/fairMap/filterStalls'
+import { toR2ThumbUrl } from '@/lib/r2/urls'
 import type { FairStallItem, FairZoneKey } from '@/types/fairMap'
 import type { Locale } from '@/types/i18n'
 
@@ -99,7 +100,7 @@ export default function FairZoneListView({
                     <div className="relative aspect-[3/4] w-full bg-stone-200 dark:bg-stone-800 overflow-hidden">
                       {photo ? (
                         <SmartImage
-                          src={photo}
+                          src={toR2ThumbUrl(photo)}
                           alt={potterName}
                           fill
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"

@@ -557,7 +557,7 @@ export default function FairMapExplorer({
                               <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg ring-1 ring-stone-200 dark:ring-stone-700 bg-stone-200 dark:bg-stone-800">
                                 {thumb ? (
                                   <SmartImage
-                                    src={thumb}
+                                    src={toR2ThumbUrl(thumb)}
                                     alt={potterName}
                                     fill
                                     sizes="36px"

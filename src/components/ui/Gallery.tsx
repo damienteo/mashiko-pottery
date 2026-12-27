@@ -3,6 +3,7 @@
 import React, { useState, useMemo, useCallback, useEffect, useRef } from 'react'
 import { useTranslations } from 'next-intl'
 import SmartImage from '@/components/ui/SmartImage'
+import { toR2ThumbUrl } from '@/lib/r2/urls'
 import {
   GALLERY_MAIN_SIZES,
   preloadGalleryMainImage,
@@ -201,7 +202,7 @@ const Gallery: React.FC<GalleryProps> = ({
                       {...thumbHandlers(img)}
                     >
                       <SmartImage
-                        src={img}
+                        src={toR2ThumbUrl(img)}
                         alt={`${title || 'Product'} thumbnail ${idx + 1}`}
                         fill
                         className="object-cover"

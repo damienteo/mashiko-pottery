@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import dynamic from 'next/dynamic'
 import { useLocale, useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
@@ -25,6 +26,7 @@ import IntentLink from '@/components/ui/IntentLink'
 import SmartImage from '@/components/ui/SmartImage'
 import { useToast } from '@/components/ui/Toast'
 import { formatYen } from '@/utils/format'
+import { toR2ThumbUrl } from '@/lib/r2/urls'
 import ApproxPrice from '@/components/currency/ApproxPrice'
 import {
   logAddPaymentInfo,
@@ -33,10 +35,20 @@ import {
   logRemoveFromCart,
   logViewCart,
 } from '@/lib/analytics'
-import CheckoutForm, {
-  type CheckoutSubmitPayload,
-} from '@/components/cart/CheckoutForm'
+import type { CheckoutSubmitPayload } from '@/components/cart/CheckoutForm'
 import type { PaymentIntentResult, ShippingAddress } from '@/lib/payments/types'
+
+const CheckoutForm = dynamic(() => import('@/components/cart/CheckoutForm'), {
+  ssr: false,
+  loading: () => (
+    <div className="rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#201d1a] p-6 space-y-4 animate-pulse">
+      <div className="h-6 w-44 rounded bg-stone-200 dark:bg-stone-800" />
+      <div className="h-10 rounded bg-stone-100 dark:bg-stone-800" />
+      <div className="h-10 rounded bg-stone-100 dark:bg-stone-800" />
+      <div className="h-24 rounded bg-stone-100 dark:bg-stone-800" />
+    </div>
+  ),
+})
 
 interface ConfirmedOrder {
   id: string
@@ -431,7 +443,7 @@ export default function CartClient() {
                         {item.image ? (
                           <div className="w-20 h-20 relative overflow-hidden rounded-md bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700">
                             <SmartImage
-                              src={item.image}
+                              src={toR2ThumbUrl(item.image)}
                               alt={item.title}
                               fill
                               sizes="80px"

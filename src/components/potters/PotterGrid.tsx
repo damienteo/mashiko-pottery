@@ -4,6 +4,7 @@ import IntentLink from '@/components/ui/IntentLink'
 import SmartImage from '@/components/ui/SmartImage'
 import { useTranslations } from 'next-intl'
 import { localizedText } from '@/lib/catalog/serialize'
+import { toR2ThumbUrl } from '@/lib/r2/urls'
 import type { Potter } from '@/types/potter'
 import type { Locale } from '@/types/i18n'
 
@@ -28,7 +29,11 @@ export default function PotterGrid({
           >
             <div className="w-full aspect-square relative mb-4 overflow-hidden rounded-lg bg-stone-100 dark:bg-stone-800 border border-stone-200/60 dark:border-stone-800">
               <SmartImage
-                src={potter.imageUrl ?? '/images/potter-fallback.webp'}
+                src={
+                  potter.imageUrl
+                    ? toR2ThumbUrl(potter.imageUrl)
+                    : '/images/potter-fallback.webp'
+                }
                 alt={potter.name[locale]}
                 fill
                 className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"

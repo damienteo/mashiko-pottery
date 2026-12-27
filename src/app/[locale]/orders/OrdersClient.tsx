@@ -6,6 +6,7 @@ import Button, { buttonStyles } from '@/components/ui/Button'
 import Breadcrumb from '@/components/ui/Breadcrumb'
 import IntentLink from '@/components/ui/IntentLink'
 import SmartImage from '@/components/ui/SmartImage'
+import { toR2ThumbUrl } from '@/lib/r2/urls'
 import StatusBadge from '@/components/ui/StatusBadge'
 import { formatYen } from '@/utils/format'
 
@@ -181,7 +182,7 @@ export default function OrdersClient() {
                           {item.image ? (
                             <div className="w-12 h-12 relative shrink-0 overflow-hidden rounded bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700">
                               <SmartImage
-                                src={item.image}
+                                src={toR2ThumbUrl(item.image)}
                                 alt={item.title}
                                 fill
                                 sizes="48px"

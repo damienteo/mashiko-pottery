@@ -41,7 +41,7 @@ const nextConfig: NextConfig = {
     const publicAssetCache = [
       {
         key: 'Cache-Control',
-        value: 'public, max-age=86400, stale-while-revalidate=604800',
+        value: 'public, max-age=604800, stale-while-revalidate=2592000',
       },
     ]
     return [

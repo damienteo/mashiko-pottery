@@ -1,4 +1,10 @@
-import { createSlice, PayloadAction, createAsyncThunk } from '@reduxjs/toolkit'
+import {
+  createSlice,
+  createAsyncThunk,
+  type PayloadAction,
+  type WithSlice,
+} from '@reduxjs/toolkit'
+import { rootReducer, type RootState } from '../store'
 import type { SellerInventoryRow } from '@/types/inventory'
 
 interface SellerInventoryState {
@@ -69,6 +75,18 @@ const sellerInventorySlice = createSlice({
       })
   },
 })
+
+const injectedSellerInventorySlice =
+  sellerInventorySlice.injectInto(rootReducer)
+
+declare module '../store' {
+  export interface LazyLoadedSlices extends WithSlice<
+    typeof sellerInventorySlice
+  > {}
+}
+
+export const selectSellerInventory = (state: RootState) =>
+  injectedSellerInventorySlice.selectSlice(state)
 
 export const { addItem, updateItem, removeItem } = sellerInventorySlice.actions
 
