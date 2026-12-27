@@ -199,7 +199,7 @@ export default function ProductsToolbar({
             type="button"
             onClick={() => selectCategoryPill('')}
             aria-pressed={activeCategory === ''}
-            className={`shrink-0 min-h-9 sm:min-h-8 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+            className={`shrink-0 min-h-10 sm:min-h-8 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
               activeCategory === ''
                 ? 'bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900'
                 : 'bg-stone-100 text-stone-700 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700'
@@ -215,7 +215,7 @@ export default function ProductsToolbar({
                 type="button"
                 onClick={() => selectCategoryPill(c)}
                 aria-pressed={selected}
-                className={`shrink-0 min-h-9 sm:min-h-8 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                className={`shrink-0 min-h-10 sm:min-h-8 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                   selected
                     ? 'bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900'
                     : 'bg-stone-100 text-stone-700 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700'
@@ -287,7 +287,7 @@ export default function ProductsToolbar({
         noValidate
         className={filtersOpen ? 'block mt-4 md:mt-0' : 'hidden md:block'}
       >
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-6 lg:grid-cols-8 gap-3 items-end">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-8 gap-3 items-end">
           {/* Search */}
           <div className="md:col-span-2">
             <label
@@ -467,7 +467,7 @@ export default function ProductsToolbar({
           )}
 
           {/* Actions (Search/Clear) */}
-          <div className="md:col-start-5 md:col-span-2 lg:col-start-auto lg:col-span-2 flex md:justify-end md:self-end">
+          <div className="md:col-span-2 lg:col-span-2 flex md:justify-end md:self-end">
             <div className="flex items-center gap-2 w-full md:w-auto">
               <button
                 type="submit"

@@ -261,7 +261,7 @@ export default function FairPotterPreviewCard({
               type="button"
               onClick={onClose}
               aria-label={t('closePreview')}
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-700 transition-colors cursor-pointer"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-700 transition-colors cursor-pointer"
             >
               <svg
                 className="h-4 w-4"

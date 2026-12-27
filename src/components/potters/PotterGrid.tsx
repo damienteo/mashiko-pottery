@@ -17,7 +17,7 @@ export default function PotterGrid({
   const t = useTranslations('potter')
   const tPotters = useTranslations('potters')
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
       {potters.map((potter, index) => {
         const styleText = localizedText(potter.style, locale)
         return (
@@ -42,7 +42,7 @@ export default function PotterGrid({
             </h2>
             <div className="mb-3 flex flex-wrap items-center gap-2">
               {styleText ? (
-                <p className="inline-block rounded-full bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-2.5 py-0.5 text-xs font-medium text-stone-700 dark:text-stone-300">
+                <p className="inline-block rounded-md bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-2.5 py-1 text-xs font-medium text-stone-700 dark:text-stone-300 leading-snug">
                   {styleText}
                 </p>
               ) : null}

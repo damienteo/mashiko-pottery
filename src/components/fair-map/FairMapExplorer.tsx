@@ -236,7 +236,7 @@ export default function FairMapExplorer({
               type="button"
               onClick={() => setViewMode('map')}
               aria-pressed={viewMode === 'map'}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 min-h-10 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                 viewMode === 'map'
                   ? 'bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900'
                   : 'text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-100'
@@ -262,7 +262,7 @@ export default function FairMapExplorer({
               type="button"
               onClick={() => setViewMode('list')}
               aria-pressed={viewMode === 'list'}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 min-h-10 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                 viewMode === 'list'
                   ? 'bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900'
                   : 'text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-100'
@@ -302,7 +302,7 @@ export default function FairMapExplorer({
               type="button"
               onClick={() => handleSelectZone('all')}
               aria-pressed={activeZone === 'all'}
-              className={`shrink-0 inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+              className={`shrink-0 inline-flex items-center gap-1.5 min-h-10 sm:min-h-9 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                 activeZone === 'all'
                   ? 'bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900'
                   : 'bg-stone-100 text-stone-700 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700'
@@ -320,7 +320,7 @@ export default function FairMapExplorer({
                   type="button"
                   onClick={() => handleSelectZone(zone.key)}
                   aria-pressed={isSelected}
-                  className={`shrink-0 inline-flex items-center gap-2 min-h-9 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                  className={`shrink-0 inline-flex items-center gap-2 min-h-10 sm:min-h-9 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                     isSelected
                       ? 'bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900'
                       : 'bg-stone-100 text-stone-700 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700'

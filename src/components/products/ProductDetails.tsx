@@ -370,7 +370,7 @@ export default async function ProductDetails({
                   </IntentLink>
                 )}
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5">
                 {relatedProducts.slice(0, 8).map((rp) => {
                   const rpTitle = rp.title[locale]
                   const rpImg = rp.mainImage || (rp.photos?.[0] ?? '')

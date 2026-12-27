@@ -473,7 +473,7 @@ export default function CartClient() {
                               })
                             )
                           }
-                          className="px-3 py-1 text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors cursor-pointer"
+                          className="inline-flex items-center justify-center min-w-10 min-h-10 text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors cursor-pointer"
                         >
                           −
                         </button>
@@ -496,7 +496,7 @@ export default function CartClient() {
                               })
                             )
                           }
-                          className="px-3 py-1 text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                          className="inline-flex items-center justify-center min-w-10 min-h-10 text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                         >
                           +
                         </button>
@@ -520,7 +520,7 @@ export default function CartClient() {
                           )
                           dispatch(removeFromCart(item.id))
                         }}
-                        className="inline-flex items-center min-h-9 px-2 -mx-2 rounded-md text-xs font-medium text-stone-500 dark:text-stone-400 hover:text-red-700 dark:hover:text-red-400 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors cursor-pointer"
+                        className="inline-flex items-center min-h-10 px-2.5 -mx-2.5 rounded-md text-xs font-medium text-stone-500 dark:text-stone-400 hover:text-red-700 dark:hover:text-red-400 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors cursor-pointer"
                       >
                         {t('cart.remove')}
                       </button>
@@ -602,13 +602,13 @@ export default function CartClient() {
                       if (promoError) setPromoError(null)
                     }}
                     placeholder={t('checkout.promo.placeholder')}
-                    className="flex-1 min-w-0 h-9 px-3 rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
+                    className="flex-1 min-w-0 h-10 px-3 rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
                   />
                   <Button
                     type="submit"
                     variant="secondary"
                     disabled={isApplyingPromo || !promoInput.trim()}
-                    className="h-9 px-3 text-xs shrink-0"
+                    className="h-10 px-3.5 text-xs shrink-0"
                   >
                     {isApplyingPromo
                       ? t('checkout.promo.applying')
