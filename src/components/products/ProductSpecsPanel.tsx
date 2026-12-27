@@ -200,7 +200,7 @@ export default function ProductSpecsPanel({
               type="button"
               aria-pressed={unit === 'metric'}
               onClick={() => setUnit('metric')}
-              className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${
+              className={`min-h-8 px-2.5 py-1 rounded transition-colors cursor-pointer ${
                 unit === 'metric'
                   ? 'bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 shadow-xs'
                   : 'text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
@@ -212,7 +212,7 @@ export default function ProductSpecsPanel({
               type="button"
               aria-pressed={unit === 'imperial'}
               onClick={() => setUnit('imperial')}
-              className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${
+              className={`min-h-8 px-2.5 py-1 rounded transition-colors cursor-pointer ${
                 unit === 'imperial'
                   ? 'bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 shadow-xs'
                   : 'text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'

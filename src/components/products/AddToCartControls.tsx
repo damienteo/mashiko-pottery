@@ -96,7 +96,7 @@ export default function AddToCartControls({
   }
 
   return (
-    <div className="flex-1 flex flex-wrap items-stretch gap-3 min-w-[300px]">
+    <div className="flex-1 flex flex-wrap items-stretch gap-3 min-w-[260px]">
       <div
         className="inline-flex h-12 items-center rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#1f1c19]"
         aria-label={t('quantity')}
@@ -106,7 +106,7 @@ export default function AddToCartControls({
           onClick={handleDecrement}
           disabled={soldOut || clampedQuantity <= 1}
           aria-label={t('decreaseQuantity')}
-          className="h-full px-3.5 text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors rounded-l-md cursor-pointer"
+          className="h-full min-w-10 px-3.5 text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors rounded-l-md cursor-pointer"
         >
           −
         </button>
@@ -118,7 +118,7 @@ export default function AddToCartControls({
           onClick={handleIncrement}
           disabled={soldOut || clampedQuantity >= maxQuantity}
           aria-label={t('increaseQuantity')}
-          className="h-full px-3.5 text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors rounded-r-md cursor-pointer"
+          className="h-full min-w-10 px-3.5 text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors rounded-r-md cursor-pointer"
         >
           +
         </button>

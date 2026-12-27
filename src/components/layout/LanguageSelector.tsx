@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter, usePathname, useSearchParams } from 'next/navigation'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { routing } from '@/i18n/routing'
 
 export default function LanguageSelector({
@@ -13,6 +13,7 @@ export default function LanguageSelector({
   const path = usePathname() || ''
   const searchParams = useSearchParams()
   const locale = useLocale()
+  const t = useTranslations('common')
 
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const newLocale = e.target.value
@@ -35,7 +36,7 @@ export default function LanguageSelector({
       value={locale}
       onChange={handleChange}
       className={`border border-stone-300 dark:border-stone-700 rounded-md px-2.5 py-1.5 bg-white/80 dark:bg-stone-900 text-stone-800 dark:text-stone-100 text-xs font-medium tracking-wider focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300 ${className}`.trim()}
-      aria-label="Select language"
+      aria-label={t('selectLanguage')}
     >
       {routing.locales.map((loc) => (
         <option key={loc} value={loc}>

@@ -112,6 +112,8 @@ export default function Navbar() {
                 aria-label={menuOpen ? t('common.closeMenu') : t('common.menu')}
                 aria-expanded={menuOpen}
                 aria-controls="mobile-navigation-drawer"
+                aria-hidden={menuOpen || undefined}
+                tabIndex={menuOpen ? -1 : undefined}
                 onClick={() => setMenuOpen((prev) => !prev)}
               >
                 {menuOpen ? (

@@ -85,7 +85,7 @@ export default function PottersToolbar({
           type="button"
           onClick={() => setFiltersOpen((prev) => !prev)}
           aria-expanded={filtersOpen}
-          aria-label="Toggle filters"
+          aria-label={`${t('apply')} / ${t('style.label')}`}
           className="inline-flex items-center gap-2 min-h-10 px-3.5 rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-sm font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors cursor-pointer"
         >
           <svg

@@ -106,7 +106,7 @@ export default function FollowPotterCard({
             onChange={(e) => setEmail(e.target.value)}
             placeholder={t('emailPlaceholder')}
             aria-label={t('emailPlaceholder')}
-            className="flex-1 min-w-0 h-10 px-3 rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
+            className="w-full sm:flex-1 min-w-0 h-10 px-3 rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#161412] text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-900 dark:focus:ring-stone-300"
           />
           <Button
             type="submit"

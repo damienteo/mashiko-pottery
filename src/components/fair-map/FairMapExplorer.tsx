@@ -94,6 +94,7 @@ export default function FairMapExplorer({
     }
     if (typeof saved.selectedStallId === 'string') {
       setSelectedStallId(saved.selectedStallId)
+      setMobileSheetOpen(true)
     }
     setHasHydratedState(true)
   }, [])
@@ -186,11 +187,27 @@ export default function FairMapExplorer({
     setMobileSheetOpen(true)
   }, [])
 
+  // Keep mobile bottom sheet open if a stall is selected when resizing down below lg
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return
+    const mq = window.matchMedia('(max-width: 1023px)')
+    const syncSheet = () => {
+      if (mq.matches && selectedStallId) {
+        setMobileSheetOpen(true)
+      }
+    }
+    mq.addEventListener('change', syncSheet)
+    return () => mq.removeEventListener('change', syncSheet)
+  }, [selectedStallId])
+
   // Close mobile bottom sheet on Escape key
   useEffect(() => {
     if (!mobileSheetOpen) return
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileSheetOpen(false)
+      if (e.key === 'Escape') {
+        setMobileSheetOpen(false)
+        setSelectedStallId(null)
+      }
     }
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
@@ -236,7 +253,7 @@ export default function FairMapExplorer({
               type="button"
               onClick={() => setViewMode('map')}
               aria-pressed={viewMode === 'map'}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 min-h-10 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                 viewMode === 'map'
                   ? 'bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900'
                   : 'text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-100'
@@ -262,7 +279,7 @@ export default function FairMapExplorer({
               type="button"
               onClick={() => setViewMode('list')}
               aria-pressed={viewMode === 'list'}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 min-h-10 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                 viewMode === 'list'
                   ? 'bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900'
                   : 'text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-100'
@@ -302,7 +319,7 @@ export default function FairMapExplorer({
               type="button"
               onClick={() => handleSelectZone('all')}
               aria-pressed={activeZone === 'all'}
-              className={`shrink-0 inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+              className={`shrink-0 inline-flex items-center gap-1.5 min-h-10 sm:min-h-9 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                 activeZone === 'all'
                   ? 'bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900'
                   : 'bg-stone-100 text-stone-700 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700'
@@ -320,7 +337,7 @@ export default function FairMapExplorer({
                   type="button"
                   onClick={() => handleSelectZone(zone.key)}
                   aria-pressed={isSelected}
-                  className={`shrink-0 inline-flex items-center gap-2 min-h-9 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                  className={`shrink-0 inline-flex items-center gap-2 min-h-10 sm:min-h-9 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                     isSelected
                       ? 'bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900'
                       : 'bg-stone-100 text-stone-700 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700'
@@ -619,7 +636,10 @@ export default function FairMapExplorer({
         >
           <div
             className="fixed inset-0 bg-black/45 backdrop-blur-[2px]"
-            onClick={() => setMobileSheetOpen(false)}
+            onClick={() => {
+              setMobileSheetOpen(false)
+              setSelectedStallId(null)
+            }}
           />
           <div className="relative z-10 flex flex-col max-h-[88dvh] rounded-t-3xl bg-[#faf7f2] dark:bg-[#161412] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-2xl border-t border-stone-200 dark:border-stone-800">
             <div className="mx-auto mb-2.5 h-1.5 w-12 shrink-0 rounded-full bg-stone-300 dark:bg-stone-700" />
@@ -629,7 +649,10 @@ export default function FairMapExplorer({
               locale={locale}
               initialCategory={selectedCategory}
               compact
-              onClose={() => setMobileSheetOpen(false)}
+              onClose={() => {
+                setMobileSheetOpen(false)
+                setSelectedStallId(null)
+              }}
             />
           </div>
         </div>

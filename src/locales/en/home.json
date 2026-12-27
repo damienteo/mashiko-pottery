@@ -9,6 +9,7 @@
     "meet": "Explore Sample Studios"
   },
   "trust": {
+    "ariaLabel": "Prototype highlights",
     "direct": {
       "title": "Multilingual UI (EN/JA/ZH)",
       "detail": "Localized catalog & currency preview"
