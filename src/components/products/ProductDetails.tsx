@@ -106,8 +106,8 @@ export default async function ProductDetails({
       </div>
 
       <div className="px-4 pt-5 pb-10 sm:px-6 sm:pt-6 sm:pb-12 lg:px-8 lg:pt-8 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        {/* Left column: gallery */}
-        <div className="lg:col-span-7">
+        {/* Left column: sticky gallery */}
+        <div className="lg:col-span-7 lg:sticky lg:top-24">
           <Gallery
             images={images}
             title={title}
