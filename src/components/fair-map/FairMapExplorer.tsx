@@ -26,6 +26,11 @@ import {
   readFairMapState,
   writeFairMapState,
 } from '@/lib/fairMap/mapSessionState'
+import {
+  logFairMapFilterZone,
+  logFairMapSelectStall,
+  logFairMapViewToggle,
+} from '@/lib/analytics'
 import type { FairStallItem, FairZoneKey } from '@/types/fairMap'
 import type { Locale } from '@/types/i18n'
 
@@ -165,13 +170,22 @@ export default function FairMapExplorer({
   const hasActiveFilters =
     activeZone !== 'all' || selectedStyle !== '' || selectedCategory !== ''
 
-  const handleSelectStall = useCallback((stall: FairStallItem) => {
-    setSelectedStallId(stall.id)
-    setMobileSheetOpen(true)
-  }, [])
+  const handleSelectStall = useCallback(
+    (stall: FairStallItem) => {
+      setSelectedStallId(stall.id)
+      setMobileSheetOpen(true)
+      logFairMapSelectStall({
+        potterId: stall.potterId,
+        potterName: localizedText(stall.potter.name, locale),
+        zoneKey: stall.zoneKey,
+      })
+    },
+    [locale]
+  )
 
   const handleSelectZone = useCallback((zone: FairZoneKey | 'all') => {
     setActiveZone(zone)
+    logFairMapFilterZone(zone)
   }, [])
 
   const handleResetFilters = useCallback(() => {
@@ -251,7 +265,10 @@ export default function FairMapExplorer({
           >
             <button
               type="button"
-              onClick={() => setViewMode('map')}
+              onClick={() => {
+                setViewMode('map')
+                logFairMapViewToggle('map')
+              }}
               aria-pressed={viewMode === 'map'}
               className={`inline-flex items-center gap-1.5 min-h-10 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                 viewMode === 'map'
@@ -277,7 +294,10 @@ export default function FairMapExplorer({
             </button>
             <button
               type="button"
-              onClick={() => setViewMode('list')}
+              onClick={() => {
+                setViewMode('list')
+                logFairMapViewToggle('list')
+              }}
               aria-pressed={viewMode === 'list'}
               className={`inline-flex items-center gap-1.5 min-h-10 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                 viewMode === 'list'

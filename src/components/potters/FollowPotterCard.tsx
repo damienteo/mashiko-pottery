@@ -6,6 +6,7 @@ import { useAppSelector } from '@/store/hooks'
 import { selectCurrentUser } from '@/store/user/authSlice'
 import { useToast } from '@/components/ui/Toast'
 import Button from '@/components/ui/Button'
+import { logFollowPotter } from '@/lib/analytics'
 
 interface FollowPotterCardProps {
   potterId: number
@@ -51,6 +52,7 @@ export default function FollowPotterCard({
         return
       }
       setSubscribed(true)
+      logFollowPotter({ id: potterId, name: potterName })
       success(t('success', { name: potterName }))
     } catch {
       toastError(t('error'))
