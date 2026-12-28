@@ -1,21 +1,19 @@
 'use client'
 
 import { GoogleAnalytics } from '@next/third-parties/google'
-import { usePathname, useSearchParams } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { flushQueuedGaEvents, shouldLoadAnalytics } from '@/lib/analytics'
 
 const gaId = process.env.NEXT_PUBLIC_GA_ID
 
 export default function ClientAnalytics() {
-  const path = usePathname()
-  const params = useSearchParams()
-  const isFirstRender = useRef(true)
   const [ready, setReady] = useState(false)
 
   // Defer loading gtag.js until the browser is idle or the user interacts,
   // keeping third-party script evaluation out of the initial mobile TBT window.
+  // Skips headless/automated browsers and non-production hosts.
   useEffect(() => {
-    if (!gaId || ready) return
+    if (!gaId || ready || !shouldLoadAnalytics()) return
 
     let cancelled = false
     const enable = () => {
@@ -52,22 +50,28 @@ export default function ClientAnalytics() {
     }
   }, [ready])
 
+  // Flush any early events (view_item, view_item_list, view_cart, view_potter)
+  // that fired before deferred gtag.js finished initializing.
+  // Note: SPA route-change page_views are handled automatically by GA4
+  // Enhanced Measurement (history.pushState) — no manual duplicate page_view.
   useEffect(() => {
     if (!gaId || !ready) return
-    // GoogleAnalytics already records the initial page_view on mount.
-    if (isFirstRender.current) {
-      isFirstRender.current = false
+    if (typeof window.gtag === 'function') {
+      flushQueuedGaEvents()
       return
     }
-    const query = params?.toString() ?? ''
-    const pagePath = path + (query ? `?${query}` : '')
-    if (typeof window !== 'undefined' && window.gtag) {
-      window.gtag('event', 'page_view', {
-        page_path: pagePath,
-        page_location: window.location.href,
-      })
-    }
-  }, [path, params, ready])
+    let attempts = 0
+    const timer = setInterval(() => {
+      attempts += 1
+      if (typeof window.gtag === 'function') {
+        flushQueuedGaEvents()
+        clearInterval(timer)
+      } else if (attempts >= 25) {
+        clearInterval(timer)
+      }
+    }, 200)
+    return () => clearInterval(timer)
+  }, [ready])
 
   if (!gaId || !ready) return null
 

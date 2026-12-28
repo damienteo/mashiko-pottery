@@ -2,46 +2,93 @@
  * @jest-environment jsdom
  */
 import {
+  clearQueuedGaEvents,
   EVENT_ADD_PAYMENT_INFO,
   EVENT_ADD_TO_CART,
   EVENT_BEGIN_CHECKOUT,
+  EVENT_FAIR_MAP_FILTER_ZONE,
+  EVENT_FAIR_MAP_SELECT_STALL,
+  EVENT_FAIR_MAP_VIEW_TOGGLE,
+  EVENT_FOLLOW_POTTER,
   EVENT_PURCHASE,
   EVENT_REMOVE_FROM_CART,
   EVENT_SEARCH,
+  EVENT_SELECT_CURRENCY,
   EVENT_SELECT_ITEM,
+  EVENT_SELECT_LOCALE,
+  EVENT_TOGGLE_MEASUREMENT_UNIT,
   EVENT_VIEW_CART,
   EVENT_VIEW_ITEM,
   EVENT_VIEW_ITEM_LIST,
+  EVENT_VIEW_POTTER,
+  flushQueuedGaEvents,
   logAddPaymentInfo,
   logAddToCart,
   logBeginCheckout,
+  logFairMapFilterZone,
+  logFairMapSelectStall,
+  logFairMapViewToggle,
+  logFollowPotter,
   logPurchase,
   logRemoveFromCart,
   logSearch,
+  logSelectCurrency,
   logSelectItem,
+  logSelectLocale,
+  logToggleMeasurementUnit,
   logViewCart,
   logViewItem,
   logViewItemList,
+  logViewPotter,
+  shouldLoadAnalytics,
 } from '@/lib/analytics'
 
 describe('GA4 analytics helpers', () => {
   const gtagMock = jest.fn()
 
   beforeEach(() => {
+    clearQueuedGaEvents()
     gtagMock.mockClear()
     window.gtag = gtagMock
   })
 
   afterEach(() => {
+    clearQueuedGaEvents()
     delete window.gtag
   })
 
-  it('is a safe no-op when window.gtag is unavailable', () => {
+  it('queues early events when window.gtag is unavailable and flushes them once ready', () => {
     delete window.gtag
     expect(() =>
       logViewItem({ id: 1, title: 'Vase', price: 5000 })
     ).not.toThrow()
     expect(gtagMock).not.toHaveBeenCalled()
+
+    window.gtag = gtagMock
+    expect(flushQueuedGaEvents()).toBe(1)
+    expect(gtagMock).toHaveBeenCalledWith('event', EVENT_VIEW_ITEM, {
+      currency: 'JPY',
+      value: 5000,
+      items: [
+        {
+          item_id: '1',
+          item_name: 'Vase',
+          item_brand: 'Mashiko Pottery',
+          price: 5000,
+        },
+      ],
+    })
+    expect(flushQueuedGaEvents()).toBe(0)
+  })
+
+  it('only enables GA4 on production hostnames for non-automated browsers', () => {
+    expect(shouldLoadAnalytics('www.mashiko-pottery.com', false)).toBe(true)
+    expect(shouldLoadAnalytics('mashiko-pottery.com', false)).toBe(true)
+    expect(shouldLoadAnalytics('www.mashiko-pottery.com', true)).toBe(false)
+    expect(shouldLoadAnalytics('localhost', false)).toBe(false)
+    expect(
+      shouldLoadAnalytics('mashiko-pottery-preview.vercel.app', false)
+    ).toBe(false)
   })
 
   it('logs view_item_list, select_item, and search events', () => {
@@ -196,6 +243,63 @@ describe('GA4 analytics helpers', () => {
           quantity: 1,
         },
       ],
+    })
+  })
+
+  it('logs Fair Map, localization, unit toggle, and potter engagement events', () => {
+    logFairMapSelectStall({
+      potterId: 12,
+      potterName: 'Koji Studio',
+      zoneKey: 'jonaizaka',
+    })
+    expect(gtagMock).toHaveBeenCalledWith(
+      'event',
+      EVENT_FAIR_MAP_SELECT_STALL,
+      {
+        potter_id: '12',
+        potter_name: 'Koji Studio',
+        zone_key: 'jonaizaka',
+      }
+    )
+
+    logFairMapFilterZone('kyohan')
+    expect(gtagMock).toHaveBeenCalledWith('event', EVENT_FAIR_MAP_FILTER_ZONE, {
+      zone_key: 'kyohan',
+    })
+
+    logFairMapViewToggle('list')
+    expect(gtagMock).toHaveBeenCalledWith('event', EVENT_FAIR_MAP_VIEW_TOGGLE, {
+      view_mode: 'list',
+    })
+
+    logSelectLocale('en', 'ja')
+    expect(gtagMock).toHaveBeenCalledWith('event', EVENT_SELECT_LOCALE, {
+      from_locale: 'en',
+      to_locale: 'ja',
+    })
+
+    logSelectCurrency('USD')
+    expect(gtagMock).toHaveBeenCalledWith('event', EVENT_SELECT_CURRENCY, {
+      currency: 'USD',
+    })
+
+    logToggleMeasurementUnit('imperial')
+    expect(gtagMock).toHaveBeenCalledWith(
+      'event',
+      EVENT_TOGGLE_MEASUREMENT_UNIT,
+      { unit: 'imperial' }
+    )
+
+    logViewPotter({ id: 12, name: 'Koji Studio' })
+    expect(gtagMock).toHaveBeenCalledWith('event', EVENT_VIEW_POTTER, {
+      potter_id: '12',
+      potter_name: 'Koji Studio',
+    })
+
+    logFollowPotter({ id: 12, name: 'Koji Studio' })
+    expect(gtagMock).toHaveBeenCalledWith('event', EVENT_FOLLOW_POTTER, {
+      potter_id: '12',
+      potter_name: 'Koji Studio',
     })
   })
 })

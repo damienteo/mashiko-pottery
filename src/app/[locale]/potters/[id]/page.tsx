@@ -17,6 +17,7 @@ import { slimProductForLocale } from '@/lib/catalog/slimPayload'
 import { isNonEmptyText, trimAtBoundary } from '@/lib/catalog/trimAtBoundary'
 import Gallery from '@/components/ui/Gallery'
 import Breadcrumb from '@/components/ui/Breadcrumb'
+import ViewPotterBeacon from '@/components/analytics/ViewPotterBeacon'
 import ProductGrid from '@/components/products/ProductGrid'
 import FollowPotterCard from '@/components/potters/FollowPotterCard'
 import PotterProductsCatalog from './PotterProductsCatalog'
@@ -147,6 +148,7 @@ export default async function PotterPage({
 
   return (
     <div className="px-4 py-8 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <ViewPotterBeacon id={potter.id} name={potter.name[typedLocale]} />
       <Breadcrumb
         items={[
           { label: tProduct('home'), href: `/${typedLocale}` },

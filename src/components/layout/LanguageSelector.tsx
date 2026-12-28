@@ -3,6 +3,7 @@
 import { useRouter, usePathname, useSearchParams } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
 import { routing } from '@/i18n/routing'
+import { logSelectLocale } from '@/lib/analytics'
 
 export default function LanguageSelector({
   className = '',
@@ -17,6 +18,7 @@ export default function LanguageSelector({
 
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const newLocale = e.target.value
+    logSelectLocale(locale, newLocale)
     // Build a new URL preserving the "rest" of the path beyond the locale
     // e.g. path "/zh/products/5" -> segments ["", "zh", "products", "5"]
     const parts = path.split('/')

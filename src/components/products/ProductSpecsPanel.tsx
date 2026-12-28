@@ -11,6 +11,7 @@ import {
   type CareStatus,
   type MeasurementUnit,
 } from '@/lib/catalog/ceramicCare'
+import { logToggleMeasurementUnit } from '@/lib/analytics'
 
 interface ProductSpecsPanelProps {
   lengthCm?: number | null
@@ -199,7 +200,12 @@ export default function ProductSpecsPanel({
             <button
               type="button"
               aria-pressed={unit === 'metric'}
-              onClick={() => setUnit('metric')}
+              onClick={() => {
+                if (unit !== 'metric') {
+                  setUnit('metric')
+                  logToggleMeasurementUnit('metric')
+                }
+              }}
               className={`min-h-8 px-2.5 py-1 rounded transition-colors cursor-pointer ${
                 unit === 'metric'
                   ? 'bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 shadow-xs'
@@ -211,7 +217,12 @@ export default function ProductSpecsPanel({
             <button
               type="button"
               aria-pressed={unit === 'imperial'}
-              onClick={() => setUnit('imperial')}
+              onClick={() => {
+                if (unit !== 'imperial') {
+                  setUnit('imperial')
+                  logToggleMeasurementUnit('imperial')
+                }
+              }}
               className={`min-h-8 px-2.5 py-1 rounded transition-colors cursor-pointer ${
                 unit === 'imperial'
                   ? 'bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 shadow-xs'
